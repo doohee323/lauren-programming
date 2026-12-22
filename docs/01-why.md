@@ -5,8 +5,10 @@
 > of how the web actually works.
 >
 > Everything in this course lives at
-> **[github.com/doohee323/lauren-programming](https://github.com/doohee323/lauren-programming)**
-> &mdash; it's private, so sign in with the account that was invited.
+> **[github.com/doohee323/lauren-programming](https://github.com/doohee323/lauren-programming)**,
+> and the pages are published at
+> **[doohee323.github.io/lauren-programming](https://doohee323.github.io/lauren-programming/)**
+> &mdash; open that on your phone, or send it to a friend.
 
 ---
 

@@ -130,29 +130,68 @@ Skip if you already have it.
 
 ## 3. Get the project onto your Mac
 
-The project lives on GitHub. You're going to copy it down to your own
-machine &mdash; that copy is yours, and you can break it freely.
+The project lives on GitHub, here:
 
-In VS Code:
+```
+https://github.com/doohee323/lauren-programming
+```
 
-1. Press `Cmd + Shift + P` (this opens the command palette &mdash; a search
-   box for every VS Code command)
-2. Type `clone` and pick **Git: Clone**
-3. Paste the repository address Dad gives you, then press Enter
-4. Choose where to put it &mdash; your **Documents** folder is a fine answer
-5. When it asks **"Would you like to open the cloned repository?"**, say
-   **Open**
+**Cloning** means copying it down to your own machine. That copy is
+yours &mdash; you can break it freely, and nothing you do touches the
+original.
+
+Open **Terminal** (`Cmd + Space`, type `terminal`, Enter) and type
+these one line at a time:
+
+```bash
+cd ~/Documents
+```
+
+```bash
+git clone https://github.com/doohee323/lauren-programming.git
+```
+
+```bash
+cd lauren-programming
+```
+
+```bash
+code .
+```
+
+That's it. Here's what each line actually said:
+
+| Line | In plain words |
+|---|---|
+| `cd ~/Documents` | go to my Documents folder (`~` means *my home folder*) |
+| `git clone ...` | download this project from GitHub into a folder here |
+| `cd lauren-programming` | now go inside the folder it just made |
+| `code .` | open this folder in VS Code (`.` means *the folder I'm in*) |
+
+> **`code .` not working?** VS Code needs to add that shortcut once.
+> In VS Code press `Cmd + Shift + P`, type `shell command`, and pick
+> **Shell Command: Install 'code' command in PATH**. Then try again.
+>
+> Or just skip it &mdash; open VS Code and use `File -> Open Folder...`
+> to pick the folder you cloned.
 
 > **A box may appear saying it needs to install command line developer
 > tools.** That's macOS asking to install Git. Click **Install**, wait
-> for it to finish, then try the clone again. This happens once, on a
+> for it to finish, then run the clone again. This happens once, on a
 > Mac that has never used Git.
 
-> **It may ask you to sign in to GitHub.** That's expected &mdash; it opens
-> your browser. Use your own GitHub account.
+> **It may ask you to sign in to GitHub.** Reading this project doesn't
+> need an account &mdash; it's public. You'll only need to sign in when you
+> start pushing your own changes back up.
 
 If you see a file list on the left with `index.html` and folders like
 `01-button`, it worked.
+
+> **Why the Terminal, and not a menu somewhere?** Because from here on,
+> almost every instruction you read online will be written as commands
+> rather than menu clicks. Four lines today is a cheap way to make that
+> window stop looking scary &mdash; and nothing above needed you to
+> understand it, only to type it.
 
 ### Opening it again later
 
@@ -162,7 +201,7 @@ Once it's on your Mac, you don't clone it again. Just:
 File  ->  Open Recent
 ```
 
-or `File -> Open Folder...` and pick the folder you chose in step 4.
+or `File -> Open Folder...` and pick the `lauren-programming` folder.
 
 ### If a popup appears in the corner
 
