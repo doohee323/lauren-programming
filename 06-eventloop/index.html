@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>06 &middot; One Lane</title>
+  <style>
+    :root { --bg:#faf9f7; --card:#fff; --text:#1c1b19; --muted:#8a8178;
+            --line:#e7e3dd; --accent:#e0594b; --good:#3a7d5d; }
+    * { box-sizing:border-box; }
+    body { margin:0; padding:48px 24px 90px; background:var(--bg); color:var(--text);
+           font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; line-height:1.65; }
+    .wrap { max-width:620px; margin:0 auto; }
+    h1 { margin:0 0 4px; font-size:28px; }
+    .sub { margin:0 0 32px; color:var(--muted); font-size:14px; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:12px;
+            padding:22px; margin-bottom:16px; }
+    h2 { margin:0 0 6px; font-size:17px; }
+    .note { margin:0 0 16px; color:var(--muted); font-size:14px; }
+    button { padding:11px 18px; font-size:15px; font-family:inherit; border:none;
+             border-radius:9px; background:var(--accent); color:#fff; cursor:pointer; }
+    button.quiet { background:transparent; color:var(--text); border:1px solid var(--line); }
+    button:hover { opacity:.88; }
+    .row { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+
+    /* the spinner is the honest indicator: CSS animation stops
+       dead when the main thread is blocked */
+    .spinner { width:22px; height:22px; border:3px solid var(--line);
+               border-top-color:var(--accent); border-radius:50%;
+               animation:spin .8s linear infinite; }
+    @keyframes spin { to { transform:rotate(360deg); } }
+
+    input[type=text] { padding:10px 13px; font-size:15px; font-family:inherit;
+                       border:1px solid var(--line); border-radius:9px; width:190px; }
+    .out { margin-top:14px; font-size:13px; color:var(--muted);
+           font-family:ui-monospace,Menlo,monospace; white-space:pre-wrap; min-height:20px; }
+    .tag { display:inline-block; padding:2px 8px; border-radius:20px; font-size:12px; }
+    .tag.block { background:#fdeceb; color:var(--accent); }
+    .tag.ok { background:#e8f3ed; color:var(--good); }
+    a { color:var(--muted); font-size:14px; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <h1>One Lane</h1>
+  <p class="sub">06 &middot; Why a page freezes</p>
+
+  <div class="card">
+    <h2>The spinner tells the truth</h2>
+    <p class="note">
+      It spins using CSS, not JavaScript. So if it ever stops,
+      JavaScript is hogging the only lane there is.
+    </p>
+    <div class="row">
+      <div class="spinner"></div>
+      <input type="text" placeholder="type here" />
+      <span class="tag ok" id="status">running</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Block the lane <span class="tag block">bad</span></h2>
+    <p class="note">
+      Counts to a very large number the slow way. Try typing while it runs.
+      Watch the spinner.
+    </p>
+    <div class="row">
+      <button id="blockBtn">Block for ~2 seconds</button>
+    </div>
+    <div class="out" id="blockOut"></div>
+  </div>
+
+  <div class="card">
+    <h2>Step out of the lane <span class="tag ok">good</span></h2>
+    <p class="note">
+      Same amount of work, chopped into slices. Between slices the browser
+      gets the lane back, so it can repaint and listen to you.
+    </p>
+    <div class="row">
+      <button class="quiet" id="sliceBtn">Same work, sliced</button>
+    </div>
+    <div class="out" id="sliceOut"></div>
+  </div>
+
+  <a href="../">&larr; Back to the list</a>
+</div>
+
+<script>
+  /* ============================================================
+     THE IDEA
+
+     A browser tab runs your JavaScript on ONE thread. The same
+     thread also paints the screen and handles your clicks.
+
+     So any JavaScript that runs for a long time without stopping
+     blocks painting and input. The page is not "broken" - it is
+     busy, and there is nowhere else for the work to go.
+     ============================================================ */
+
+  const status = document.querySelector("#status");
+
+  function heavy(ms) {
+    const end = performance.now() + ms;
+    let n = 0;
+    while (performance.now() < end) n++;   // deliberately rude
+    return n;
+  }
+
+  // ---- blocking version ----
+  document.querySelector("#blockBtn").addEventListener("click", () => {
+    const out = document.querySelector("#blockOut");
+
+    // This text will NOT appear until the work is done, even though
+    // we set it first. The browser cannot repaint while we are busy.
+    out.textContent = "working...";
+    status.textContent = "blocked";
+    status.className = "tag block";
+
+    const t0 = performance.now();
+    heavy(2000);
+    const took = Math.round(performance.now() - t0);
+
+    out.textContent = "done in " + took + "ms - and you could not type";
+    status.textContent = "running";
+    status.className = "tag ok";
+  });
+
+  // ---- sliced version ----
+  document.querySelector("#sliceBtn").addEventListener("click", async () => {
+    const out = document.querySelector("#sliceOut");
+    const t0 = performance.now();
+
+    for (let i = 1; i <= 20; i++) {
+      heavy(100);                  // a small slice of the same work
+      out.textContent = "slice " + i + " of 20";
+
+      // Hand the lane back. The browser repaints and reads your
+      // keystrokes, then comes back to us.
+      await new Promise(r => setTimeout(r, 0));
+    }
+
+    out.textContent = "done in " + Math.round(performance.now() - t0) +
+                      "ms - and the page stayed alive";
+  });
+</script>
+</body>
+</html>

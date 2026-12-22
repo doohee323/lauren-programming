@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>09 &middot; Where Things Live</title>
+  <style>
+    :root { --bg:#faf9f7; --card:#fff; --text:#1c1b19; --muted:#8a8178;
+            --line:#e7e3dd; --accent:#e0594b; --good:#3a7d5d; }
+    * { box-sizing:border-box; }
+    body { margin:0; padding:48px 24px 90px; background:var(--bg); color:var(--text);
+           font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; line-height:1.65; }
+    .wrap { max-width:620px; margin:0 auto; }
+    h1 { margin:0 0 4px; font-size:28px; }
+    .sub { margin:0 0 32px; color:var(--muted); font-size:14px; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:12px;
+            padding:22px; margin-bottom:16px; }
+    h2 { margin:0 0 6px; font-size:17px; }
+    .note { margin:0 0 14px; color:var(--muted); font-size:14px; }
+    .row { display:flex; gap:9px; align-items:center; flex-wrap:wrap; }
+    button { padding:9px 15px; font-size:14px; font-family:inherit; border:none;
+             border-radius:8px; background:var(--accent); color:#fff; cursor:pointer; }
+    button.quiet { background:transparent; color:var(--text); border:1px solid var(--line); }
+    button:hover { opacity:.88; }
+    .big { font-size:26px; font-weight:600; min-width:46px; text-align:center; }
+    table { width:100%; border-collapse:collapse; font-size:14px; margin-top:4px; }
+    th, td { padding:9px 11px; border:1px solid var(--line); text-align:left; }
+    th { background:var(--bg); font-weight:600; }
+    code { background:var(--bg); padding:2px 5px; border-radius:4px;
+           font-size:.88em; font-family:ui-monospace,Menlo,monospace; }
+    a { color:var(--muted); font-size:14px; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Where Things Live</h1>
+  <p class="sub">09 &middot; Four places to keep a number, and what each one survives</p>
+
+  <div class="card">
+    <p class="note" style="margin:0">
+      All four counters below do the same thing. The only difference is
+      <strong>where the number is kept</strong>. Press the buttons, then
+      reload the page, then open this page in a second tab.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>1. In a variable</h2>
+    <p class="note">Lives in memory. Gone the moment the page unloads.</p>
+    <div class="row">
+      <button data-inc="mem">+1</button>
+      <span class="big" id="memOut">0</span>
+      <span class="note" style="margin:0">dies on reload</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>2. In the URL</h2>
+    <p class="note">
+      Survives reload, and it is the only one you can <strong>send to someone</strong>.
+      Look at the address bar as you press it.
+    </p>
+    <div class="row">
+      <button data-inc="url">+1</button>
+      <span class="big" id="urlOut">0</span>
+      <span class="note" style="margin:0">shareable, bookmarkable</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>3. In sessionStorage</h2>
+    <p class="note">Survives reload. Private to this tab &mdash; a second tab starts fresh.</p>
+    <div class="row">
+      <button data-inc="session">+1</button>
+      <span class="big" id="sessionOut">0</span>
+      <span class="note" style="margin:0">this tab only</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>4. In localStorage</h2>
+    <p class="note">Survives reload, closing the tab, and quitting the browser. Shared by every tab.</p>
+    <div class="row">
+      <button data-inc="local">+1</button>
+      <span class="big" id="localOut">0</span>
+      <button class="quiet" id="clear">clear</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Choosing</h2>
+    <table>
+      <tr><th>Keep it in</th><th>When</th></tr>
+      <tr><td><code>variable</code></td><td>it genuinely does not matter after you leave</td></tr>
+      <tr><td><code>URL</code></td><td>someone might want to share or bookmark this exact view</td></tr>
+      <tr><td><code>sessionStorage</code></td><td>a half-finished form you should not leak into another tab</td></tr>
+      <tr><td><code>localStorage</code></td><td>a preference, like the dark mode switch in 02</td></tr>
+    </table>
+    <p class="note" style="margin:14px 0 0">
+      This is a UX decision before it is a technical one. Putting a search
+      filter in a variable instead of the URL is why some sites lose your
+      results when you press back.
+    </p>
+  </div>
+
+  <a href="../">&larr; Back to the list</a>
+</div>
+
+<script>
+  // 1. memory
+  let mem = 0;
+
+  // 2. the URL's query string
+  function readUrl() {
+    return Number(new URLSearchParams(location.search).get("n") || 0);
+  }
+  function writeUrl(v) {
+    const p = new URLSearchParams(location.search);
+    p.set("n", v);
+    // replaceState changes the address without reloading or adding history
+    history.replaceState(null, "", "?" + p.toString());
+  }
+
+  // 3 and 4. the two storages
+  const read = (store, key) => Number(store.getItem(key) || 0);
+
+  function paint() {
+    document.querySelector("#memOut").textContent = mem;
+    document.querySelector("#urlOut").textContent = readUrl();
+    document.querySelector("#sessionOut").textContent = read(sessionStorage, "count");
+    document.querySelector("#localOut").textContent = read(localStorage, "count");
+  }
+
+  document.querySelectorAll("[data-inc]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const which = btn.dataset.inc;
+      if (which === "mem") mem++;
+      if (which === "url") writeUrl(readUrl() + 1);
+      if (which === "session") sessionStorage.setItem("count", read(sessionStorage, "count") + 1);
+      if (which === "local") localStorage.setItem("count", read(localStorage, "count") + 1);
+      paint();
+    });
+  });
+
+  document.querySelector("#clear").addEventListener("click", () => {
+    localStorage.removeItem("count");
+    paint();
+  });
+
+  paint();
+</script>
+</body>
+</html>

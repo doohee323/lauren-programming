@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>01 &middot; Button</title>
+
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 32px;
+
+      background: #faf9f7;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      transition: background 0.3s ease;   /* this is why it fades */
+    }
+
+    /* How the page looks when it has the "night" label on it */
+    body.night {
+      background: #1c1b19;
+      color: #faf9f7;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 32px;
+    }
+
+    button {
+      padding: 14px 28px;
+      font-size: 16px;
+      font-family: inherit;
+
+      border: none;
+      border-radius: 999px;
+      background: #e0594b;
+      color: white;
+
+      cursor: pointer;
+      transition: transform 0.1s ease;
+    }
+
+    /* Reactions to the mouse. This is called feedback. */
+    button:hover  { transform: scale(1.05); }
+    button:active { transform: scale(0.96); }
+
+    a { color: #8a8178; font-size: 14px; }
+  </style>
+</head>
+
+<body>
+  <h1 id="title">Nothing has happened yet</h1>
+
+  <button id="myButton">Click me</button>
+
+  <a href="../">&larr; Back to the list</a>
+
+  <!-- ============================================
+       JavaScript = what happens when you do something
+       ============================================ -->
+  <script>
+    // 1. Grab something that is on the page
+    const button = document.querySelector("#myButton");
+    const title = document.querySelector("#title");
+
+    // 2. Promise: "when this button is clicked, do this"
+    button.addEventListener("click", () => {
+      // Put the "night" label on the page, or take it off
+      document.body.classList.toggle("night");
+
+      // Change the text too
+      title.textContent = "I changed it";
+    });
+  </script>
+</body>
+</html>

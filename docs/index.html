@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Docs &middot; Lauren's Lab</title>
+
+  <style>
+    :root {
+      --bg: #faf9f7;
+      --card: #ffffff;
+      --text: #1c1b19;
+      --muted: #6f6a63;
+      --line: #e7e3dd;
+      --accent: #e0594b;
+      --code-bg: #f3f1ed;
+      --sidebar: 260px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.7;
+    }
+
+    /* ---------- sidebar ---------- */
+
+    nav {
+      position: fixed;
+      top: 0; left: 0; bottom: 0;
+      width: var(--sidebar);
+      padding: 32px 20px;
+      background: var(--card);
+      border-right: 1px solid var(--line);
+      overflow-y: auto;
+    }
+
+    nav h1 {
+      margin: 0 0 4px;
+      font-size: 17px;
+      letter-spacing: -0.01em;
+    }
+
+    nav .tag {
+      margin: 0 0 24px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    nav a {
+      display: block;
+      padding: 9px 12px;
+      margin-bottom: 2px;
+      border-radius: 8px;
+      text-decoration: none;
+      color: var(--text);
+      font-size: 14px;
+      transition: background 0.12s ease;
+    }
+
+    nav a:hover { background: var(--bg); }
+
+    nav a.active {
+      background: var(--accent);
+      color: white;
+    }
+
+    nav a small {
+      display: block;
+      font-size: 12px;
+      opacity: 0.65;
+      margin-top: 1px;
+    }
+
+    nav .who {
+      margin: 20px 0 6px;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      padding-left: 12px;
+    }
+
+    .home-link {
+      margin-top: 28px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      font-size: 13px;
+      color: var(--muted) !important;
+    }
+
+    /* ---------- document ---------- */
+
+    main {
+      margin-left: var(--sidebar);
+      padding: 56px 48px 120px;
+    }
+
+    article {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    article h1 {
+      font-size: 32px;
+      margin: 0 0 24px;
+      letter-spacing: -0.02em;
+    }
+
+    article h2 {
+      font-size: 22px;
+      margin: 48px 0 12px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
+    }
+
+    article h2:first-of-type { border-top: none; padding-top: 0; }
+
+    article h3 {
+      font-size: 17px;
+      margin: 32px 0 8px;
+    }
+
+    article p { margin: 0 0 16px; }
+
+    article ul, article ol { margin: 0 0 16px; padding-left: 24px; }
+    article li { margin-bottom: 6px; }
+
+    article blockquote {
+      margin: 0 0 20px;
+      padding: 14px 20px;
+      background: var(--card);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 8px 8px 0;
+    }
+
+    article blockquote p:last-child { margin-bottom: 0; }
+
+    article table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0 0 24px;
+      font-size: 15px;
+    }
+
+    article th, article td {
+      padding: 10px 14px;
+      border: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    article th { background: var(--card); font-weight: 600; }
+
+    article code {
+      background: var(--code-bg);
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 0.88em;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    article pre {
+      background: var(--code-bg);
+      padding: 16px 20px;
+      border-radius: 10px;
+      overflow-x: auto;
+      margin: 0 0 20px;
+      line-height: 1.55;
+    }
+
+    article pre code {
+      background: none;
+      padding: 0;
+      font-size: 13.5px;
+    }
+
+    article hr {
+      border: none;
+      border-top: 1px solid var(--line);
+      margin: 36px 0;
+    }
+
+    article a { color: var(--accent); }
+
+    article .task {
+      list-style: none;
+      margin-left: -24px;
+    }
+
+    article .task input { margin-right: 8px; }
+
+    .loading, .error {
+      color: var(--muted);
+      padding: 40px 0;
+    }
+
+    .error { color: var(--accent); }
+
+    /* ---------- narrow screens ---------- */
+
+    @media (max-width: 860px) {
+      nav {
+        position: static;
+        width: auto;
+        border-right: none;
+        border-bottom: 1px solid var(--line);
+        padding: 20px;
+      }
+      main { margin-left: 0; padding: 32px 20px 80px; }
+    }
+  </style>
+</head>
+
+<body>
+  <nav>
+    <h1>Lauren's Lab</h1>
+    <p class="tag">Documentation</p>
+
+    <div class="who">For Lauren</div>
+    <a href="#02-setup" data-doc="02-setup.md">
+      Setting Up<small>Install and run it</small>
+    </a>
+    <a href="#03-practice" data-doc="03-practice.md">
+      Practice 1<small>Build it &middot; Stage 1-4</small>
+    </a>
+    <a href="#05-howitworks" data-doc="05-howitworks.md">
+      Practice 2<small>How it works &middot; Stage 5-11</small>
+    </a>
+
+    <div class="who">For Dad</div>
+    <a href="#01-why" data-doc="01-why.md">
+      Why Code<small>Session 1 lesson plan</small>
+    </a>
+    <a href="#04-github" data-doc="04-github.md">
+      GitHub<small>Publishing setup</small>
+    </a>
+
+    <a href="../" class="home-link">&larr; Back to the projects</a>
+  </nav>
+
+  <main>
+    <article id="out"><p class="loading">Loading&hellip;</p></article>
+  </main>
+
+  <script>
+    /* A small Markdown renderer. Deliberately not a library:
+       no CDN means this still works with the wifi off. It handles
+       exactly the syntax these four documents use. */
+
+    function escapeHtml(s) {
+      return s.replace(/&(?![a-zA-Z]+;|#\d+;)/g, "&amp;")
+              .replace(/</g, "&lt;")
+              .replace(/>/g, "&gt;");
+    }
+
+    // Inline: code first, so its contents are not processed further.
+    function inline(s) {
+      const code = [];
+      s = s.replace(/`([^`]+)`/g, (_, c) => {
+        code.push("<code>" + escapeHtml(c) + "</code>");
+        return "\u0000" + (code.length - 1) + "\u0000";
+      });
+
+      s = escapeHtml(s);
+      s = s.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+      s = s.replace(/(^|[^*])\*([^*\n]+)\*/g, "$1<em>$2</em>");
+      s = s.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, text, href) => {
+        // Point .md links at this viewer instead of the raw file
+        const m = href.match(/^(\d\d-[a-z]+)\.md$/);
+        if (m) return '<a href="#' + m[1] + '">' + text + "</a>";
+        return '<a href="' + href + '">' + text + "</a>";
+      });
+
+      return s.replace(/\u0000(\d+)\u0000/g, (_, i) => code[i]);
+    }
+
+    function render(md) {
+      const lines = md.split("\n");
+      const out = [];
+      let i = 0;
+
+      while (i < lines.length) {
+        const line = lines[i];
+
+        // fenced code
+        if (line.startsWith("```")) {
+          const body = [];
+          i++;
+          while (i < lines.length && !lines[i].startsWith("```")) {
+            body.push(lines[i]); i++;
+          }
+          i++;
+          out.push("<pre><code>" + escapeHtml(body.join("\n")) + "</code></pre>");
+          continue;
+        }
+
+        // table: a header row followed by a |---| separator
+        if (line.startsWith("|") && (lines[i + 1] || "").match(/^\|[\s:|-]+\|$/)) {
+          const cells = r => r.split("|").slice(1, -1).map(c => inline(c.trim()));
+          let html = "<table><thead><tr>" +
+            cells(line).map(c => "<th>" + c + "</th>").join("") +
+            "</tr></thead><tbody>";
+          i += 2;
+          while (i < lines.length && lines[i].startsWith("|")) {
+            html += "<tr>" + cells(lines[i]).map(c => "<td>" + c + "</td>").join("") + "</tr>";
+            i++;
+          }
+          out.push(html + "</tbody></table>");
+          continue;
+        }
+
+        // blockquote
+        if (line.startsWith(">")) {
+          const body = [];
+          while (i < lines.length && lines[i].startsWith(">")) {
+            body.push(lines[i].replace(/^>\s?/, "")); i++;
+          }
+          out.push("<blockquote>" + render(body.join("\n")) + "</blockquote>");
+          continue;
+        }
+
+        // headings
+        const h = line.match(/^(#{1,4})\s+(.*)$/);
+        if (h) {
+          const n = h[1].length;
+          out.push("<h" + n + ">" + inline(h[2]) + "</h" + n + ">");
+          i++;
+          continue;
+        }
+
+        if (line.match(/^---+\s*$/)) { out.push("<hr />"); i++; continue; }
+
+        // lists, including - [ ] checkboxes
+        if (line.match(/^\s*([-*]|\d+\.)\s+/)) {
+          const ordered = /^\s*\d+\./.test(line);
+          let html = ordered ? "<ol>" : "<ul>";
+          while (i < lines.length && lines[i].match(/^\s*([-*]|\d+\.)\s+/)) {
+            let item = lines[i].replace(/^\s*([-*]|\d+\.)\s+/, "");
+            let cls = "";
+            const task = item.match(/^\[([ xX])\]\s*(.*)$/);
+            if (task) {
+              cls = ' class="task"';
+              item = '<input type="checkbox" disabled' +
+                     (task[1] !== " " ? " checked" : "") + " />" + task[2];
+              html += "<li" + cls + ">" + inline(item).replace(/&lt;input/, "<input")
+                        .replace(/\/&gt;/, "/>") + "</li>";
+            } else {
+              html += "<li>" + inline(item) + "</li>";
+            }
+            i++;
+          }
+          out.push(html + (ordered ? "</ol>" : "</ul>"));
+          continue;
+        }
+
+        if (line.trim() === "") { i++; continue; }
+
+        // paragraph
+        const para = [];
+        while (i < lines.length && lines[i].trim() !== "" &&
+               !lines[i].match(/^(#{1,4}\s|```|\||>|---+\s*$)/) &&
+               !lines[i].match(/^\s*([-*]|\d+\.)\s+/)) {
+          para.push(lines[i]); i++;
+        }
+        if (para.length) out.push("<p>" + inline(para.join(" ")) + "</p>");
+      }
+
+      return out.join("\n");
+    }
+
+    const out = document.querySelector("#out");
+    const links = document.querySelectorAll("nav a[data-doc]");
+
+    async function load(file) {
+      out.innerHTML = '<p class="loading">Loading&hellip;</p>';
+      try {
+        const res = await fetch(file);
+        if (!res.ok) throw new Error(res.status + " " + res.statusText);
+        out.innerHTML = render(await res.text());
+        window.scrollTo(0, 0);
+      } catch (err) {
+        out.innerHTML =
+          '<p class="error"><strong>Could not load ' + file + "</strong></p>" +
+          "<p>If you opened this page by double-clicking the file, that is why: " +
+          "the browser blocks reading other files that way.</p>" +
+          "<p>Open the project in VS Code and click <strong>Go Live</strong> instead.</p>";
+      }
+    }
+
+    function show() {
+      const id = location.hash.slice(1) || "02-setup";
+      let matched = null;
+      links.forEach(a => {
+        const on = a.dataset.doc === id + ".md";
+        a.classList.toggle("active", on);
+        if (on) matched = a.dataset.doc;
+      });
+      load(matched || "02-setup.md");
+    }
+
+    window.addEventListener("hashchange", show);
+    show();
+  </script>
+</body>
+</html>

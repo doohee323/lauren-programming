@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>04 &middot; Accordion</title>
+
+  <style>
+    :root {
+      --bg: #faf9f7;
+      --card: #ffffff;
+      --text: #1c1b19;
+      --muted: #8a8178;
+      --line: #e7e3dd;
+      --accent: #e0594b;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 56px 24px 80px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+
+    .wrap { max-width: 540px; margin: 0 auto; }
+
+    h1 { margin: 0 0 4px; font-size: 28px; }
+
+    .sub { margin: 0 0 32px; color: var(--muted); font-size: 14px; }
+
+    .accordion {
+      display: grid;
+      gap: 8px;
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    /* ---- the clickable header ----
+       This is a real <button>. That is not decoration:
+       a button is focusable and works with Enter and Space
+       for free. A <div> gives you none of that.
+    ------------------------------------------------- */
+    .panel-trigger {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+
+      padding: 18px 20px;
+      font-size: 16px;
+      font-family: inherit;
+      text-align: left;
+
+      background: transparent;
+      color: var(--text);
+      border: none;
+      cursor: pointer;
+    }
+
+    .panel-trigger:hover { color: var(--accent); }
+
+    /* Visible keyboard focus. Never remove this without
+       replacing it with something equally clear. */
+    .panel-trigger:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: -2px;
+    }
+
+    .chevron {
+      flex-shrink: 0;
+      color: var(--muted);
+      transition: transform 0.25s ease;
+    }
+
+    /* aria-expanded is the single source of truth.
+       The CSS reads it, so the JS only has to set one thing. */
+    .panel-trigger[aria-expanded="true"] .chevron {
+      transform: rotate(180deg);
+    }
+
+    /* ---- the sliding part ----
+       You cannot animate height:auto, so we animate
+       grid-template-rows between 0fr and 1fr instead.
+       The inner div must have min-height:0 or it refuses
+       to shrink.
+    ------------------------------------------------- */
+    .panel-body {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.25s ease;
+    }
+
+    .panel-body.open {
+      grid-template-rows: 1fr;
+    }
+
+    .panel-body-inner {
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .panel-body p {
+      margin: 0;
+      padding: 0 20px 20px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .controls {
+      margin-bottom: 20px;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    a {
+      display: inline-block;
+      margin-top: 32px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* Respect people who asked their system for less motion. */
+    @media (prefers-reduced-motion: reduce) {
+      .panel-body, .chevron { transition: none; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <h1>Accordion</h1>
+    <p class="sub">Graduation exercise, part 1</p>
+
+    <div class="controls">
+      <label>
+        <input type="checkbox" id="exclusive" />
+        Only one open at a time
+      </label>
+    </div>
+
+    <div class="accordion" id="accordion">
+
+      <div class="panel">
+        <button class="panel-trigger" aria-expanded="false" aria-controls="p1">
+          What is an accordion for?
+          <span class="chevron" aria-hidden="true">&#9662;</span>
+        </button>
+        <div class="panel-body" id="p1">
+          <div class="panel-body-inner">
+            <p>
+              It hides detail until someone asks for it. Use it when most
+              people only need one section. Do not use it to hide things
+              everyone needs &mdash; that just adds a click.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <button class="panel-trigger" aria-expanded="false" aria-controls="p2">
+          Should opening one close the others?
+          <span class="chevron" aria-hidden="true">&#9662;</span>
+        </button>
+        <div class="panel-body" id="p2">
+          <div class="panel-body-inner">
+            <p>
+              It depends on whether people need to compare sections. If they
+              do, closing one for them is infuriating. Flip the checkbox above
+              and feel the difference yourself.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <button class="panel-trigger" aria-expanded="false" aria-controls="p3">
+          Why is the header a button?
+          <span class="chevron" aria-hidden="true">&#9662;</span>
+        </button>
+        <div class="panel-body" id="p3">
+          <div class="panel-body-inner">
+            <p>
+              Try it: press Tab until the header is focused, then press Enter
+              or Space. It works, and you wrote no code for that. A div would
+              need a tabindex and a keydown handler to match it.
+            </p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <a href="../">&larr; Back to the list</a>
+  </div>
+
+  <script>
+    /* ============================================================
+       STAGE 4 - accordion
+
+       Nothing here is new syntax. It is querySelector,
+       addEventListener, classList, and forEach - all from
+       stages 1 to 3.
+
+       What IS new is caring about the details:
+       keyboard, screen readers, and animating a height
+       you do not know in advance.
+       ============================================================ */
+
+    const triggers = document.querySelectorAll(".panel-trigger");
+    const exclusive = document.querySelector("#exclusive");
+
+    function close(trigger) {
+      trigger.setAttribute("aria-expanded", "false");
+      document.querySelector("#" + trigger.getAttribute("aria-controls"))
+        .classList.remove("open");
+    }
+
+    function open(trigger) {
+      trigger.setAttribute("aria-expanded", "true");
+      document.querySelector("#" + trigger.getAttribute("aria-controls"))
+        .classList.add("open");
+    }
+
+    triggers.forEach((trigger) => {
+      trigger.addEventListener("click", () => {
+        // Ask the DOM what state we are in, instead of keeping
+        // a separate variable that can drift out of sync.
+        const isOpen = trigger.getAttribute("aria-expanded") === "true";
+
+        if (exclusive.checked) {
+          triggers.forEach((other) => close(other));
+        }
+
+        if (isOpen) {
+          close(trigger);
+        } else {
+          open(trigger);
+        }
+      });
+    });
+  </script>
+</body>
+</html>

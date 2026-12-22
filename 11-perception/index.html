@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>11 &middot; Felt Speed</title>
+  <style>
+    :root { --bg:#faf9f7; --card:#fff; --text:#1c1b19; --muted:#8a8178;
+            --line:#e7e3dd; --accent:#e0594b; --good:#3a7d5d; }
+    * { box-sizing:border-box; }
+    body { margin:0; padding:48px 24px 90px; background:var(--bg); color:var(--text);
+           font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; line-height:1.65; }
+    .wrap { max-width:620px; margin:0 auto; }
+    h1 { margin:0 0 4px; font-size:28px; }
+    .sub { margin:0 0 32px; color:var(--muted); font-size:14px; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:12px;
+            padding:22px; margin-bottom:16px; }
+    h2 { margin:0 0 6px; font-size:17px; }
+    .note { margin:0 0 14px; color:var(--muted); font-size:14px; }
+    .row { display:flex; gap:9px; align-items:center; flex-wrap:wrap; }
+    button { padding:10px 16px; font-size:14px; font-family:inherit; border:none;
+             border-radius:9px; background:var(--accent); color:#fff; cursor:pointer; }
+    button.quiet { background:transparent; color:var(--text); border:1px solid var(--line); }
+    button:hover { opacity:.88; }
+    button:disabled { opacity:.5; cursor:default; }
+
+    .stage { margin-top:13px; padding:15px; background:var(--bg);
+             border-radius:9px; min-height:92px; }
+
+    .skeleton div { height:11px; border-radius:5px; margin-bottom:8px;
+                    background:linear-gradient(90deg,var(--line) 25%,#f0ede8 50%,var(--line) 75%);
+                    background-size:200% 100%; animation:shimmer 1.3s infinite; }
+    @keyframes shimmer { to { background-position:-200% 0; } }
+
+    .spin { width:21px; height:21px; border:3px solid var(--line);
+            border-top-color:var(--accent); border-radius:50%;
+            animation:sp .8s linear infinite; }
+    @keyframes sp { to { transform:rotate(360deg); } }
+
+    .bar { height:7px; background:var(--line); border-radius:4px; overflow:hidden; }
+    .bar i { display:block; height:100%; width:0; background:var(--accent);
+             transition:width .2s linear; }
+    .time { font-size:12.5px; color:var(--muted); font-family:ui-monospace,Menlo,monospace; }
+    table { width:100%; border-collapse:collapse; font-size:14px; }
+    th, td { padding:9px 11px; border:1px solid var(--line); text-align:left; }
+    th { background:var(--bg); font-weight:600; }
+    a { color:var(--muted); font-size:14px; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Felt Speed</h1>
+  <p class="sub">11 &middot; The same wait, four ways</p>
+
+  <div class="card">
+    <p class="note" style="margin:0">
+      Every demo below takes <strong>exactly 2.5 seconds</strong>. Only the
+      waiting differs. Notice which ones you are willing to sit through.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>1. Nothing</h2>
+    <p class="note">No feedback at all. Did it even register your click?</p>
+    <div class="row"><button data-demo="none">Load</button><span class="time" id="t-none"></span></div>
+    <div class="stage" id="s-none"></div>
+  </div>
+
+  <div class="card">
+    <h2>2. A spinner</h2>
+    <p class="note">Confirms something is happening. Says nothing about how long.</p>
+    <div class="row"><button data-demo="spin">Load</button><span class="time" id="t-spin"></span></div>
+    <div class="stage" id="s-spin"></div>
+  </div>
+
+  <div class="card">
+    <h2>3. Progress</h2>
+    <p class="note">Now the wait has a shape, and an end you can see coming.</p>
+    <div class="row"><button data-demo="bar">Load</button><span class="time" id="t-bar"></span></div>
+    <div class="stage" id="s-bar"></div>
+  </div>
+
+  <div class="card">
+    <h2>4. A skeleton</h2>
+    <p class="note">
+      Shows the shape of what is coming. The page looks like it is
+      assembling rather than stalling.
+    </p>
+    <div class="row"><button data-demo="skel">Load</button><span class="time" id="t-skel"></span></div>
+    <div class="stage" id="s-skel"></div>
+  </div>
+
+  <div class="card">
+    <h2>Rough thresholds</h2>
+    <table>
+      <tr><th>Delay</th><th>What it feels like</th><th>What to do</th></tr>
+      <tr><td>under 100ms</td><td>instant</td><td>nothing</td></tr>
+      <tr><td>100ms &ndash; 1s</td><td>noticeable, still fine</td><td>a small state change on the button</td></tr>
+      <tr><td>1s &ndash; 3s</td><td>waiting</td><td>spinner, or a skeleton</td></tr>
+      <tr><td>over 3s</td><td>is it broken?</td><td>progress, and ideally something useful meanwhile</td></tr>
+    </table>
+    <p class="note" style="margin:14px 0 0">
+      These are not laws &mdash; they are a starting point for the argument
+      you will have with an engineer. &ldquo;It takes 4 seconds&rdquo; and
+      &ldquo;it <em>feels</em> like 4 seconds&rdquo; are different problems,
+      and the second one is often the cheaper fix.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>The part worth remembering</h2>
+    <p class="note" style="margin:0">
+      You cannot always make it faster. You can almost always make the
+      wait make sense. That is a design decision, and it costs the
+      engineer very little &mdash; which is exactly the kind of request
+      that gets built.
+    </p>
+  </div>
+
+  <a href="../">&larr; Back to the list</a>
+</div>
+
+<script>
+  const WAIT = 2500;
+
+  const stages = {
+    none: () => "",
+    spin: () => '<div class="spin"></div>',
+    bar:  () => '<div class="bar"><i id="fill"></i></div>',
+    skel: () => '<div class="skeleton"><div style="width:65%"></div>' +
+                '<div style="width:92%"></div><div style="width:78%"></div>' +
+                '<div style="width:45%"></div></div>'
+  };
+
+  document.querySelectorAll("[data-demo]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const kind = btn.dataset.demo;
+      const stage = document.querySelector("#s-" + kind);
+      const time = document.querySelector("#t-" + kind);
+
+      btn.disabled = true;
+      time.textContent = "";
+      stage.innerHTML = stages[kind]();
+
+      const started = performance.now();
+
+      if (kind === "bar") {
+        const fill = stage.querySelector("#fill");
+        let p = 0;
+        const step = setInterval(() => {
+          p += 100 / (WAIT / 200);
+          fill.style.width = Math.min(100, p) + "%";
+          if (p >= 100) clearInterval(step);
+        }, 200);
+      }
+
+      setTimeout(() => {
+        stage.innerHTML =
+          '<div style="font-size:14px">Loaded.</div>' +
+          '<div class="note" style="margin:5px 0 0">' +
+          'Here is the content you were waiting for.</div>';
+        time.textContent = "took " + Math.round(performance.now() - started) + "ms";
+        btn.disabled = false;
+      }, WAIT);
+    });
+  });
+</script>
+</body>
+</html>

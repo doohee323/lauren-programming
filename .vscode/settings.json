@@ -1,0 +1,23 @@
+{
+  "liveServer.settings.root": "/",
+  "liveServer.settings.CustomBrowser": "chrome",
+  "liveServer.settings.donotShowInfoMsg": true,
+  "liveServer.settings.donotVerifyTags": true,
+
+  "editor.formatOnSave": true,
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "editor.tabSize": 2,
+  "editor.wordWrap": "on",
+  "editor.minimap.enabled": false,
+  "editor.fontSize": 15,
+  "editor.lineHeight": 1.7,
+
+  "files.autoSave": "afterDelay",
+  "files.autoSaveDelay": 800,
+
+  "workbench.startupEditor": "none",
+  "explorer.compactFolders": false,
+
+  "git.enableSmartCommit": true,
+  "git.confirmSync": false
+}

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lauren's Lab</title>
+  <style>
+    :root {
+      --bg: #faf9f7;
+      --card: #ffffff;
+      --text: #1c1b19;
+      --muted: #6f6a63;
+      --line: #e7e3dd;
+      --accent: #e0594b;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 64px 24px 96px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+
+    .wrap { max-width: 720px; margin: 0 auto; }
+
+    h1 {
+      font-size: 36px;
+      margin: 0 0 8px;
+      letter-spacing: -0.02em;
+    }
+
+    .sub {
+      color: var(--muted);
+      margin: 0 0 48px;
+      font-size: 15px;
+    }
+
+    .list { display: grid; gap: 12px; }
+
+    .item {
+      display: block;
+      padding: 20px 24px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .item:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+
+    .item strong {
+      display: block;
+      font-size: 17px;
+      margin-bottom: 2px;
+    }
+
+    .item span {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .soon {
+      padding: 20px 24px;
+      border: 1px dashed var(--line);
+      border-radius: 14px;
+      color: var(--muted);
+      font-size: 14px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Lauren's Lab</h1>
+    <p class="sub">Things I built</p>
+
+    <div class="list">
+      <a class="item" href="00-start/">
+        <strong>00 &middot; Start</strong>
+        <span>Write your name, change a color</span>
+      </a>
+
+      <a class="item" href="01-button/">
+        <strong>01 &middot; Button</strong>
+        <span>Click it and something changes</span>
+      </a>
+
+      <a class="item" href="02-darkmode/">
+        <strong>02 &middot; Dark mode</strong>
+        <span>A button that remembers</span>
+      </a>
+
+      <a class="item" href="03-list/">
+        <strong>03 &middot; List</strong>
+        <span>Many things at once</span>
+      </a>
+
+      <a class="item" href="04-accordion/">
+        <strong>04 &middot; Accordion</strong>
+        <span>Open one thing, hide the rest</span>
+      </a>
+
+      <a class="item" href="05-modal/">
+        <strong>05 &middot; Modal</strong>
+        <span>A box that takes over</span>
+      </a>
+
+      <a class="item" href="06-eventloop/">
+        <strong>06 &middot; One Lane</strong>
+        <span>Why a page freezes</span>
+      </a>
+
+      <a class="item" href="07-network/">
+        <strong>07 &middot; Round Trip</strong>
+        <span>Your tap and the server</span>
+      </a>
+
+      <a class="item" href="08-rendering/">
+        <strong>08 &middot; Drawn</strong>
+        <span>CSS to pixels</span>
+      </a>
+
+      <a class="item" href="09-state/">
+        <strong>09 &middot; Where Things Live</strong>
+        <span>What survives a reload</span>
+      </a>
+
+      <a class="item" href="10-frameworks/">
+        <strong>10 &middot; Frameworks</strong>
+        <span>One cart, three ways</span>
+      </a>
+
+      <a class="item" href="11-perception/">
+        <strong>11 &middot; Felt Speed</strong>
+        <span>The same wait, four ways</span>
+      </a>
+
+      <a class="item" href="playground/">
+        <strong>Playground</strong>
+        <span>Do whatever you want</span>
+      </a>
+
+      <div class="soon">More gets added here</div>
+
+      <a class="item" href="docs/" style="margin-top:24px">
+        <strong>Docs</strong>
+        <span>How to set up, and what to build next</span>
+      </a>
+    </div>
+  </div>
+</body>
+</html>

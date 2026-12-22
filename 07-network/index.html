@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>07 &middot; The Round Trip</title>
+  <style>
+    :root { --bg:#faf9f7; --card:#fff; --text:#1c1b19; --muted:#8a8178;
+            --line:#e7e3dd; --accent:#e0594b; --good:#3a7d5d; }
+    * { box-sizing:border-box; }
+    body { margin:0; padding:48px 24px 90px; background:var(--bg); color:var(--text);
+           font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; line-height:1.65; }
+    .wrap { max-width:620px; margin:0 auto; }
+    h1 { margin:0 0 4px; font-size:28px; }
+    .sub { margin:0 0 32px; color:var(--muted); font-size:14px; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:12px;
+            padding:22px; margin-bottom:16px; }
+    h2 { margin:0 0 6px; font-size:17px; }
+    .note { margin:0 0 16px; color:var(--muted); font-size:14px; }
+    .row { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+
+    .heart { font-size:30px; line-height:1; background:none; border:none;
+             cursor:pointer; padding:4px; transition:transform .12s ease; }
+    .heart:active { transform:scale(.85); }
+    .heart.on { filter:none; }
+    .heart.off { filter:grayscale(1) opacity(.35); }
+
+    .count { font-size:15px; color:var(--muted); min-width:64px; }
+    .state { font-size:13px; font-family:ui-monospace,Menlo,monospace; color:var(--muted); }
+
+    label { font-size:14px; color:var(--muted); display:flex; align-items:center; gap:7px; }
+    select { padding:7px 10px; font-family:inherit; font-size:14px;
+             border:1px solid var(--line); border-radius:8px; background:var(--card); }
+
+    .log { margin-top:16px; padding:13px; background:var(--bg); border-radius:9px;
+           font-family:ui-monospace,Menlo,monospace; font-size:12.5px;
+           color:var(--muted); max-height:150px; overflow-y:auto; }
+    .log div { margin-bottom:3px; }
+    .log .fail { color:var(--accent); }
+    .log .ok { color:var(--good); }
+    a { color:var(--muted); font-size:14px; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <h1>The Round Trip</h1>
+  <p class="sub">07 &middot; What happens between your tap and the server</p>
+
+  <div class="card">
+    <div class="row" style="justify-content:space-between">
+      <label>
+        Network
+        <select id="speed">
+          <option value="120">fast (120ms)</option>
+          <option value="900" selected>slow (900ms)</option>
+          <option value="2500">awful (2.5s)</option>
+        </select>
+      </label>
+      <label>
+        <input type="checkbox" id="fail" /> make it fail
+      </label>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Wait for the server</h2>
+    <p class="note">
+      The honest approach: tap, then wait for confirmation before the
+      heart changes. Nothing is ever a lie &mdash; but on a slow network
+      it feels broken, and you will tap again.
+    </p>
+    <div class="row">
+      <button class="heart off" id="h1">&#10084;&#65039;</button>
+      <span class="count" id="c1">0 likes</span>
+      <span class="state" id="s1">idle</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Assume it worked</h2>
+    <p class="note">
+      What real apps do. The heart fills instantly, the request goes out
+      behind it, and if it fails the change is rolled back. Try it with
+      <strong>make it fail</strong> ticked.
+    </p>
+    <div class="row">
+      <button class="heart off" id="h2">&#10084;&#65039;</button>
+      <span class="count" id="c2">0 likes</span>
+      <span class="state" id="s2">idle</span>
+    </div>
+    <div class="log" id="log"></div>
+  </div>
+
+  <a href="../">&larr; Back to the list</a>
+</div>
+
+<script>
+  /* ============================================================
+     There is no real server here. `server()` fakes one: it waits,
+     then either succeeds or throws. That is enough, because the
+     interesting part is what YOUR page does while it waits.
+     ============================================================ */
+
+  const speed = document.querySelector("#speed");
+  const fail = document.querySelector("#fail");
+  const logBox = document.querySelector("#log");
+
+  function log(msg, cls) {
+    const d = document.createElement("div");
+    if (cls) d.className = cls;
+    d.textContent = msg;
+    logBox.prepend(d);
+  }
+
+  function server() {
+    const wait = Number(speed.value);
+    return new Promise((resolve, reject) => {
+      setTimeout(() => {
+        if (fail.checked) reject(new Error("network error"));
+        else resolve({ ok: true });
+      }, wait);
+    });
+  }
+
+  // ---------- 1. wait for the server ----------
+  let liked1 = false, count1 = 0, busy1 = false;
+  const h1 = document.querySelector("#h1"),
+        c1 = document.querySelector("#c1"),
+        s1 = document.querySelector("#s1");
+
+  h1.addEventListener("click", async () => {
+    if (busy1) return;              // ignore taps while in flight
+    busy1 = true;
+    s1.textContent = "waiting for server...";
+
+    try {
+      await server();
+      liked1 = !liked1;
+      count1 += liked1 ? 1 : -1;
+      h1.className = "heart " + (liked1 ? "on" : "off");
+      c1.textContent = count1 + " likes";
+      s1.textContent = "confirmed";
+    } catch {
+      s1.textContent = "failed - nothing changed";
+    }
+    busy1 = false;
+  });
+
+  // ---------- 2. assume it worked (optimistic) ----------
+  let liked2 = false, count2 = 0;
+  const h2 = document.querySelector("#h2"),
+        c2 = document.querySelector("#c2"),
+        s2 = document.querySelector("#s2");
+
+  function paint2() {
+    h2.className = "heart " + (liked2 ? "on" : "off");
+    c2.textContent = count2 + " likes";
+  }
+
+  h2.addEventListener("click", async () => {
+    // 1. Change the screen RIGHT NOW.
+    const prevLiked = liked2, prevCount = count2;
+    liked2 = !liked2;
+    count2 += liked2 ? 1 : -1;
+    paint2();
+    s2.textContent = "sent, not confirmed";
+    log("tap -> screen updated immediately");
+
+    // 2. Tell the server afterwards.
+    try {
+      await server();
+      s2.textContent = "confirmed";
+      log("server agreed", "ok");
+    } catch {
+      // 3. It failed, so undo what we promised.
+      liked2 = prevLiked;
+      count2 = prevCount;
+      paint2();
+      s2.textContent = "failed - rolled back";
+      log("server refused -> rolled back", "fail");
+    }
+  });
+</script>
+</body>
+</html>

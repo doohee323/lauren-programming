@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>03 &middot; List</title>
+
+  <style>
+    :root {
+      --bg: #faf9f7;
+      --card: #ffffff;
+      --text: #1c1b19;
+      --muted: #8a8178;
+      --line: #e7e3dd;
+      --accent: #e0594b;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 56px 24px 80px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+
+    .wrap { max-width: 480px; margin: 0 auto; }
+
+    h1 { margin: 0 0 4px; font-size: 28px; }
+
+    .count {
+      margin: 0 0 28px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* ---- the input row ---- */
+
+    form {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    input {
+      flex: 1;
+      padding: 13px 16px;
+      font-size: 15px;
+      font-family: inherit;
+
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    button {
+      padding: 13px 20px;
+      font-size: 15px;
+      font-family: inherit;
+
+      background: var(--accent);
+      color: white;
+      border: none;
+      border-radius: 10px;
+
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+
+    button:hover { opacity: 0.85; }
+
+    /* ---- the list ---- */
+
+    ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 8px;
+    }
+
+    li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+
+      padding: 14px 16px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+
+      cursor: pointer;
+      transition: opacity 0.2s ease;
+    }
+
+    /* How a finished item looks. The JS just adds this label. */
+    li.done {
+      opacity: 0.45;
+    }
+
+    li.done .text {
+      text-decoration: line-through;
+    }
+
+    .text { flex: 1; }
+
+    .remove {
+      padding: 4px 8px;
+      font-size: 13px;
+
+      background: transparent;
+      color: var(--muted);
+      border: none;
+      border-radius: 6px;
+    }
+
+    .remove:hover {
+      background: var(--bg);
+      color: var(--accent);
+    }
+
+    /* Shown only when there is nothing in the list */
+    .empty {
+      padding: 32px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+      border: 1px dashed var(--line);
+      border-radius: 10px;
+    }
+
+    a {
+      display: inline-block;
+      margin-top: 32px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <h1>Things to do</h1>
+    <p class="count" id="count"></p>
+
+    <form id="form">
+      <input id="input" placeholder="What needs doing?" autocomplete="off" />
+      <button type="submit">Add</button>
+    </form>
+
+    <ul id="list"></ul>
+
+    <a href="../">&larr; Back to the list</a>
+  </div>
+
+  <script>
+    /* ============================================================
+       STAGE 3 - many things at once
+
+       Up to now you changed ONE thing that was already on the page.
+       Now the page starts empty and JavaScript builds it.
+
+       The big idea:
+         keep the data in one place, and redraw the screen from it.
+       ============================================================ */
+
+    const form = document.querySelector("#form");
+    const input = document.querySelector("#input");
+    const list = document.querySelector("#list");
+    const count = document.querySelector("#count");
+
+    /* ---- 1. AN ARRAY -------------------------------------------
+       One box that holds many things, in order.
+       Each thing here is an object: an id, a label, and whether
+       it's done. The id is how we tell items apart later.
+    ------------------------------------------------------------- */
+    let todos = [
+      { id: 1, text: "Open this file in VS Code", done: true },
+      { id: 2, text: "Add something of your own", done: false },
+    ];
+
+    // Every new item needs its own id. This hands out the next one.
+    let nextId = 3;
+
+    /* ---- 2. A FUNCTION -----------------------------------------
+       A named set of steps you can run whenever you want.
+       This one wipes the list and draws it again from `todos`.
+
+       Calling it is cheap, so we call it after every change
+       instead of trying to patch the screen by hand.
+    ------------------------------------------------------------- */
+    function render() {
+      list.innerHTML = "";
+
+      if (todos.length === 0) {
+        list.innerHTML = '<p class="empty">Nothing here yet</p>';
+        count.textContent = "";
+        return;
+      }
+
+      /* ---- 3. A LOOP -------------------------------------------
+         forEach runs the same steps once per item.
+         Two items or two hundred, the code below is identical.
+      ----------------------------------------------------------- */
+      todos.forEach((todo) => {
+        const li = document.createElement("li");
+
+        if (todo.done) {
+          li.classList.add("done");
+        }
+
+        li.innerHTML = `
+          <span class="text"></span>
+          <button class="remove">remove</button>
+        `;
+
+        // textContent, not innerHTML, so typed characters like < stay text
+        li.querySelector(".text").textContent = todo.text;
+
+        // Click the row -> flip done
+        li.addEventListener("click", () => {
+          todo.done = !todo.done;
+          render();
+        });
+
+        // Click remove -> drop this one
+        li.querySelector(".remove").addEventListener("click", (event) => {
+          // without this, the row's own click would fire too
+          event.stopPropagation();
+
+          // Keep everything whose id is not this one.
+          // We match on id, not on position: positions shift when
+          // something is removed, ids never do.
+          todos = todos.filter((item) => item.id !== todo.id);
+          render();
+        });
+
+        list.appendChild(li);
+      });
+
+      const left = todos.filter((todo) => !todo.done).length;
+      count.textContent = left + " left of " + todos.length;
+    }
+
+    /* ---- 4. THE FORM -------------------------------------------
+       Using a <form> means Enter works for free.
+       preventDefault stops the browser reloading the page.
+    ------------------------------------------------------------- */
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      const text = input.value.trim();
+      if (text === "") return;
+
+      todos.push({ id: nextId, text: text, done: false });
+      nextId = nextId + 1;
+
+      input.value = "";
+      input.focus();   // cursor stays put, so you can keep typing
+
+      render();
+    });
+
+    // Draw it once when the page opens
+    render();
+  </script>
+</body>
+</html>

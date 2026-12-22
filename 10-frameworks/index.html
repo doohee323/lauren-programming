@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>10 &middot; Why Frameworks Exist</title>
+  <style>
+    :root { --bg:#faf9f7; --card:#fff; --text:#1c1b19; --muted:#8a8178;
+            --line:#e7e3dd; --accent:#e0594b; --good:#3a7d5d; }
+    * { box-sizing:border-box; }
+    body { margin:0; padding:48px 24px 90px; background:var(--bg); color:var(--text);
+           font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; line-height:1.65; }
+    .wrap { max-width:660px; margin:0 auto; }
+    h1 { margin:0 0 4px; font-size:28px; }
+    .sub { margin:0 0 32px; color:var(--muted); font-size:14px; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:12px;
+            padding:22px; margin-bottom:16px; }
+    h2 { margin:0 0 6px; font-size:17px; }
+    .note { margin:0 0 14px; color:var(--muted); font-size:14px; }
+    .row { display:flex; gap:9px; align-items:center; flex-wrap:wrap; }
+    button { padding:9px 15px; font-size:14px; font-family:inherit; border:none;
+             border-radius:8px; background:var(--accent); color:#fff; cursor:pointer; }
+    button.quiet { background:transparent; color:var(--text); border:1px solid var(--line); }
+    button:hover { opacity:.88; }
+    .panel { background:var(--bg); border-radius:9px; padding:15px; margin-top:12px; }
+    .cart-line { display:flex; justify-content:space-between; padding:5px 0; font-size:14px; }
+    .total { font-weight:600; border-top:1px solid var(--line); margin-top:7px; padding-top:7px; }
+    pre { background:var(--bg); padding:14px 16px; border-radius:9px; overflow-x:auto;
+          font-size:12.5px; line-height:1.55; margin:10px 0 0; }
+    code { font-family:ui-monospace,Menlo,monospace; }
+    .bad { color:var(--accent); }
+    .good { color:var(--good); }
+    table { width:100%; border-collapse:collapse; font-size:14px; }
+    th, td { padding:9px 11px; border:1px solid var(--line); text-align:left; vertical-align:top; }
+    th { background:var(--bg); font-weight:600; }
+    a { color:var(--muted); font-size:14px; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Why Frameworks Exist</h1>
+  <p class="sub">10 &middot; The same cart, built three ways</p>
+
+  <div class="card">
+    <p class="note" style="margin:0">
+      React, Vue, Svelte &mdash; you keep hearing these names. They all solve
+      one problem, and you have already met it. Here it is, isolated.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>Way 1 &middot; Patch the screen by hand <span class="bad">&larr; the trap</span></h2>
+    <p class="note">
+      Every button has to remember to update the count, the total,
+      <em>and</em> the empty message. Miss one and the screen starts lying.
+    </p>
+    <div class="row">
+      <button data-add1="Coffee">add coffee &pound;3</button>
+      <button data-add1="Cake">add cake &pound;5</button>
+      <button class="quiet" id="clear1">clear</button>
+    </div>
+    <div class="panel" id="cart1"></div>
+    <p class="note" style="margin:12px 0 0">
+      <strong>Spot the bug:</strong> press clear. The item count in the header
+      does not reset, because that line was forgotten. This is not a silly
+      mistake &mdash; it is what always happens eventually.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>Way 2 &middot; Redraw everything <span class="good">&larr; what you did in Stage 3</span></h2>
+    <p class="note">
+      One <code>render()</code> builds the whole panel from the data. Nothing
+      can drift, because nothing is updated individually.
+    </p>
+    <div class="row">
+      <button data-add2="Coffee">add coffee &pound;3</button>
+      <button data-add2="Cake">add cake &pound;5</button>
+      <button class="quiet" id="clear2">clear</button>
+    </div>
+    <div class="panel" id="cart2"></div>
+    <p class="note" style="margin:12px 0 0">
+      Correct, and simple. The cost: it rebuilds every element each time.
+      Fine here. Not fine for a list of 5,000 rows, or if you are typing in
+      an input that gets destroyed and recreated under you.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>Way 3 &middot; What a framework does</h2>
+    <p class="note">
+      You write Way 2 &mdash; describe the screen from the data. The framework
+      compares the new description with the old one and changes only the
+      parts that actually differ.
+    </p>
+    <pre><code>// roughly what React means by this:
+function Cart(items) {
+  return items.map(i =&gt; &lt;li&gt;{i.name}&lt;/li&gt;)
+}
+// you describe. it works out the minimum set of DOM edits.</code></pre>
+    <p class="note" style="margin:12px 0 0">
+      That is the whole pitch: <strong>the safety of Way 2 with the
+      efficiency of Way 1</strong>, without you hand-writing Way 1.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>So when do you need one?</h2>
+    <table>
+      <tr><th>Situation</th><th>Honest answer</th></tr>
+      <tr><td>A landing page, a form, a portfolio</td><td>You do not. Plain files are faster to build and faster to load.</td></tr>
+      <tr><td>A dashboard with live data in many places</td><td>Probably yes.</td></tr>
+      <tr><td>Hundreds of rows updating constantly</td><td>Yes.</td></tr>
+      <tr><td>Working on a team that already uses one</td><td>Yes, and that is a perfectly good reason.</td></tr>
+    </table>
+    <p class="note" style="margin:14px 0 0">
+      For a designer this matters in a concrete way: a framework makes some
+      interactions cheap and others expensive. Knowing which is which is how
+      you tell whether &ldquo;that will take two weeks&rdquo; is really true.
+    </p>
+  </div>
+
+  <a href="../">&larr; Back to the list</a>
+</div>
+
+<script>
+  const PRICE = { Coffee: 3, Cake: 5 };
+
+  /* ---------- Way 1: manual patching (contains a real bug) ---------- */
+  const cart1 = document.querySelector("#cart1");
+  let items1 = [];
+
+  cart1.innerHTML = '<div id="head1" class="cart-line"><span>0 items</span></div>' +
+                    '<div id="body1"></div>' +
+                    '<div class="cart-line total"><span>Total</span><span id="tot1">&pound;0</span></div>';
+
+  document.querySelectorAll("[data-add1]").forEach(b => {
+    b.addEventListener("click", () => {
+      const name = b.dataset.add1;
+      items1.push(name);
+
+      // update the list
+      const line = document.createElement("div");
+      line.className = "cart-line";
+      line.innerHTML = "<span>" + name + "</span><span>&pound;" + PRICE[name] + "</span>";
+      document.querySelector("#body1").appendChild(line);
+
+      // update the total
+      document.querySelector("#tot1").innerHTML =
+        "&pound;" + items1.reduce((s, n) => s + PRICE[n], 0);
+
+      // update the header
+      document.querySelector("#head1").innerHTML =
+        "<span>" + items1.length + " items</span>";
+    });
+  });
+
+  document.querySelector("#clear1").addEventListener("click", () => {
+    items1 = [];
+    document.querySelector("#body1").innerHTML = "";
+    document.querySelector("#tot1").innerHTML = "&pound;0";
+    // BUG ON PURPOSE: the header is never reset here.
+  });
+
+  /* ---------- Way 2: one render, from the data ---------- */
+  const cart2 = document.querySelector("#cart2");
+  let items2 = [];
+
+  function render2() {
+    const total = items2.reduce((s, n) => s + PRICE[n], 0);
+
+    cart2.innerHTML =
+      '<div class="cart-line"><span>' + items2.length + ' items</span></div>' +
+      (items2.length === 0
+        ? '<div class="cart-line" style="opacity:.5">nothing yet</div>'
+        : items2.map(n =>
+            '<div class="cart-line"><span>' + n +
+            '</span><span>&pound;' + PRICE[n] + '</span></div>').join("")) +
+      '<div class="cart-line total"><span>Total</span><span>&pound;' + total + '</span></div>';
+  }
+
+  document.querySelectorAll("[data-add2]").forEach(b => {
+    b.addEventListener("click", () => { items2.push(b.dataset.add2); render2(); });
+  });
+  document.querySelector("#clear2").addEventListener("click", () => { items2 = []; render2(); });
+
+  render2();
+</script>
+</body>
+</html>

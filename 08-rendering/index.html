@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>08 &middot; How It Gets Drawn</title>
+  <style>
+    :root { --bg:#faf9f7; --card:#fff; --text:#1c1b19; --muted:#8a8178;
+            --line:#e7e3dd; --accent:#e0594b; --good:#3a7d5d; }
+    * { box-sizing:border-box; }
+    body { margin:0; padding:48px 24px 90px; background:var(--bg); color:var(--text);
+           font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; line-height:1.65; }
+    .wrap { max-width:620px; margin:0 auto; }
+    h1 { margin:0 0 4px; font-size:28px; }
+    .sub { margin:0 0 32px; color:var(--muted); font-size:14px; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:12px;
+            padding:22px; margin-bottom:16px; }
+    h2 { margin:0 0 6px; font-size:17px; }
+    .note { margin:0 0 16px; color:var(--muted); font-size:14px; }
+    .row { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+    button { padding:10px 16px; font-size:14px; font-family:inherit; border:none;
+             border-radius:9px; background:var(--accent); color:#fff; cursor:pointer; }
+    button.quiet { background:transparent; color:var(--text); border:1px solid var(--line); }
+    button:hover { opacity:.88; }
+    .out { margin-top:13px; font-size:13px; color:var(--muted);
+           font-family:ui-monospace,Menlo,monospace; white-space:pre-wrap; }
+
+    .track { position:relative; height:46px; margin-top:14px;
+             background:var(--bg); border-radius:9px; overflow:hidden; }
+    .ball { position:absolute; top:8px; width:30px; height:30px;
+            border-radius:50%; background:var(--accent); }
+
+    /* animating `left` makes the browser redo layout every frame */
+    .ball.slow { left:0; transition:left 1.1s linear; }
+    .ball.slow.go { left:calc(100% - 30px); }
+
+    /* transform is handled later in the pipeline - no layout work */
+    .ball.fast { left:0; transition:transform 1.1s linear; background:var(--good); }
+    /* The track is the reference, not the viewport. The ball is 30px
+       wide, so it must move the track's width minus its own. */
+    .ball.fast.go { transform:translateX(calc(var(--travel, 0px))); }
+
+    .bars { display:flex; gap:3px; align-items:flex-end; height:52px; margin-top:12px; }
+    .bar { flex:1; background:var(--line); border-radius:3px 3px 0 0; }
+    a { color:var(--muted); font-size:14px; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <h1>How It Gets Drawn</h1>
+  <p class="sub">08 &middot; From your CSS to pixels on glass</p>
+
+  <div class="card">
+    <h2>The pipeline</h2>
+    <p class="note">Every visual change goes through some of these, in order:</p>
+    <p style="font-family:ui-monospace,Menlo,monospace;font-size:13px;margin:0">
+      <strong>Style</strong> &rarr; <strong>Layout</strong> &rarr;
+      <strong>Paint</strong> &rarr; <strong>Composite</strong>
+    </p>
+    <p class="note" style="margin-top:12px;margin-bottom:0">
+      <strong>Layout</strong> = working out where everything goes. Expensive,
+      because moving one thing can move everything after it.<br />
+      <strong>Composite</strong> = sliding already-painted layers around. Cheap.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>Measure your frame budget</h2>
+    <p class="note">
+      Screens usually redraw 60 times a second. That gives you about
+      <strong>16ms</strong> per frame. Here is what this page actually manages:
+    </p>
+    <div class="row"><button id="fpsBtn">Measure for 2 seconds</button></div>
+    <div class="bars" id="bars"></div>
+    <div class="out" id="fpsOut"></div>
+  </div>
+
+  <div class="card">
+    <h2>Two ways to move a ball</h2>
+    <p class="note">
+      Same distance, same duration. The red one animates <code>left</code>,
+      which forces layout every frame. The green one animates
+      <code>transform</code>, which does not.
+    </p>
+    <div class="row">
+      <button class="quiet" id="moveBtn">Move both</button>
+      <span class="out" id="moveOut" style="margin:0"></span>
+    </div>
+    <div class="track"><div class="ball slow" id="ballSlow"></div></div>
+    <div class="track"><div class="ball fast" id="ballFast"></div></div>
+    <p class="note" style="margin:12px 0 0">
+      On a fast machine both look fine. Tick the box below to put the
+      main thread under load &mdash; then the difference shows.
+    </p>
+    <label class="note" style="display:flex;gap:7px;align-items:center;margin-top:8px">
+      <input type="checkbox" id="load" /> add background work while animating
+    </label>
+  </div>
+
+  <a href="../">&larr; Back to the list</a>
+</div>
+
+<script>
+  /* ---- frame budget ---- */
+  document.querySelector("#fpsBtn").addEventListener("click", () => {
+    const frames = [];
+    let last = performance.now();
+    const end = last + 2000;
+
+    function tick(now) {
+      frames.push(now - last);
+      last = now;
+      if (now < end) requestAnimationFrame(tick);
+      else report(frames);
+    }
+    requestAnimationFrame(tick);
+  });
+
+  function report(frames) {
+    const avg = frames.reduce((a, b) => a + b, 0) / frames.length;
+    const worst = Math.max(...frames);
+    const late = frames.filter(f => f > 16.7).length;
+
+    document.querySelector("#fpsOut").textContent =
+      "frames: " + frames.length +
+      "\naverage: " + avg.toFixed(1) + "ms  (" + Math.round(1000 / avg) + " fps)" +
+      "\nworst:   " + worst.toFixed(1) + "ms" +
+      "\nover budget: " + late + " frames";
+
+    // draw each frame as a bar; taller = slower = worse
+    const bars = document.querySelector("#bars");
+    bars.innerHTML = "";
+    frames.slice(0, 90).forEach(f => {
+      const b = document.createElement("div");
+      b.className = "bar";
+      b.style.height = Math.min(100, (f / 33) * 100) + "%";
+      if (f > 16.7) b.style.background = "var(--accent)";
+      bars.appendChild(b);
+    });
+  }
+
+  /* ---- the two balls ---- */
+  const slow = document.querySelector("#ballSlow");
+  const fast = document.querySelector("#ballFast");
+  const load = document.querySelector("#load");
+
+  function sizeTravel() {
+    // how far the green ball must move to match the red one
+    const track = fast.parentElement.clientWidth;
+    fast.style.setProperty("--travel", (track - fast.offsetWidth) + "px");
+  }
+  sizeTravel();
+  window.addEventListener("resize", sizeTravel);
+
+  document.querySelector("#moveBtn").addEventListener("click", () => {
+    sizeTravel();
+    slow.classList.remove("go");
+    fast.classList.remove("go");
+    document.querySelector("#moveOut").textContent = "";
+
+    requestAnimationFrame(() => {
+      slow.classList.add("go");
+      fast.classList.add("go");
+
+      if (load.checked) {
+        // Chew on the main thread during the animation. The green ball
+        // keeps gliding because the compositor runs separately; the red
+        // one stutters because it needs the main thread for layout.
+        let n = 0;
+        const stop = performance.now() + 1100;
+        (function chew() {
+          const slice = performance.now() + 12;
+          while (performance.now() < slice) n++;
+          if (performance.now() < stop) setTimeout(chew, 0);
+          else document.querySelector("#moveOut").textContent = "load finished";
+        })();
+      }
+    });
+
+    setTimeout(() => {
+      slow.classList.remove("go");
+      fast.classList.remove("go");
+    }, 1600);
+  });
+</script>
+</body>
+</html>
