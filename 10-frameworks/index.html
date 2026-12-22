@@ -29,6 +29,9 @@
           font-size:12.5px; line-height:1.55; margin:10px 0 0; }
     code { font-family:ui-monospace,Menlo,monospace; }
     .bad { color:var(--accent); }
+    .box { width:34px; height:34px; border-radius:7px; background:var(--accent); }
+    .out { margin-top:12px; font-size:13px; color:var(--muted);
+           font-family:ui-monospace,Menlo,monospace; }
     .good { color:var(--good); }
     table { width:100%; border-collapse:collapse; font-size:14px; }
     th, td { padding:9px 11px; border:1px solid var(--line); text-align:left; vertical-align:top; }
@@ -120,6 +123,157 @@ function Cart(items) {
     </p>
   </div>
 
+  <div class="card">
+    <h2>A short history of the names</h2>
+    <p class="note">
+      You'll hear these in job ads and in old code. Each one solved the
+      pain of the era before it.
+    </p>
+    <table>
+      <tr><th>Era</th><th>Name</th><th>The problem it solved</th></tr>
+      <tr>
+        <td>2006&ndash;2014</td>
+        <td><strong>jQuery</strong></td>
+        <td>Browsers disagreed about everything. jQuery hid the differences.</td>
+      </tr>
+      <tr>
+        <td>2011&ndash;today</td>
+        <td><strong>Bootstrap</strong></td>
+        <td>Every site rebuilt buttons, grids and navbars from scratch.</td>
+      </tr>
+      <tr>
+        <td>2013&ndash;today</td>
+        <td><strong>React</strong> / Vue</td>
+        <td>Screens drifting out of sync with data &mdash; the bug in cart 1.</td>
+      </tr>
+      <tr>
+        <td>2016&ndash;today</td>
+        <td><strong>Svelte</strong>, Solid</td>
+        <td>Frameworks themselves got heavy. These do the work up front.</td>
+      </tr>
+      <tr>
+        <td>2019&ndash;today</td>
+        <td><strong>Tailwind</strong></td>
+        <td>Bootstrap sites all looked like Bootstrap sites.</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>Why jQuery existed</h2>
+    <p class="note">
+      This is the single most famous line in web history. Both buttons
+      below do the same thing.
+    </p>
+    <pre><code>// jQuery, 2006
+$(".box").hide();
+
+// plain JavaScript, back then
+var els = document.getElementsByClassName("box");
+for (var i = 0; i &lt; els.length; i++) els[i].style.display = "none";</code></pre>
+    <p class="note" style="margin-top:14px">
+      That <code>$</code> is just a function name, not magic. The demo below
+      defines a tiny version of it &mdash; about ten lines &mdash; so you can see
+      there is nothing mysterious inside.
+    </p>
+    <div class="row">
+      <button id="plainBtn">hide with plain JS</button>
+      <button class="quiet" id="jqBtn">hide with $()</button>
+      <button class="quiet" id="resetBtn">reset</button>
+    </div>
+    <div class="row" id="boxes" style="margin-top:14px">
+      <span class="box"></span><span class="box"></span>
+      <span class="box"></span><span class="box"></span>
+    </div>
+    <div class="out" id="jqOut"></div>
+  </div>
+
+  <div class="card">
+    <h2>Do you still need jQuery?</h2>
+    <p class="note">
+      No &mdash; and this is the interesting part. The browser absorbed it.
+    </p>
+    <table>
+      <tr><th>jQuery</th><th>Plain JavaScript today</th></tr>
+      <tr><td><code>$(sel)</code></td><td><code>document.querySelectorAll(sel)</code></td></tr>
+      <tr><td><code>.on("click", f)</code></td><td><code>.addEventListener("click", f)</code></td></tr>
+      <tr><td><code>.addClass("x")</code></td><td><code>.classList.add("x")</code></td></tr>
+      <tr><td><code>$.ajax(...)</code></td><td><code>fetch(...)</code></td></tr>
+    </table>
+    <p class="note" style="margin-top:14px">
+      Everything on the right is what you have been writing since Stage 1.
+      <strong>You already know jQuery's replacement.</strong>
+    </p>
+    <p class="note" style="margin:10px 0 0">
+      It still runs a large share of the web, so you will meet it in older
+      code. You just would not start a new project with it.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>Bootstrap, and what replaced it</h2>
+    <p class="note">
+      Bootstrap gave everyone the same ready-made components. That was the
+      point, and also the complaint &mdash; sites started looking identical.
+    </p>
+    <div class="row">
+      <button class="quiet" id="styleBtn">show the same button, three ways</button>
+    </div>
+    <div class="panel" id="styleOut" style="display:none">
+      <p class="note" style="margin:0 0 10px"><strong>Bootstrap</strong> &mdash; named components</p>
+      <pre style="margin:0 0 14px"><code>&lt;button class="btn btn-primary"&gt;Save&lt;/button&gt;</code></pre>
+
+      <p class="note" style="margin:0 0 10px"><strong>Tailwind</strong> &mdash; small utilities, composed</p>
+      <pre style="margin:0 0 14px"><code>&lt;button class="px-4 py-2 rounded bg-blue-600 text-white"&gt;Save&lt;/button&gt;</code></pre>
+
+      <p class="note" style="margin:0 0 10px"><strong>What this project does</strong> &mdash; plain CSS</p>
+      <pre style="margin:0"><code>&lt;button class="primary"&gt;Save&lt;/button&gt;
+
+.primary { padding: 13px 22px; background: var(--accent);
+           color: white; border-radius: 10px; }</code></pre>
+    </div>
+    <p class="note" style="margin-top:14px">
+      None is correct in general. Bootstrap is fastest to get something
+      standard working. Tailwind is fastest once you have your own design.
+      Plain CSS is what you should learn on, because the other two are
+      shortcuts <em>for</em> it.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>What this means for a designer</h2>
+    <p class="note" style="margin:0 0 12px">
+      When someone says &ldquo;we use Bootstrap&rdquo; or &ldquo;it's a React
+      app&rdquo;, they have told you something useful about your own work:
+    </p>
+    <table>
+      <tr><th>They say</th><th>Expect</th></tr>
+      <tr>
+        <td>Bootstrap</td>
+        <td>Standard components are free. A custom look costs real time, and
+            often gets refused.</td>
+      </tr>
+      <tr>
+        <td>Tailwind</td>
+        <td>Custom visuals are cheap. Ask whether a design system exists first.</td>
+      </tr>
+      <tr>
+        <td>React / Vue</td>
+        <td>Reusable pieces are cheap. Animating between <em>pages</em> is not.</td>
+      </tr>
+      <tr>
+        <td>jQuery / &ldquo;legacy&rdquo;</td>
+        <td>An older codebase. Changes are riskier than they look, so expect
+            caution.</td>
+      </tr>
+    </table>
+    <p class="note" style="margin-top:14px">
+      This is why you ask <strong>&ldquo;what is it built with?&rdquo;</strong>
+      at the start of a project, not after your designs come back marked
+      too expensive.
+    </p>
+  </div>
+
   <a href="../">&larr; Back to the list</a>
 </div>
 
@@ -185,6 +339,50 @@ function Cart(items) {
   document.querySelector("#clear2").addEventListener("click", () => { items2 = []; render2(); });
 
   render2();
+
+  /* ============================================================
+     A TINY jQuery
+
+     This is the whole trick. `$` is a function that collects
+     elements and returns an object whose methods loop over them
+     and return itself - which is why you can chain calls.
+     ============================================================ */
+
+  function $(selector) {
+    const els = [...document.querySelectorAll(selector)];
+    return {
+      hide() { els.forEach(e => e.style.display = "none"); return this; },
+      show() { els.forEach(e => e.style.display = ""); return this; },
+      css(prop, val) { els.forEach(e => e.style[prop] = val); return this; },
+      on(evt, fn) { els.forEach(e => e.addEventListener(evt, fn)); return this; }
+    };
+  }
+
+  const jqOut = document.querySelector("#jqOut");
+
+  document.querySelector("#plainBtn").addEventListener("click", () => {
+    // the long way, as it was written before jQuery
+    const els = document.getElementsByClassName("box");
+    for (let i = 0; i < els.length; i++) els[i].style.display = "none";
+    jqOut.textContent = "4 lines, a loop, and an index variable";
+  });
+
+  document.querySelector("#jqBtn").addEventListener("click", () => {
+    $(".box").hide();
+    jqOut.textContent = '$(".box").hide();  <- same result, one line';
+  });
+
+  document.querySelector("#resetBtn").addEventListener("click", () => {
+    $(".box").show();
+    jqOut.textContent = "";
+  });
+
+  /* ---- the three styling approaches ---- */
+  document.querySelector("#styleBtn").addEventListener("click", () => {
+    const panel = document.querySelector("#styleOut");
+    const open = panel.style.display !== "none";
+    panel.style.display = open ? "none" : "block";
+  });
 </script>
 </body>
 </html>

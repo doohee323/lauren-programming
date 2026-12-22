@@ -29,7 +29,7 @@ know which side of a line they were on.
 
 # Stage 5 &middot; One lane
 
-**Folder:** `06-eventloop/`
+**Folder:** [`06-eventloop/`](../06-eventloop/) &nbsp;&nbsp;[open it &rarr;](../06-eventloop/)
 
 A browser tab runs your JavaScript on **one thread**. That same thread
 also paints the screen and handles your clicks.
@@ -67,7 +67,7 @@ immediately.
 
 # Stage 6 &middot; The round trip
 
-**Folder:** `07-network/`
+**Folder:** [`07-network/`](../07-network/) &nbsp;&nbsp;[open it &rarr;](../07-network/)
 
 This is the heart button from day one, built for real.
 
@@ -86,10 +86,20 @@ The second fills instantly and tells the server afterwards. Now tick
 
 ### The trade
 
+```mermaid
+flowchart TD
+  T["She taps the heart"] --> Q{Which approach?}
+  Q -->|wait for the server| W["nothing happens yet"] --> W2["…300ms…"] --> W3["heart fills"]
+  Q -->|assume it worked| O["heart fills at once"] --> O2["ask the server quietly"]
+  O2 -->|it worked| O3["nothing more to do"]
+  O2 -->|it failed| O4["put it back"]
+  style O fill:#fdeceb,stroke:#e0594b,stroke-width:2px
 ```
-wait for the server     ->  always truthful, often feels broken
-assume it worked        ->  feels instant, occasionally has to take it back
-```
+
+| | |
+|---|---|
+| **wait for the server** | always truthful, often feels broken |
+| **assume it worked** | feels instant, occasionally has to take it back |
 
 The second is called an **optimistic update**, and it's what almost
 every app you use does for likes, follows and favourites.
@@ -108,13 +118,20 @@ depends on how bad it is to be wrong, and that's a design judgement.
 
 # Stage 7 &middot; How it gets drawn
 
-**Folder:** `08-rendering/`
+**Folder:** [`08-rendering/`](../08-rendering/) &nbsp;&nbsp;[open it &rarr;](../08-rendering/)
 
 Between your CSS and the pixels, there's a pipeline:
 
+```mermaid
+flowchart LR
+  S["Style<br/><i>what colour,<br/>what size?</i>"] --> L["Layout<br/><i>where does<br/>it go?</i>"]
+  L --> P["Paint<br/><i>draw the<br/>pixels</i>"] --> C["Composite<br/><i>stack the<br/>layers</i>"]
+  style C fill:#fdeceb,stroke:#e0594b,stroke-width:2px
 ```
-Style  ->  Layout  ->  Paint  ->  Composite
-```
+
+Changing something near the **start** of that chain makes the browser
+redo everything after it. `transform` and `opacity` only touch the last
+box, which is why they're cheap.
 
 - **Layout** &mdash; working out where everything goes. Expensive: moving
   one element can move everything after it.
@@ -155,7 +172,7 @@ and a long conversation.
 
 # Stage 8 &middot; Where things live
 
-**Folder:** `09-state/`
+**Folder:** [`09-state/`](../09-state/) &nbsp;&nbsp;[open it &rarr;](../09-state/)
 
 Four counters. Same behaviour. The only difference is where the number
 is kept &mdash; and that decides what survives.
@@ -171,12 +188,102 @@ Press all four, then **reload**. Then open the page in a second tab.
 | `sessionStorage` | yes | no | no |
 | `localStorage` | yes | yes | no |
 
+### The two storages, properly
+
+`sessionStorage` and `localStorage` look identical. They have the same
+methods and the same five-line API:
+
+```js
+localStorage.setItem("theme", "dark");
+localStorage.getItem("theme");      // "dark"
+localStorage.removeItem("theme");
+```
+
+The difference is **how long it lives and who can see it**, and you
+can't see that in one tab. So the demo has a section with two counters
+and an **Open a second tab** button.
+
+Put the tabs side by side and press **+1** on each:
+
+- **localStorage** &mdash; the other tab's number changes *by itself*. One
+  storage, shared by every tab on the site. It survives closing the
+  browser entirely.
+- **sessionStorage** &mdash; the numbers stay independent. Each tab gets its
+  own, and it dies when that tab closes.
+
+That live update isn't magic. The browser fires a `storage` event in
+the *other* tabs when localStorage changes:
+
+```js
+window.addEventListener("storage", (e) => {
+  // another tab changed something
+});
+```
+
+There is no such event for sessionStorage &mdash; nothing to tell, because
+nobody else can see it.
+
+### Which one
+
+| You want | Use |
+|---|---|
+| a preference that should stick (dark mode, language) | `localStorage` |
+| a half-finished form, a wizard step | `sessionStorage` |
+| something you'd want to *share as a link* | the URL |
+| something that must follow the person to their phone | a server |
+
+The rule of thumb: **would it be wrong for this to still be here next
+week?** If yes, it isn't localStorage.
+
+### It only stores text
+
+This catches everyone once. Press **store a number and read it back**
+in the demo:
+
+```js
+localStorage.setItem("count", 42);
+localStorage.getItem("count");    // "42"  <- a string
+```
+
+Which is why Stage 2's dark mode checked `=== "dark"` and not
+`=== true`. A stored `true` comes back as `"true"`, and `"false"` is a
+*non-empty string*, so `if (stored)` is true even when it says false.
+
+Objects are worse &mdash; they turn into `"[object Object]"` and the data is
+simply gone. The fix is to convert explicitly:
+
+```js
+localStorage.setItem("user", JSON.stringify(user));
+const user = JSON.parse(localStorage.getItem("user"));
+```
+
+### Seeing it yourself
+
+`F12` &rarr; **Application** &rarr; **Storage** &rarr; Local Storage /
+Session Storage. You can read, edit and delete values by hand.
+
+That's the fastest way to tell apart two bugs that look identical from
+the outside: *is it not saving, or is it reading it back wrong?*
+
+### Before storing anything real
+
+| Rule | Why |
+|---|---|
+| no passwords, no card numbers | any script on the page can read it; it isn't encrypted |
+| assume it can vanish | private browsing, clearing history, the browser reclaiming space |
+| it stays on one device | her phone and her laptop don't share it |
+| ~5MB per site | fine for preferences, not for images |
+
 ### For design
 
 This looks technical. It isn't.
 
 Ever filtered a shop, clicked a product, pressed back, and lost your
 filters? Someone kept that state in a variable instead of the URL.
+
+Ever had a form ask you to start over because you opened a link in a
+new tab? Someone used `sessionStorage` where the URL would have
+worked.
 
 Ever sent someone a link to "the thing you're looking at" and they got
 a blank search page? Same cause.
@@ -187,9 +294,187 @@ back button &mdash; and it's much cheaper to ask before it's built.
 
 ---
 
-# Stage 9 &middot; Why frameworks exist
+# Stage 9 &middot; Turning data into HTML
 
-**Folder:** `10-frameworks/`
+**Folder:** [`12-templates/`](../12-templates/) &nbsp;&nbsp;[open it &rarr;](../12-templates/)
+
+In Stage 3 you typed the list by hand. Real apps get data from
+somewhere and build the HTML from it. There are three ways, and the
+difference between them is not style &mdash; it's safety.
+
+### Do this
+
+Press **build it** on the first two cards. Same result, different code.
+
+```js
+// Way 1: gluing strings
+html += '<div class="item">' + item.name + '</div>';
+
+// Way 2: a template literal  (note the backticks)
+html = items.map(item => `
+  <div class="item">
+    <div class="iname">${item.name}</div>
+  </div>
+`).join("");
+```
+
+Way 2 is what most code you meet looks like. You can see the shape of
+the HTML, and the values drop in with `${ }`.
+
+### Now the part that matters
+
+Press **a name with HTML in it**.
+
+The product is called `<img src=x onerror="...">`. That isn't a
+product name &mdash; it's instructions. And both of the ways above paste it
+straight into the page, so **the browser runs it**.
+
+The demo proves it: the tag gets injected and the code executes. On a
+real site that code is running in someone else's browser, with their
+login.
+
+This has a name: **XSS**, and it's the most common security hole on the
+web.
+
+### The fix
+
+Press the last button. Same evil name, different method:
+
+```js
+const div = document.createElement("div");
+div.textContent = item.name;     // <- text stays text, always
+```
+
+The tag appears **as text on the page**, which is what it always was.
+Nothing runs.
+
+| Way | Use it when |
+|---|---|
+| string glue | almost never |
+| template literal | the content is yours |
+| `createElement` + `textContent` | anything a person typed |
+
+Frameworks do the third one for you automatically. That's a large part
+of why people use them &mdash; not convenience, but **not having to
+remember**.
+
+### For design
+
+You will see this as a bug report that says "the review page looks
+broken for one user." It usually means somebody typed a `<` in a
+comment field.
+
+Worth asking once, early: **"what happens if someone types HTML into
+this field?"** It's a cheap question that occasionally prevents a very
+expensive week.
+
+---
+
+# Stage 10 &middot; Who draws it
+
+**Folder:** [`13-where-drawn/`](../13-where-drawn/) &nbsp;&nbsp;[open it &rarr;](../13-where-drawn/)
+
+The same page can be built in two places: on the server before it's
+sent, or in the browser after it arrives. You've been doing the second
+one this whole time.
+
+### Do this
+
+Press **start both** and watch the left and right fill up. Then tick
+**slow connection** and do it again.
+
+**Server-rendered** &mdash; one trip:
+
+```mermaid
+flowchart LR
+  A1["request"] --> A2["finished page"] --> A3["she sees it"]
+  style A3 fill:#fdeceb,stroke:#e0594b,stroke-width:2px
+```
+
+**Browser-rendered** &mdash; three trips:
+
+```mermaid
+flowchart LR
+  B1["request"] --> B2["empty page"] --> B3["run JS"]
+  B3 --> B4["ask for data"] --> B5["she sees it"]
+  style B5 fill:#fdeceb,stroke:#e0594b,stroke-width:2px
+```
+
+The left side appears in one step. The right side arrives **empty**,
+then runs JavaScript, then asks for the data, then draws. On a slow
+connection that gap is long and visible.
+
+### What actually arrives
+
+Press **show what the server sent**:
+
+```html
+<!-- server-rendered -->
+<ul><li>Linen shirt — £48</li></ul>
+
+<!-- browser-rendered -->
+<div id="root"></div>
+<script src="app.js"></script>
+```
+
+The second one is genuinely empty. Anything that reads the page
+*without running JavaScript* &mdash; a search engine, the link preview in a
+chat app &mdash; sees nothing at all.
+
+### The trade
+
+| | Server draws it | Browser draws it |
+|---|---|---|
+| first screen | fast, complete | empty, then fills |
+| moving between pages | full reload | instant |
+| search engines, previews | sees everything | may see nothing |
+| works without JS | yes | no |
+| feels like an app | not really | yes |
+
+Neither wins. A news site wants the left column; a design tool wants
+the right. Most real sites now do **both** &mdash; server-render the first
+screen, then hand over to the browser. That's largely what Next.js and
+Nuxt are for.
+
+### Ajax &mdash; why any of this exists
+
+Before about 2005, every click meant a full page reload. Everything
+you'd typed, your scroll position &mdash; rebuilt from nothing.
+
+The demo has a comment box. **Type something first**, then press each
+button:
+
+- **the old way** &mdash; the screen is wiped and rebuilt, and what you
+  typed is gone
+- **the Ajax way** &mdash; only the new comment appears; your text is still
+  there
+
+```js
+const res  = await fetch("/api/comments");  // ask for data, not a page
+const data = await res.json();
+list.append(buildRow(data));                // change only this piece
+```
+
+That shift &mdash; asking for *data* instead of a *page* &mdash; is what made
+the web feel like software instead of a stack of documents. Everything
+in Stage 11 exists because of it.
+
+### For design
+
+| If they say | Then |
+|---|---|
+| "it's server-rendered" | page transitions are expensive; design a clean reload |
+| "it's a single-page app" | transitions are cheap &mdash; but ask what the first screen looks like while loading |
+| "we fetch it after load" | there's a gap, and **you should be designing it** |
+
+That last one is the one people forget. The empty state during loading
+is a design decision &mdash; it's just usually made by accident.
+
+---
+
+# Stage 11 &middot; Why frameworks exist
+
+**Folder:** [`10-frameworks/`](../10-frameworks/) &nbsp;&nbsp;[open it &rarr;](../10-frameworks/)
 
 React, Vue, Svelte. You keep hearing the names. They all solve **one
 problem**, and you've already met it in Stage 3.
@@ -218,6 +503,68 @@ real changes.
 
 That's the entire pitch. Everything else is detail.
 
+### The names you keep hearing
+
+Scroll down in the demo for a timeline. The short version:
+
+| Era | Name | What it fixed |
+|---|---|---|
+| 2006&ndash;2014 | **jQuery** | browsers disagreed about everything |
+| 2011&ndash;today | **Bootstrap** | everyone rebuilding buttons and grids |
+| 2013&ndash;today | **React**, Vue | screens drifting out of sync with data |
+| 2016&ndash;today | **Svelte**, Solid | the frameworks themselves got heavy |
+| 2019&ndash;today | **Tailwind** | every Bootstrap site looked like a Bootstrap site |
+
+Each one solved the pain of the era before it. None of them was
+invented to be fashionable, though they all became fashionable.
+
+### jQuery, and why it's gone
+
+The demo defines a working `$` in about ten lines. Press both buttons &mdash;
+plain JavaScript and `$(".box").hide()` do exactly the same thing.
+
+That's worth seeing once, because `$` looks like magic and isn't. It's a
+function that grabs elements and returns an object whose methods loop
+over them.
+
+The reason you don't need it now:
+
+| jQuery | What you already write |
+|---|---|
+| `$(sel)` | `document.querySelectorAll(sel)` |
+| `.on("click", f)` | `.addEventListener("click", f)` |
+| `.addClass("x")` | `.classList.add("x")` |
+| `$.ajax(...)` | `fetch(...)` |
+
+The browser absorbed it. **You learned jQuery's replacement in Stage 1
+without anyone calling it that.**
+
+It still runs a huge share of the web, so you'll meet it in older code.
+You just wouldn't start something new with it.
+
+### Bootstrap, and what came after
+
+Bootstrap handed everyone the same ready-made components. That was the
+point &mdash; and eventually the complaint, because sites started looking
+the same.
+
+```html
+<!-- Bootstrap: named components -->
+<button class="btn btn-primary">Save</button>
+
+<!-- Tailwind: small utilities, composed -->
+<button class="px-4 py-2 rounded bg-blue-600 text-white">Save</button>
+
+<!-- this project: plain CSS -->
+<button class="primary">Save</button>
+```
+
+Neither is correct in general. Bootstrap is fastest when you want
+something standard. Tailwind is fastest once you have your own design
+language. Plain CSS is what you should learn on, because **both of the
+others are shortcuts for it** &mdash; and shortcuts are much easier to judge
+once you know what they're shortening.
+
 ### Do you need one?
 
 | Situation | Honest answer |
@@ -238,9 +585,87 @@ expensive ones**, so you can ask early rather than redesign late.
 
 ---
 
-# Stage 10 &middot; Felt speed
+# Stage 12 &middot; Packaging
 
-**Folder:** `11-perception/`
+**Folder:** [`14-packaging/`](../14-packaging/) &nbsp;&nbsp;[open it &rarr;](../14-packaging/)
+
+"The build", "bundling", "webpack", "Vite", "npm install". This is what
+all of it means &mdash; and why this project deliberately has none of it.
+
+### Start from what's here
+
+This repo has **no build step**. You save a file, the browser reads
+that exact file.
+
+```mermaid
+flowchart LR
+  A["index.html<br/><i>what you write</i>"] --> B["index.html<br/><i>what the browser reads</i>"]
+  style A fill:#fdeceb,stroke:#e0594b,stroke-width:2px
+```
+
+Most real projects don't work that way:
+
+```mermaid
+flowchart LR
+  A["47 files<br/><i>what you write</i>"] --> B{{"the build"}}
+  B --> C["2 files<br/><i>what ships</i>"]
+  style B fill:#fdeceb,stroke:#e0594b,stroke-width:2px
+```
+
+### Why anyone does that
+
+**One: fewer trips.** From Stage 10, every file is its own request.
+Press **load it both ways** &mdash; 40 small files cost 940ms, the same code
+bundled into one costs 238ms. Same bytes; the difference is purely how
+many times you had to ask.
+
+**Two: smaller.** Press **minify this**. Comments, spacing and long
+names are for humans; the browser doesn't need any of them. The demo
+goes from 229 characters to 67 &mdash; 71% smaller, identical behaviour.
+That's why `view-source` on a real site looks like soup.
+
+**Three: new code on old browsers.** You write today's JavaScript, the
+build rewrites it into the older dialect everything understands. That's
+why a team can support an old browser without writing worse code.
+
+### The names, briefly
+
+| Name | What it is |
+|---|---|
+| **npm** | where packages come from. `npm install` downloads other people's code |
+| **package.json** | the list of what this project uses |
+| **node_modules** | where it all lands. Enormous. Never touched by hand |
+| **webpack** / **Vite** | the builders. Vite is what new projects use |
+| **Babel** | rewrites new JavaScript into old |
+| **dist** / **build** | the output folder &mdash; this is what actually ships |
+
+She will never configure these. But when someone says *"it works
+locally but not in the build"*, she now knows those are genuinely two
+different things, and that's usually the whole bug.
+
+### For design &mdash; the part that reaches you
+
+| You ask for | No build (like here) | With a build |
+|---|---|---|
+| change a colour | save, reload. Seconds | rebuild, redeploy |
+| see it live | immediately | after the pipeline runs |
+| a tiny copy fix | trivial | same process as anything else |
+
+This is why **"it's just a one-word change" can still take a day.** The
+change *is* trivial. Getting it in front of users is the part that
+isn't.
+
+> Worth asking once on any project:
+> **"How long from a change being made to it being live?"**
+>
+> The answer tells you how bold you can be with late edits &mdash; and
+> whether "we'll fix the copy after launch" is realistic or a fantasy.
+
+---
+
+# Stage 13 &middot; Felt speed
+
+**Folder:** [`11-perception/`](../11-perception/) &nbsp;&nbsp;[open it &rarr;](../11-perception/)
 
 Four loading states. All of them take **exactly 2.5 seconds**.
 
@@ -277,7 +702,7 @@ the job.
 
 ---
 
-## What the six demos gave you
+## What the nine demos gave you
 
 Not "write a backend." Something more useful:
 
@@ -292,7 +717,7 @@ an engineering team.
 
 ---
 
-# Stage 11 &middot; Now bring in AI
+# Stage 14 &middot; Now bring in AI
 
 Once the demos above make sense.
 
@@ -499,6 +924,123 @@ Under fifteen, you're robbing yourself. Over thirty, you're just frustrated.
 **3. Build what annoys you.**
 Pick things from your own homework list — the stuff you screenshotted.
 Nothing beats building something you actually wanted to exist.
+
+---
+
+# Where to go next
+
+Everything here is **free and verified working** as of December 2026.
+You do not need to pay for any of this.
+
+Everything below was opened and checked. Where a price is involved,
+the course page said **"Current price: Free"** at the time of writing
+&mdash; but Udemy prices do change, so glance at the price before you
+enrol. If one has gone paid, the non-Udemy options never will.
+
+## If you want one place to start
+
+**[freeCodeCamp &mdash; Responsive Web Design](https://www.freecodecamp.org/learn/2022/responsive-web-design/)**
+
+Free forever, no account tricks, and it ends with a certificate.
+Roughly 6&ndash;8 hours, entirely in the browser, and the projects are real
+ones. If she only picks one thing from this page, this is it.
+
+## Interactive, if reading bores her
+
+| | |
+|---|---|
+| **[Scrimba &mdash; HTML and CSS](https://scrimba.com/learn-html-and-css-c0p)** | you type into the video as it plays. Built with Mozilla. ~6 hours |
+| **[Scrimba &mdash; JavaScript](https://scrimba.com/learn-javascript-c0v)** | the same format, ~9 hours |
+| **[Flexbox Froggy](https://flexboxfroggy.com/)** | a game. Twenty minutes and layout stops being scary |
+| **[Grid Garden](https://cssgridgarden.com/)** | the same idea for CSS Grid |
+
+Those last two are worth doing **this week**. They are short, they are
+genuinely fun, and layout is the thing designers hit first.
+
+## When she wants the real thing
+
+| | |
+|---|---|
+| **[The Odin Project](https://www.theodinproject.com/paths/foundations/courses/foundations)** | project-based and demanding. No hand-holding, no certificate. Good *after* the basics |
+| **[MDN &mdash; Learn web development](https://developer.mozilla.org/en-US/docs/Learn_web_development)** | written by the people who document the browser. Dry, correct, never out of date |
+| **[javascript.info](https://javascript.info/)** | the best free JavaScript book there is. Keep it for Part 2 topics |
+
+## Closest to UX
+
+| | |
+|---|---|
+| **[web.dev &mdash; Learn CSS](https://web.dev/learn/css)** | Google's course. Modern, thorough, free |
+| **[web.dev &mdash; Learn Design](https://web.dev/learn/design)** | responsive design from the browser's side &mdash; unusually close to a designer's job |
+| **[MDN &mdash; Accessibility](https://developer.mozilla.org/en-US/docs/Web/Accessibility)** | why Stage 5 and 6 insisted on real buttons and focus |
+
+## Quick lookup
+
+**[W3Schools](https://www.w3schools.com/js/default.asp)** &mdash; not a
+course, but the fastest answer to "what does this one thing do," with
+an editor you can type into. Fine for looking things up; thin as a way
+to learn.
+
+**[CSS-Tricks guides](https://css-tricks.com/guides/)** &mdash; the Flexbox
+and Grid guides are what working developers actually keep open.
+
+---
+
+## Udemy, free ones
+
+Udemy's catalogue is mostly paid, but it has a free tier. These five
+were **verified free**, and they are short enough to finish:
+
+| | |
+|---|---|
+| **[Build Your First Website in 1 Week](https://www.udemy.com/course/build-your-first-website-in-1-week/)** | HTML and CSS, 3 hours, 28 downloads. The most complete free one |
+| **[Web Development By Doing: HTML / CSS](https://www.udemy.com/course/web-development-learn-by-doing-html5-css3-from-scratch-introductory/)** | 1 hour, from scratch. Good as a first taste |
+| **[JavaScript Essentials](https://www.udemy.com/course/javascript-essentials/)** | 6.5 hours, ends with a mini project |
+| **[JavaScript for Beginners](https://www.udemy.com/course/free-javascript-course/)** | 2 hours, practical |
+| **[Chrome DevTools: The Basics](https://www.udemy.com/course/devtools-2017-the-basics-of-chrome-developer-tools/)** | 44 minutes. Picks up exactly where Session 1 left off |
+
+That last one is worth doing early. DevTools is where she already had
+her first real moment, and 44 minutes turns that into a habit.
+
+One warning: a lot of Udemy courses that *look* free in search results
+are not &mdash; two from the same search turned out to be $13.99. Always
+check the price box on the page itself.
+
+## Places to test an idea
+
+Not courses. Somewhere to try one thing without setting up a project:
+
+| | |
+|---|---|
+| **[CodePen](https://codepen.io/pen/)** | HTML, CSS and JS side by side, result updates as you type. What most designers use |
+| **[JSFiddle](https://jsfiddle.net/)** | plainer. Good for pasting a bug into when asking for help |
+| **[MDN Playground](https://developer.mozilla.org/en-US/play)** | by the people who document the browser. No account, ever |
+| **[CodeSandbox](https://codesandbox.io/)** | a whole project rather than a snippet. For when she tries React |
+| **[StackBlitz](https://stackblitz.com/)** | same idea, opens faster |
+
+**[CodePen's trending page](https://codepen.io/trending)** is worth
+browsing on its own. Every piece is someone's work with the code right
+there &mdash; find something you like, open the CSS panel, see how they did
+it. That's a good evening, and it's how a lot of people learn CSS.
+
+The split in practice: **a pen for a quick test, this repo for anything
+you want to keep.** A pen is easy to share and easy to lose; work here
+goes to GitHub and gets a real address.
+
+## What I'd actually suggest
+
+Not all of it. In this order:
+
+1. **Flexbox Froggy and Grid Garden** &mdash; this week, for fun
+2. **freeCodeCamp Responsive Web Design** &mdash; over a few weeks, for the
+   certificate and the structure
+3. **Scrimba JavaScript** &mdash; once the pages in this repo feel easy
+4. **MDN and javascript.info** &mdash; as reference, forever
+
+And keep building things here in between &mdash; in this repo for anything
+real, in a CodePen when you just want to try something.
+
+A course teaches you what exists. **Only building teaches you what you
+can do with it.**
 
 ---
 

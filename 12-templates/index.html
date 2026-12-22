@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>12 &middot; Building HTML</title>
+
+  <style>
+    :root {
+      --bg: #faf7f2; --card: #fff; --ink: #1c1b19; --muted: #8a8178;
+      --accent: #e0594b; --line: #e8e2d9; --good: #3f8f5f;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 40px 20px 60px; background: var(--bg); color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+    main { max-width: 760px; margin: 0 auto; }
+    h1 { font-size: 30px; margin: 0 0 6px; }
+    h2 { font-size: 19px; margin: 0 0 12px; }
+    .lede { color: var(--muted); margin: 0 0 28px; }
+    .card { background: var(--card); border: 1px solid var(--line);
+            border-radius: 14px; padding: 22px; margin-bottom: 20px; }
+    .note { color: var(--muted); font-size: 14px; }
+    button { font: inherit; font-size: 14px; padding: 9px 16px; border: 0;
+             border-radius: 9px; cursor: pointer; background: var(--accent); color: #fff; }
+    button.quiet { background: #efe9e0; color: var(--ink); }
+    button:disabled { opacity: .5; cursor: default; }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line);
+             vertical-align: top; }
+    th { color: var(--muted); font-weight: 600; }
+    code { background: var(--bg); padding: 2px 6px; border-radius: 5px; font-size: 13px; }
+    pre { background: var(--bg); padding: 14px; border-radius: 9px; overflow-x: auto;
+          font-size: 13px; margin: 0; }
+    a { color: var(--muted); font-size: 14px; }
+    .panel { background: var(--bg); border-radius: 10px; padding: 16px; margin-top: 14px; }
+    .out { margin-top: 12px; font-size: 13px; color: var(--muted);
+           font-family: ui-monospace, Menlo, monospace; white-space: pre-wrap; }
+
+    .item { display: flex; gap: 12px; align-items: center; padding: 10px 0;
+            border-bottom: 1px solid var(--line); }
+    .item:last-child { border-bottom: 0; }
+    .ithumb { width: 40px; height: 40px; border-radius: 8px; flex: none;
+              background: linear-gradient(135deg, #f6b6ad, #e0594b); }
+    .iname { font-weight: 600; font-size: 14px; }
+    .iprice { color: var(--muted); font-size: 13px; }
+    .danger { color: var(--accent); font-weight: 600; }
+  </style>
+</head>
+<body>
+<main>
+
+  <h1>Building HTML</h1>
+  <p class="lede">
+    In Stage 3 you wrote the list by hand. Real apps get their data from
+    somewhere else and build the HTML as they go. Here is how, and where
+    it bites.
+  </p>
+
+  <div class="card">
+    <h2>The problem</h2>
+    <p class="note">
+      You have data. You need HTML. Something has to turn one into the
+      other.
+    </p>
+    <pre><code>const items = [
+  { name: "Linen shirt", price: 48 },
+  { name: "Wool scarf",  price: 25 },
+];
+
+//          ???
+
+&lt;div class="item"&gt;...&lt;/div&gt;
+&lt;div class="item"&gt;...&lt;/div&gt;</code></pre>
+    <p class="note" style="margin-top:14px">
+      There are three common answers. They are not equally good.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>Way 1 &middot; Glue strings together</h2>
+    <p class="note">The first thing everyone tries.</p>
+    <pre><code>let html = "";
+items.forEach(item =&gt; {
+  html += '&lt;div class="item"&gt;' + item.name + '&lt;/div&gt;';
+});
+list.innerHTML = html;</code></pre>
+    <div class="row" style="margin-top:14px">
+      <button id="way1Btn">build it</button>
+    </div>
+    <div class="panel" id="way1Out"></div>
+    <p class="note" style="margin-top:14px">
+      It works. It is also where quoting mistakes live, and it has a
+      worse problem that the next card shows.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>Way 2 &middot; Template literals</h2>
+    <p class="note">
+      Backticks instead of quotes. You can put the HTML on several lines
+      and drop values in with <code>${ }</code>.
+    </p>
+    <pre><code>const html = items.map(item =&gt; `
+  &lt;div class="item"&gt;
+    &lt;div class="ithumb"&gt;&lt;/div&gt;
+    &lt;div&gt;
+      &lt;div class="iname"&gt;${item.name}&lt;/div&gt;
+      &lt;div class="iprice"&gt;&pound;${item.price}&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+`).join("");</code></pre>
+    <div class="row" style="margin-top:14px">
+      <button id="way2Btn">build it</button>
+    </div>
+    <div class="panel" id="way2Out"></div>
+    <p class="note" style="margin-top:14px">
+      Much easier to read, and you can see the shape of the HTML. This is
+      what most code you meet will look like.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>Where both of them break</h2>
+    <p class="note">
+      Both ways paste text straight into HTML. So what if the text
+      <em>is</em> HTML?
+    </p>
+    <div class="row" style="margin-top:14px">
+      <button class="quiet" id="safeBtn">a normal name</button>
+      <button id="evilBtn">a name with HTML in it</button>
+    </div>
+    <div class="panel" id="evilOut"></div>
+    <div class="out" id="evilLog"></div>
+    <p class="note" style="margin-top:14px">
+      A product called <code>&lt;img src=x onerror=...&gt;</code> is not a
+      product. It is a <span class="danger">script someone else gets to
+      run on your page</span> &mdash; in their browser, with their login.
+      This is the most common security hole on the web and it has a name:
+      <strong>XSS</strong>.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>Way 3 &middot; Build elements instead</h2>
+    <p class="note">
+      Make the elements, then set their <code>textContent</code>. Text
+      put in this way is always text.
+    </p>
+    <pre><code>const div = document.createElement("div");
+div.className = "iname";
+div.textContent = item.name;     // &lt;- never becomes HTML</code></pre>
+    <div class="row" style="margin-top:14px">
+      <button id="way3Btn">build it with the same evil name</button>
+    </div>
+    <div class="panel" id="way3Out"></div>
+    <div class="out" id="way3Log"></div>
+    <p class="note" style="margin-top:14px">
+      Same input. The tag shows up as <strong>text on the page</strong>,
+      which is what it always was. Nothing ran.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>So which one</h2>
+    <table>
+      <tr><th>Way</th><th>Use it when</th></tr>
+      <tr>
+        <td>string glue</td>
+        <td>almost never &mdash; template literals do the same job better</td>
+      </tr>
+      <tr>
+        <td>template literal</td>
+        <td>the content is yours, not typed by a user</td>
+      </tr>
+      <tr>
+        <td><code>createElement</code> + <code>textContent</code></td>
+        <td>anything a person typed: names, comments, reviews, messages</td>
+      </tr>
+    </table>
+    <p class="note" style="margin-top:14px">
+      Frameworks do the third one for you. That is a large part of why
+      people use them &mdash; not just convenience, but <strong>not having
+      to remember</strong>.
+    </p>
+  </div>
+
+  <a href="../">&larr; Back to the list</a>
+
+</main>
+
+<script>
+  const items = [
+    { name: "Linen shirt", price: 48 },
+    { name: "Wool scarf", price: 25 },
+    { name: "Canvas bag", price: 32 },
+  ];
+
+  /* ---- Way 1: string concatenation ---- */
+  document.querySelector("#way1Btn").addEventListener("click", () => {
+    let html = "";
+    items.forEach(item => {
+      html += '<div class="item"><div class="ithumb"></div><div>' +
+              '<div class="iname">' + item.name + '</div>' +
+              '<div class="iprice">\u00A3' + item.price + '</div>' +
+              '</div></div>';
+    });
+    document.querySelector("#way1Out").innerHTML = html;
+  });
+
+  /* ---- Way 2: template literals ---- */
+  function rowTemplate(item) {
+    return `
+      <div class="item">
+        <div class="ithumb"></div>
+        <div>
+          <div class="iname">${item.name}</div>
+          <div class="iprice">\u00A3${item.price}</div>
+        </div>
+      </div>
+    `;
+  }
+
+  document.querySelector("#way2Btn").addEventListener("click", () => {
+    document.querySelector("#way2Out").innerHTML = items.map(rowTemplate).join("");
+  });
+
+  /* ---- the same template, with hostile input ----
+     The "evil" name is a broken <img> whose onerror handler runs.
+     Nothing harmful here: it only writes to the log. But it proves
+     that the page ran text it was given.                        */
+
+  const evil = {
+    name: '<img src=x onerror="window.__xss = true">Sale item',
+    price: 9,
+  };
+  const evilOut = document.querySelector("#evilOut");
+  const evilLog = document.querySelector("#evilLog");
+
+  document.querySelector("#safeBtn").addEventListener("click", () => {
+    window.__xss = false;
+    evilOut.innerHTML = rowTemplate(items[0]);
+    evilLog.textContent = 'name was "' + items[0].name + '" - nothing odd';
+  });
+
+  document.querySelector("#evilBtn").addEventListener("click", () => {
+    window.__xss = false;
+    evilOut.innerHTML = rowTemplate(evil);       // <- the mistake
+    setTimeout(() => {
+      evilLog.textContent = window.__xss
+        ? "the name contained a tag, and THE BROWSER RAN IT.\n" +
+          "on a real site that code could read the page, or the login."
+        : "the tag did not run (your browser blocked it) - but it was still treated as HTML, not text";
+    }, 60);
+  });
+
+  /* ---- Way 3: createElement + textContent ---- */
+  document.querySelector("#way3Btn").addEventListener("click", () => {
+    window.__xss = false;
+    const out = document.querySelector("#way3Out");
+    out.textContent = "";                        // clear it
+
+    const row = document.createElement("div");
+    row.className = "item";
+
+    const thumb = document.createElement("div");
+    thumb.className = "ithumb";
+
+    const box = document.createElement("div");
+
+    const name = document.createElement("div");
+    name.className = "iname";
+    name.textContent = evil.name;                // <- the fix
+
+    const price = document.createElement("div");
+    price.className = "iprice";
+    price.textContent = "\u00A3" + evil.price;
+
+    box.append(name, price);
+    row.append(thumb, box);
+    out.append(row);
+
+    setTimeout(() => {
+      document.querySelector("#way3Log").textContent = window.__xss
+        ? "something ran - that should not happen"
+        : "nothing ran. the tag is sitting there as text, harmless.";
+    }, 60);
+  });
+</script>
+</body>
+</html>

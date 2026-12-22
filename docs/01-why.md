@@ -147,7 +147,12 @@ With the map first, everything she learns later lands as
 
 ## (1) Three jobs
 
-Open a site she actually uses and work from that.
+**Folder:** [`00-roles/`](../00-roles/) &nbsp;&nbsp;[open it &rarr;](../00-roles/)
+
+Don't explain this. **Let her switch them off.**
+
+The page has one product card and two buttons: *CSS: on* and
+*JavaScript: on*. Hand her the laptop and let her press them.
 
 | | Like | What it does |
 |---|---|---|
@@ -155,9 +160,55 @@ Open a site she actually uses and work from that.
 | **CSS** | clothes and makeup | how it looks (color, size, position) |
 | **JavaScript** | muscles and nerves | what happens when you do something |
 
-> "The heart button being on the screen is HTML.
-> It being red is CSS.
-> It filling in when you tap it is JS."
+### What she should notice
+
+- **CSS off** &mdash; it turns ugly, but the name, the price and the
+  button are all **still there**. Still readable. Still works.
+- **JavaScript off** &mdash; it looks perfect and the heart does
+  **nothing**.
+
+> "Only one of them is allowed to go missing.
+> No CSS is ugly. No JavaScript is dead.
+> **No HTML is nothing at all** &mdash; there's nothing for the other two
+> to work on."
+
+### The part worth pausing on
+
+Show her that all three say the word `heart`:
+
+```
+<button class="heart">          <- HTML: it exists
+.heart { font-size: 26px; }     <- CSS: what it looks like
+heart.addEventListener(...)     <- JS: what it does
+```
+
+> "That name is how the three talk to each other."
+
+### Then: CSS on its own
+
+**Folder:** [`00-css/`](../00-css/) &nbsp;&nbsp;[open it &rarr;](../00-css/)
+
+CSS is the one she'll touch most, so it gets its own page &mdash; with
+sliders rather than explanations.
+
+Five things, in order of how often they bite:
+
+1. **The box model.** Set a width of 200px, then add padding. Watch the
+   box become 280px. Then press `border-box` and watch it behave. This
+   single setting is why beginner layouts don't line up.
+2. **Flexbox.** `justify-content` and `align-items` as buttons, so the
+   words attach to a picture instead of a definition.
+3. **Colour in `hsl`.** Three sliders that mean hue, saturation,
+   lightness &mdash; so a hover colour is one number away, not a guess.
+4. **Type.** The readout counts characters per line and tells her when
+   it's getting hard to read. Line length matters more than font size.
+5. **Which rule wins.** Tag, then class, then id &mdash; the thing that
+   explains why her colour "didn't work".
+
+> "You don't have to remember these. You have to recognise them when
+> DevTools shows you one."
+
+That one idea makes Stage 1 make sense before she gets there.
 
 ---
 
@@ -186,23 +237,125 @@ She learns that in her body. You can't get there by explaining it.
 > Nothing happened to their servers.
 > But **on a site you build, you can change it for real.**"
 
+### Then go deeper, on our own page
+
+**Folder:** [`00-devtools/`](../00-devtools/) &nbsp;&nbsp;[open it &rarr;](../00-devtools/)
+
+The moment above is the hook. This page is the actual skill, and it's
+built to be taken apart &mdash; parts of it are broken on purpose.
+
+| Panel | The question it answers |
+|---|---|
+| **Elements** | what is this thing made of? |
+| **Styles** | why is it that colour / size? |
+| **Console** | why is nothing happening? |
+| **Device mode** | how does it look on a phone? |
+| **Network** | why is it slow? |
+
+Three things on that page are worth doing with her sitting there:
+
+1. **The strikethrough.** One line has two colour rules fighting. In
+   Styles, the losing one has a line through it. This is the answer to
+   "I set the colour and nothing happened" about 90% of the time.
+2. **The broken button.** It throws a real error. The Console names the
+   file *and* the line, and clicking the line number jumps to the code.
+   She won't fix it &mdash; but "the console says `addEventListener of
+   null`" is a far better bug report than "it doesn't work."
+3. **Slow 4G.** Network tab, throttling dropdown. A design that's fine
+   on a laptop can be unusable on a phone on a train, and this is the
+   two-click way to find that out before it ships.
+
+> "You don't have to master any of this.
+> **Knowing which tab to open** already puts you ahead of most people
+> in the room."
+
 ---
 
 ## (3) My computer vs. that computer
 
+```mermaid
+flowchart LR
+  A["📱 phone / laptop<br/><b>front end</b><br/><i>shows the screen</i>"]
+  B(("internet"))
+  C["🖥 server<br/><b>back end</b><br/><i>keeps the data</i>"]
+  A <--> B <--> C
+  style A fill:#fdeceb,stroke:#e0594b,stroke-width:2px
 ```
- [phone / laptop]  <--->  internet  <--->  [server]
-   shows the screen                       keeps the data
-   (front end)                             (back end)
-        ^
-   where Lauren is working
-```
+
+**You work on the left.**
 
 > "Your comment doesn't get saved on your phone.
 > It flies over to that other computer and gets stored there.
 > That's why it's still there when you get a new phone."
 
 Make it clear that **UX lives on the left side.**
+
+### Which side is this?
+
+Same page, the **who does what?** button. The test that sticks:
+
+> **"If it still works with the wifi off, it's front end."**
+
+| Front end | Back end |
+|---|---|
+| the heart turns red | remembering that *you* liked it |
+| the menu slides open | which items you're allowed to see |
+| "password too short" appears instantly | checking the password is actually right |
+| the spinner spins | the thing you're waiting for |
+
+That last row is the one to say out loud. **The spinner is front end.
+What it's waiting for is not.** A designer who knows that asks a very
+different question in a review.
+
+---
+
+## (3b) What happens when she types an address
+
+Still on the same page: six steps, one at a time.
+
+```mermaid
+sequenceDiagram
+  participant D as Her device
+  participant N as DNS
+  participant S as Server
+  D->>N: 1. where is shop.com?
+  N-->>D: it's at 93.184.x.x
+  D->>S: 2. send me the page
+  S-->>D: 3. here's the HTML
+  D->>S: 4. and these files too
+  S-->>D: CSS, JS, images
+  Note over D: 5. now draw it
+  Note over D: 6. make it respond
+```
+
+Steps 1&ndash;4 are **waiting**. Steps 5&ndash;6 are **working**.
+
+Walk through it with her pressing the button. The point isn't the
+mechanism &mdash; it's the split:
+
+> "Steps 1 to 4 are **waiting**. Steps 5 and 6 are **working**.
+> You can't do much about the waiting.
+> **How it feels while waiting is entirely your job.**"
+
+### Then connect it to things she's felt
+
+| What she's seen | Which step |
+|---|---|
+| blank white screen at the start | still at 1&ndash;3, nothing has arrived |
+| text appears, then jumps as images load | step 4 finishing at different times |
+| looks ready but nothing is clickable | step 5 done, step 6 not yet |
+| a spinner that never ends | step 6 asked and got no answer |
+
+The third row is the one worth dwelling on:
+
+> **"Looking ready and being ready are different moments."**
+>
+> "That gap is where people tap twice and get annoyed.
+> Nobody designed that gap. It just happened.
+> **Noticing it is the job.**"
+
+This is also a quiet preview of Stage 6, where she'll build the
+optimistic heart herself.
 
 ---
 

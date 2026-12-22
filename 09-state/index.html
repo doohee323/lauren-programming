@@ -28,6 +28,16 @@
     th { background:var(--bg); font-weight:600; }
     code { background:var(--bg); padding:2px 5px; border-radius:4px;
            font-size:.88em; font-family:ui-monospace,Menlo,monospace; }
+    .live { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:14px; }
+    .live-box { padding:16px; background:var(--bg); border-radius:10px; text-align:center; }
+    .live-label { font-size:12px; color:var(--muted); text-transform:uppercase;
+                  letter-spacing:.05em; }
+    .live-val { font-size:30px; font-weight:600; margin:6px 0 2px; }
+    .live-hint { font-size:12px; color:var(--muted); }
+    .flash { animation:flash .6s ease; }
+    @keyframes flash { 0% { background:#fdeceb; } 100% { background:var(--bg); } }
+    .out { margin-top:12px; font-size:13px; color:var(--muted);
+           font-family:ui-monospace,Menlo,monospace; white-space:pre-wrap; }
     a { color:var(--muted); font-size:14px; }
   </style>
 </head>
@@ -103,6 +113,102 @@
     </p>
   </div>
 
+  <div class="card">
+    <h2>See the difference between the two storages</h2>
+    <p class="note">
+      This is the part you cannot see in one tab. Open this page in a
+      second tab, put them side by side, and press the buttons.
+    </p>
+    <div class="row">
+      <button id="openTab">Open a second tab</button>
+      <span class="note" style="margin:0">then press +1 in either one</span>
+    </div>
+
+    <div class="live" id="live">
+      <div class="live-box">
+        <div class="live-label">sessionStorage</div>
+        <div class="live-val" id="liveSession">0</div>
+        <div class="live-hint">private to each tab</div>
+        <button class="quiet" id="bumpSession" style="margin-top:10px">+1</button>
+      </div>
+      <div class="live-box">
+        <div class="live-label">localStorage</div>
+        <div class="live-val" id="liveLocal">0</div>
+        <div class="live-hint">shared by every tab</div>
+        <button id="bumpLocal" style="margin-top:10px">+1</button>
+      </div>
+    </div>
+
+    <p class="note" style="margin:14px 0 0">
+      Press <strong>+1</strong> on localStorage in one tab and watch the
+      other tab's number change by itself. The sessionStorage numbers stay
+      independent &mdash; each tab has its own.
+    </p>
+    <div class="out" id="liveLog"></div>
+  </div>
+
+  <div class="card">
+    <h2>What is actually stored</h2>
+    <p class="note">
+      Both storages only hold <strong>text</strong>. Anything else gets
+      converted, and that trips people up.
+    </p>
+    <div class="row">
+      <button class="quiet" id="typeBtn">store a number and read it back</button>
+    </div>
+    <div class="out" id="typeOut"></div>
+    <p class="note" style="margin:14px 0 0">
+      This is why Stage 2's dark mode used <code>=== "dark"</code> and not
+      <code>=== true</code>. A stored <code>true</code> comes back as the
+      string <code>"true"</code>, and <code>"false"</code> is a non-empty
+      string, so <code>if (stored)</code> is true even when it says false.
+    </p>
+    <div class="row" style="margin-top:12px">
+      <button class="quiet" id="objBtn">store an object</button>
+    </div>
+    <div class="out" id="objOut"></div>
+  </div>
+
+  <div class="card">
+    <h2>Where to look in DevTools</h2>
+    <p class="note" style="margin:0 0 10px">
+      Press <code>F12</code>, then: <strong>Application</strong> &rarr;
+      <strong>Storage</strong> &rarr; Local Storage / Session Storage.
+    </p>
+    <p class="note" style="margin:0">
+      You can read, edit and delete values there by hand. That is the
+      fastest way to answer &ldquo;is it saving, or is it reading it back
+      wrong?&rdquo; &mdash; two bugs that look identical from the outside.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>Before you store anything real</h2>
+    <table>
+      <tr><th>Rule</th><th>Why</th></tr>
+      <tr>
+        <td>Never put passwords or card numbers here</td>
+        <td>Any script on the page can read it. It is not encrypted and
+            not protected.</td>
+      </tr>
+      <tr>
+        <td>Assume it can vanish</td>
+        <td>Private browsing, clearing history, or the browser reclaiming
+            space all wipe it.</td>
+      </tr>
+      <tr>
+        <td>It stays on one device</td>
+        <td>Her phone and her laptop do not share it. Anything that must
+            follow a person needs a server.</td>
+      </tr>
+      <tr>
+        <td>There is a size limit</td>
+        <td>Usually around 5MB per site. Fine for preferences, not for
+            images.</td>
+      </tr>
+    </table>
+  </div>
+
   <a href="../">&larr; Back to the list</a>
 </div>
 
@@ -148,6 +254,86 @@
   });
 
   paint();
+
+  /* ============================================================
+     THE SAME COUNT IN BOTH STORAGES
+
+     Open this page in two tabs. The localStorage number stays in
+     step across both; the sessionStorage number does not, because
+     each tab gets its own sessionStorage.
+     ============================================================ */
+
+  const liveSession = document.querySelector("#liveSession");
+  const liveLocal = document.querySelector("#liveLocal");
+  const liveLog = document.querySelector("#liveLog");
+
+  function paintLive() {
+    liveSession.textContent = read(sessionStorage, "live");
+    liveLocal.textContent = read(localStorage, "live");
+  }
+
+  document.querySelector("#bumpSession").addEventListener("click", () => {
+    sessionStorage.setItem("live", read(sessionStorage, "live") + 1);
+    paintLive();
+    liveLog.textContent = "sessionStorage changed - only in this tab";
+  });
+
+  document.querySelector("#bumpLocal").addEventListener("click", () => {
+    localStorage.setItem("live", read(localStorage, "live") + 1);
+    paintLive();
+    liveLog.textContent = "localStorage changed - every other tab is told";
+  });
+
+  // The browser fires this in OTHER tabs when localStorage changes.
+  // There is no such event for sessionStorage: nothing to tell.
+  window.addEventListener("storage", (e) => {
+    if (e.key !== "live") return;
+    paintLive();
+    liveLocal.classList.remove("flash");
+    void liveLocal.offsetWidth;        // restart the animation
+    liveLocal.classList.add("flash");
+    liveLog.textContent =
+      'another tab set it to "' + e.newValue + '" - this tab was told';
+  });
+
+  document.querySelector("#openTab").addEventListener("click", () => {
+    window.open(location.href, "_blank");
+  });
+
+  paintLive();
+
+  /* ---- storage only holds text ---- */
+
+  const typeOut = document.querySelector("#typeOut");
+  document.querySelector("#typeBtn").addEventListener("click", () => {
+    localStorage.setItem("demo", 42);
+    const back = localStorage.getItem("demo");
+    typeOut.textContent =
+      'stored the number 42\n' +
+      'read back:  ' + JSON.stringify(back) + '  (typeof "' + typeof back + '")\n' +
+      'back === 42     ->  ' + (back === 42) + '\n' +
+      'Number(back) === 42  ->  ' + (Number(back) === 42);
+    localStorage.removeItem("demo");
+  });
+
+  const objOut = document.querySelector("#objOut");
+  document.querySelector("#objBtn").addEventListener("click", () => {
+    const user = { name: "Lauren", theme: "dark" };
+
+    localStorage.setItem("naive", user);          // wrong
+    const broken = localStorage.getItem("naive");
+
+    localStorage.setItem("good", JSON.stringify(user));   // right
+    const fixed = JSON.parse(localStorage.getItem("good"));
+
+    objOut.textContent =
+      'setItem(user)            ->  "' + broken + '"   <- useless\n' +
+      'setItem(JSON.stringify)  ->  ' + localStorage.getItem("good") + '\n' +
+      'JSON.parse(...).name     ->  ' + fixed.name;
+
+    localStorage.removeItem("naive");
+    localStorage.removeItem("good");
+  });
 </script>
 </body>
 </html>

@@ -30,7 +30,7 @@ The syntax shows up when a thing needs it.
 
 # Stage 1 &middot; Click it, something happens
 
-**Folder:** `01-button/`
+**Folder:** [`01-button/`](../01-button/) &nbsp;&nbsp;[open it &rarr;](../01-button/)
 **New syntax:** two lines, and that's all
 
 Open `01-button/index.html` and read the bottom.
@@ -77,7 +77,7 @@ You'll pick those up by using them. Asking now just slows you down.
 
 # Stage 2 &middot; A button that remembers
 
-**Folder:** `02-darkmode/`
+**Folder:** [`02-darkmode/`](../02-darkmode/) &nbsp;&nbsp;[open it &rarr;](../02-darkmode/)
 **New syntax:** variables, `if`, true/false
 
 Reload the page after you toggle it. It remembers. Here's why:
@@ -123,7 +123,7 @@ Some of them get it wrong.
 
 # Stage 3 &middot; Many things at once
 
-**Folder:** `03-list/`
+**Folder:** [`03-list/`](../03-list/) &nbsp;&nbsp;[open it &rarr;](../03-list/)
 **New syntax:** arrays, loops, functions
 
 The first real jump.
@@ -246,8 +246,8 @@ was the goal. From here, "it works" is the starting line.
 
 | Folder | Pattern | The hard part |
 |---|---|---|
-| `04-accordion/` | Accordion | animating a height you don't know in advance |
-| `05-modal/` | Modal | keyboard and focus |
+| [`04-accordion/`](../04-accordion/) | Accordion | animating a height you don't know in advance |
+| [`05-modal/`](../05-modal/) | Modal | keyboard and focus |
 
 Build these two with your own hands and you've graduated.
 

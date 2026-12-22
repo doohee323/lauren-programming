@@ -6,25 +6,135 @@
   <title>Playground</title>
 
   <style>
+    :root {
+      --bg: #faf7f2; --card: #fff; --ink: #1c1b19; --muted: #8a8178;
+      --accent: #e0594b; --line: #e8e2d9;
+    }
+    * { box-sizing: border-box; }
     body {
-      margin: 0;
-      padding: 40px;
+      margin: 0; padding: 40px 20px 60px; background: var(--bg); color: var(--ink);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       line-height: 1.6;
     }
+    main { max-width: 760px; margin: 0 auto; }
+    h1 { font-size: 30px; margin: 0 0 6px; }
+    h2 { font-size: 19px; margin: 0 0 12px; }
+    .lede { color: var(--muted); margin: 0 0 28px; }
+    .card { background: var(--card); border: 1px solid var(--line);
+            border-radius: 14px; padding: 22px; margin-bottom: 20px; }
+    .note { color: var(--muted); font-size: 14px; }
+    code { background: var(--bg); padding: 2px 6px; border-radius: 5px; font-size: 13px; }
+    a { color: var(--muted); }
+
+    .sites { display: grid; gap: 10px; margin-top: 16px; }
+    .site {
+      display: block; padding: 14px 16px; background: var(--bg);
+      border: 1px solid transparent; border-radius: 10px;
+      text-decoration: none; color: inherit;
+      transition: border-color .15s ease, transform .15s ease;
+    }
+    .site:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .site strong { display: block; font-size: 15px; }
+    .site span { font-size: 13px; color: var(--muted); }
+
+    #sandbox { border: 1px dashed var(--line); border-radius: 11px;
+               padding: 18px; margin-top: 14px; }
+    button { font: inherit; font-size: 14px; padding: 9px 16px; border: 0;
+             border-radius: 9px; cursor: pointer; background: var(--accent); color: #fff; }
+    .back { font-size: 14px; }
   </style>
 </head>
 
 <body>
+<main>
 
   <h1>Do whatever you want here</h1>
-  <p>Breaking it is fine. That is what this folder is for.</p>
+  <p class="lede">
+    Breaking it is fine. That is what this folder is for. Nothing here
+    is marked, and nothing depends on it.
+  </p>
 
-  <a href="../">&larr; Back to the list</a>
+  <div class="card">
+    <h2>Your own space</h2>
+    <p class="note">
+      Open <code>playground/index.html</code> in your editor and change
+      anything. The box below is a good place to start &mdash; it is just an
+      empty div waiting for you.
+    </p>
+    <div id="sandbox">
+      <p class="note" style="margin:0">
+        This box is <code>#sandbox</code>. Put something in it.
+      </p>
+    </div>
+  </div>
 
-  <script>
-    console.log("If you can read this in the Console, JavaScript is running.");
-  </script>
+  <div class="card">
+    <h2>Trying things without setting anything up</h2>
+    <p class="note">
+      Sometimes you just want to test one idea. These run in the browser
+      &mdash; no install, no account needed to start.
+    </p>
 
+    <div class="sites">
+      <a class="site" href="https://codepen.io/pen/" target="_blank" rel="noopener">
+        <strong>CodePen &rarr;</strong>
+        <span>HTML, CSS and JS side by side, result updates as you type.
+              The one most designers use.</span>
+      </a>
+
+      <a class="site" href="https://jsfiddle.net/" target="_blank" rel="noopener">
+        <strong>JSFiddle &rarr;</strong>
+        <span>The same idea, plainer. Good for pasting a bug into when
+              you ask someone for help.</span>
+      </a>
+
+      <a class="site" href="https://developer.mozilla.org/en-US/play" target="_blank" rel="noopener">
+        <strong>MDN Playground &rarr;</strong>
+        <span>By the people who document the browser. No account, ever.</span>
+      </a>
+
+      <a class="site" href="https://codesandbox.io/" target="_blank" rel="noopener">
+        <strong>CodeSandbox &rarr;</strong>
+        <span>A whole project, not a snippet. For later, when you try
+              React.</span>
+      </a>
+
+      <a class="site" href="https://stackblitz.com/" target="_blank" rel="noopener">
+        <strong>StackBlitz &rarr;</strong>
+        <span>Same idea as CodeSandbox, faster to open.</span>
+      </a>
+    </div>
+
+    <p class="note" style="margin-top:16px">
+      <strong>CodePen is also worth browsing.</strong> Everything on
+      <a href="https://codepen.io/trending" target="_blank" rel="noopener">trending</a>
+      is someone else's work with the code right there. Find something
+      you like, press the CSS panel, and see how they did it. That is a
+      perfectly good way to spend an evening.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>When to use which</h2>
+    <p class="note" style="margin:0">
+      <strong>Here, in your editor</strong> &mdash; anything you want to keep,
+      or show someone later. It goes to GitHub and gets a real address.
+    </p>
+    <p class="note" style="margin:10px 0 0">
+      <strong>CodePen or JSFiddle</strong> &mdash; a quick test, or a snippet
+      you want to send to someone. Easy to share, easy to lose.
+    </p>
+    <p class="note" style="margin:10px 0 0">
+      Most people use both. Try the idea in a pen, then bring it home.
+    </p>
+  </div>
+
+  <a class="back" href="../">&larr; Back to the list</a>
+
+</main>
+
+<script>
+  console.log("If you can read this in the Console, JavaScript is running.");
+</script>
 </body>
 </html>

@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>17 &middot; Kinds of App</title>
+
+  <style>
+    :root {
+      --bg: #faf7f2; --card: #fff; --ink: #1c1b19; --muted: #8a8178;
+      --accent: #e0594b; --line: #e8e2d9; --good: #3f8f5f;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 40px 20px 60px; background: var(--bg); color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+    }
+    main { max-width: 840px; margin: 0 auto; }
+    h1 { font-size: 30px; margin: 0 0 6px; }
+    h2 { font-size: 19px; margin: 0 0 12px; }
+    .lede { color: var(--muted); margin: 0 0 28px; }
+    .card { background: var(--card); border: 1px solid var(--line);
+            border-radius: 14px; padding: 22px; margin-bottom: 20px; }
+    .note { color: var(--muted); font-size: 14px; }
+    button { font: inherit; font-size: 14px; padding: 9px 16px; border: 0;
+             border-radius: 9px; cursor: pointer; background: var(--accent); color: #fff; }
+    button.quiet { background: #efe9e0; color: var(--ink); }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { text-align: left; padding: 10px 11px; border-bottom: 1px solid var(--line);
+             vertical-align: top; }
+    th { color: var(--muted); font-weight: 600; }
+    code { background: var(--bg); padding: 2px 6px; border-radius: 5px; font-size: 13px; }
+    a { color: var(--muted); font-size: 14px; }
+    .yes { color: var(--good); font-weight: 600; }
+    .no { color: var(--accent); font-weight: 600; }
+    .meh { color: var(--muted); }
+
+    .picker { display: grid; grid-template-columns: repeat(auto-fit, minmax(132px,1fr));
+              gap: 8px; margin-top: 16px; }
+    .kind { background: var(--bg); color: var(--ink); padding: 13px 10px;
+            border: 1px solid transparent; font-size: 13px; text-align: center; }
+    .kind:hover { border-color: var(--accent); }
+    .kind.on { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+    .detail { background: var(--bg); border-radius: 11px; padding: 18px;
+              margin-top: 14px; }
+    .detail h3 { margin: 0 0 4px; font-size: 16px; }
+    .detail .sub { font-size: 13px; color: var(--muted); margin: 0 0 14px; }
+    .facts { display: grid; gap: 7px; }
+    .fact { display: flex; gap: 10px; font-size: 14px; }
+    .fact .k { width: 168px; color: var(--muted); flex: none; }
+    .eg { margin-top: 14px; font-size: 13px; color: var(--muted); }
+  </style>
+</head>
+<body>
+<main>
+
+  <h1>Kinds of app</h1>
+  <p class="lede">
+    "App" means several different things. The difference that matters to
+    you is not how it's built &mdash; it's what it costs the person using it,
+    and what it costs you to change.
+  </p>
+
+  <div class="card">
+    <h2>Pick one</h2>
+    <div class="picker" id="picker"></div>
+    <div class="detail" id="detail"></div>
+  </div>
+
+  <div class="card">
+    <h2>Side by side</h2>
+    <table>
+      <tr>
+        <th></th>
+        <th>Web app</th>
+        <th>Native</th>
+        <th>Cross-platform</th>
+        <th>PWA</th>
+      </tr>
+      <tr>
+        <td>Needs installing</td>
+        <td class="yes">no</td>
+        <td class="no">yes</td>
+        <td class="no">yes</td>
+        <td class="meh">optional</td>
+      </tr>
+      <tr>
+        <td>Your fix reaches people</td>
+        <td class="yes">immediately</td>
+        <td class="no">after review &amp; update</td>
+        <td class="no">after review &amp; update</td>
+        <td class="yes">immediately</td>
+      </tr>
+      <tr>
+        <td>Camera, notifications</td>
+        <td class="meh">limited</td>
+        <td class="yes">everything</td>
+        <td class="yes">most things</td>
+        <td class="meh">some</td>
+      </tr>
+      <tr>
+        <td>Works offline</td>
+        <td class="no">no</td>
+        <td class="yes">yes</td>
+        <td class="yes">yes</td>
+        <td class="yes">yes</td>
+      </tr>
+      <tr>
+        <td>Share by sending a link</td>
+        <td class="yes">yes</td>
+        <td class="no">no</td>
+        <td class="no">no</td>
+        <td class="yes">yes</td>
+      </tr>
+      <tr>
+        <td>Feels like the phone</td>
+        <td class="meh">not really</td>
+        <td class="yes">completely</td>
+        <td class="meh">mostly</td>
+        <td class="meh">close</td>
+      </tr>
+    </table>
+    <p class="note" style="margin-top:14px">
+      Nothing here is a winner. Each row is a trade someone made on
+      purpose.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>What changes for you</h2>
+    <table>
+      <tr><th>If it's&hellip;</th><th>Then your work&hellip;</th></tr>
+      <tr>
+        <td><strong>a web app</strong></td>
+        <td>can change fast, so late fixes are realistic. But you're
+            designing for every screen size at once, and the browser's
+            own chrome is always there</td>
+      </tr>
+      <tr>
+        <td><strong>native</strong></td>
+        <td>should follow the platform's own patterns &mdash; iOS and
+            Android users expect different things. And a mistake is
+            expensive, because fixing it means another release</td>
+      </tr>
+      <tr>
+        <td><strong>cross-platform</strong></td>
+        <td>has to work on both, so platform-specific flourishes get
+            pushed back. Ask early which platform is the priority</td>
+      </tr>
+      <tr>
+        <td><strong>a PWA</strong></td>
+        <td>needs you to design the "add to home screen" moment, which
+            most people forget. And an offline state &mdash; which is a real
+            screen, not an error</td>
+      </tr>
+    </table>
+    <p class="note" style="margin-top:14px">
+      That native row is the important one. <strong>On the web you can
+      fix it this afternoon. In an app store you cannot.</strong> It
+      changes how much certainty you need before shipping.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>One thing worth knowing</h2>
+    <p class="note" style="margin:0 0 12px">
+      VS Code &mdash; the editor you're writing in &mdash; is a desktop app
+      built with HTML, CSS and JavaScript. So are Slack, Discord, Figma's
+      desktop app, and Spotify.
+    </p>
+    <p class="note" style="margin:0">
+      The three things you've been learning are not just "for websites".
+      They're what a surprising amount of software is made of, which is a
+      decent reason to learn them properly.
+    </p>
+  </div>
+
+  <a href="../">&larr; Back to the list</a>
+
+</main>
+
+<script>
+  const KINDS = [
+    {
+      id: "web",
+      name: "Web app",
+      sub: "Runs in a browser. This is what you're building.",
+      facts: [
+        ["How you get it", "type an address, or click a link"],
+        ["Updating", "you change the file; everyone has it immediately"],
+        ["Device features", "limited - camera and notifications need permission, some things are off-limits"],
+        ["Offline", "generally not"],
+        ["Who approves it", "nobody. You publish it"],
+      ],
+      eg: "Gmail, Google Docs, Figma in the browser, everything in this folder",
+    },
+    {
+      id: "native",
+      name: "Native",
+      sub: "Built specifically for iOS or Android, in their own languages.",
+      facts: [
+        ["How you get it", "the App Store or Play Store"],
+        ["Updating", "submit, wait for review, then hope people update"],
+        ["Device features", "all of them - camera, contacts, notifications, sensors"],
+        ["Offline", "yes, if built for it"],
+        ["Who approves it", "Apple or Google, before anyone sees it"],
+      ],
+      eg: "Instagram, your banking app, Apple's own apps",
+    },
+    {
+      id: "cross",
+      name: "Cross-platform",
+      sub: "Written once, shipped to both stores. React Native, Flutter.",
+      facts: [
+        ["How you get it", "the stores, same as native"],
+        ["Updating", "same review process, but one codebase to fix"],
+        ["Device features", "most, sometimes a step behind native"],
+        ["Offline", "yes"],
+        ["Who approves it", "Apple or Google, same as native"],
+      ],
+      eg: "Discord, Shopify's app, a lot of newer apps you'd assume are native",
+    },
+    {
+      id: "pwa",
+      name: "PWA",
+      sub: "A web app that can be added to the home screen and work offline.",
+      facts: [
+        ["How you get it", "a link, then 'add to home screen' if you want"],
+        ["Updating", "immediately, like any web app"],
+        ["Device features", "some - notifications on most platforms now"],
+        ["Offline", "yes, that's the point"],
+        ["Who approves it", "nobody"],
+      ],
+      eg: "Twitter's mobile site, Starbucks, Spotify's web player",
+    },
+    {
+      id: "desktop",
+      name: "Desktop",
+      sub: "Runs on a laptop. Often web technology in a window.",
+      facts: [
+        ["How you get it", "download and install"],
+        ["Updating", "the app updates itself, usually on restart"],
+        ["Device features", "full access to the machine - files, menus, shortcuts"],
+        ["Offline", "yes"],
+        ["Who approves it", "usually nobody, unless it's in the Mac App Store"],
+      ],
+      eg: "VS Code, Slack, Discord - all three are HTML, CSS and JavaScript",
+    },
+  ];
+
+  const picker = document.querySelector("#picker");
+  const detail = document.querySelector("#detail");
+
+  picker.innerHTML = KINDS
+    .map(k => '<button class="kind" data-id="' + k.id + '">' + k.name + "</button>")
+    .join("");
+
+  function showKind(id) {
+    const k = KINDS.find(x => x.id === id);
+
+    picker.querySelectorAll(".kind").forEach(b =>
+      b.classList.toggle("on", b.dataset.id === id));
+
+    detail.innerHTML =
+      "<h3>" + k.name + "</h3>" +
+      '<p class="sub">' + k.sub + "</p>" +
+      '<div class="facts">' +
+      k.facts.map(([key, val]) =>
+        '<div class="fact"><span class="k">' + key + "</span><span>" +
+        val + "</span></div>").join("") +
+      "</div>" +
+      '<p class="eg"><strong>For example:</strong> ' + k.eg + "</p>";
+  }
+
+  picker.addEventListener("click", e => {
+    const btn = e.target.closest(".kind");
+    if (btn) showKind(btn.dataset.id);
+  });
+
+  showKind("web");
+</script>
+</body>
+</html>

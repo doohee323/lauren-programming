@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>00 &middot; Inspector</title>
+
+  <style>
+    :root {
+      --bg: #faf7f2; --card: #fff; --ink: #1c1b19; --muted: #8a8178;
+      --accent: #e0594b; --line: #e8e2d9; --good: #3f8f5f;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 40px 20px 60px; background: var(--bg); color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+    main { max-width: 780px; margin: 0 auto; }
+    h1 { font-size: 30px; margin: 0 0 6px; }
+    h2 { font-size: 19px; margin: 0 0 12px; }
+    .lede { color: var(--muted); margin: 0 0 28px; }
+    .card { background: var(--card); border: 1px solid var(--line);
+            border-radius: 14px; padding: 22px; margin-bottom: 20px; }
+    .note { color: var(--muted); font-size: 14px; }
+    button { font: inherit; font-size: 14px; padding: 9px 16px; border: 0;
+             border-radius: 9px; cursor: pointer; background: var(--accent); color: #fff; }
+    button.quiet { background: #efe9e0; color: var(--ink); }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line);
+             vertical-align: top; }
+    th { color: var(--muted); font-weight: 600; }
+    code { background: var(--bg); padding: 2px 6px; border-radius: 5px; font-size: 13px; }
+    kbd {
+      background: #fff; border: 1px solid var(--line); border-bottom-width: 2px;
+      border-radius: 5px; padding: 1px 6px; font-size: 12px;
+      font-family: -apple-system, sans-serif;
+    }
+    pre { background: var(--bg); padding: 14px; border-radius: 9px; overflow-x: auto;
+          font-size: 13px; margin: 0; }
+    a { color: var(--muted); font-size: 14px; }
+    .out { margin-top: 12px; font-size: 13px; color: var(--muted);
+           font-family: ui-monospace, Menlo, monospace; white-space: pre-wrap; }
+
+    ol.task { padding-left: 20px; margin: 14px 0 0; }
+    ol.task li { margin-bottom: 8px; font-size: 14px; }
+
+    /* ---- things to inspect ---- */
+    .target {
+      display: inline-block; padding: 14px 22px; border-radius: 10px;
+      background: #6ea8c4; color: #fff; font-weight: 600; margin-top: 14px;
+    }
+    .squeezed { max-width: 190px; }
+    .mystery { padding: 18px; border-radius: 10px; margin-top: 14px;
+               background: #efe9e0; }
+    .overridden { color: #6ea8c4; }
+    .overridden { color: var(--accent); }     /* this one wins */
+  </style>
+</head>
+<body>
+<main>
+
+  <h1>The inspector</h1>
+  <p class="lede">
+    Every browser ships with the same tools professionals use. They are
+    already on your machine. This page is built to be taken apart with
+    them &mdash; some of it is broken on purpose.
+  </p>
+
+  <div class="card">
+    <h2>Opening it</h2>
+    <table>
+      <tr><th>Mac</th><td><kbd>Cmd</kbd> + <kbd>Option</kbd> + <kbd>I</kbd></td></tr>
+      <tr><th>Windows</th><td><kbd>F12</kbd></td></tr>
+      <tr><th>Either</th><td>right-click anything &rarr; <strong>Inspect</strong></td></tr>
+    </table>
+    <p class="note" style="margin-top:14px">
+      Use the right-click way. It opens the panel <em>and</em> jumps
+      straight to the thing you clicked, which saves hunting.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>1 &middot; Elements &mdash; what is actually there</h2>
+    <p class="note">
+      The left side is the HTML as the browser understands it right now
+      &mdash; not the file you wrote. If JavaScript changed something, you see
+      the change here.
+    </p>
+
+    <span class="target" id="target">Right-click me &rarr; Inspect</span>
+
+    <ol class="task">
+      <li>Right-click the blue box above and choose <strong>Inspect</strong></li>
+      <li>In the panel, <strong>double-click the text</strong> and type your own name</li>
+      <li>Press <kbd>Enter</kbd>. It changes on the page</li>
+      <li>Reload. It's back &mdash; you changed your copy, not the site</li>
+    </ol>
+
+    <p class="note" style="margin-top:14px">
+      That is the whole idea: <strong>the page in front of you is just a
+      document your browser is holding.</strong> You can pry it open on
+      any site in the world.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>2 &middot; Styles &mdash; why it looks like that</h2>
+    <p class="note">
+      With the blue box still selected, look at the <strong>Styles</strong>
+      panel on the right. Every rule that applies to it is listed, nearest
+      first.
+    </p>
+    <ol class="task">
+      <li>Find <code>background</code> and click the colour square</li>
+      <li>Pick any colour &mdash; the page updates as you drag</li>
+      <li>Untick the checkbox next to <code>border-radius</code>; the
+          corners go square</li>
+      <li>Click any number and press <kbd>&uarr;</kbd> to nudge it up</li>
+    </ol>
+    <p class="note" style="margin-top:14px">
+      This is the fastest way to answer <em>"would 4px more padding look
+      better?"</em> &mdash; try it on the real thing in ten seconds instead of
+      asking someone to build it.
+    </p>
+
+    <p class="note" style="margin:18px 0 0">
+      Now inspect this line, which has <strong>two colour rules fighting</strong>:
+    </p>
+    <p class="overridden" style="margin:6px 0 0"><strong>Which colour wins?</strong></p>
+    <p class="note" style="margin-top:10px">
+      In Styles you'll see one of them with a <strong>line through it</strong>.
+      That's the loser. When a designer says "I set the colour and nothing
+      happened", this is almost always why.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>3 &middot; Console &mdash; what the page is saying</h2>
+    <p class="note">
+      Errors land here. So does anything the code decides to print. If a
+      button does nothing, look here first.
+    </p>
+    <div class="row" style="margin-top:14px">
+      <button id="okBtn">a button that works</button>
+      <button class="quiet" id="brokenBtn">a button that is broken</button>
+    </div>
+    <div class="out" id="consoleOut"></div>
+    <ol class="task">
+      <li>Open the <strong>Console</strong> tab</li>
+      <li>Press both buttons</li>
+      <li>The broken one prints a <span style="color:var(--accent)">red
+          error</span>. Read it &mdash; it names the file and the line</li>
+      <li>Click that line number. It takes you to the exact code</li>
+    </ol>
+    <p class="note" style="margin-top:14px">
+      You will not fix it. But <strong>"the console says
+      <code>addEventListener of null</code>"</strong> is a far more useful
+      bug report than "the button doesn't work", and it takes five seconds.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>4 &middot; Device mode &mdash; see it on a phone</h2>
+    <p class="note">
+      The small phone-and-tablet icon at the top-left of the panel, or
+      <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd>.
+    </p>
+    <div class="mystery squeezed">
+      This box is deliberately too narrow. Switch to iPhone SE and watch
+      what happens to it.
+    </div>
+    <ol class="task">
+      <li>Turn on device mode</li>
+      <li>Pick <strong>iPhone SE</strong> from the dropdown at the top</li>
+      <li>Then pick <strong>iPad</strong></li>
+      <li>Drag the edge of the page to find where it starts to break</li>
+    </ol>
+    <p class="note" style="margin-top:14px">
+      Dragging to find the breaking point is the useful part. That number
+      is what a developer means by a <strong>breakpoint</strong>, and
+      knowing it makes a responsive spec much easier to write.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>5 &middot; Network &mdash; what it had to fetch</h2>
+    <p class="note">
+      Everything the page asked for, how big it was, how long it took.
+      This is Stage 6 and 10 made visible.
+    </p>
+    <ol class="task">
+      <li>Open the <strong>Network</strong> tab</li>
+      <li><strong>Reload the page</strong> &mdash; it only records while open</li>
+      <li>Look at the bottom bar: number of requests, total size, load time</li>
+      <li>Change <strong>No throttling</strong> to <strong>Slow 4G</strong>
+          and reload again</li>
+    </ol>
+    <p class="note" style="margin-top:14px">
+      Slow 4G is the honest test. A design that feels fine on your laptop
+      can be unusable on a phone on a train, and this is the two-click way
+      to find out before anyone ships it.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>What to remember</h2>
+    <table>
+      <tr><th>Question</th><th>Panel</th></tr>
+      <tr><td>what is this thing made of?</td><td>Elements</td></tr>
+      <tr><td>why is it that colour / size?</td><td>Styles</td></tr>
+      <tr><td>why is nothing happening?</td><td>Console</td></tr>
+      <tr><td>how does it look on a phone?</td><td>Device mode</td></tr>
+      <tr><td>why is it slow?</td><td>Network</td></tr>
+    </table>
+    <p class="note" style="margin-top:14px">
+      You don't need to master any of it. Knowing <strong>which tab to
+      open</strong> already puts you ahead of most people in the room, and
+      it turns "it feels broken" into something a developer can act on.
+    </p>
+  </div>
+
+  <a href="../">&larr; Back to the list</a>
+
+</main>
+
+<script>
+  const out = document.querySelector("#consoleOut");
+
+  document.querySelector("#okBtn").addEventListener("click", () => {
+    console.log("This button works. Hello from the page.");
+    out.textContent = "printed a message - look in the Console tab";
+  });
+
+  // Deliberately broken: #missingThing does not exist on this page,
+  // so querySelector returns null and the next line throws.
+  // The Console will show the error and point at this file.
+  document.querySelector("#brokenBtn").addEventListener("click", () => {
+    out.textContent = "this one threw an error - check the Console";
+    const missing = document.querySelector("#missingThing");
+    missing.addEventListener("click", () => {});   // <- fails here
+  });
+</script>
+</body>
+</html>

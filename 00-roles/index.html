@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>00 &middot; Three Jobs</title>
+
+  <style>
+    :root {
+      --bg: #faf7f2;
+      --card: #ffffff;
+      --ink: #1c1b19;
+      --muted: #8a8178;
+      --accent: #e0594b;
+      --line: #e8e2d9;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 40px 20px 60px;
+      background: var(--bg); color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+    main { max-width: 760px; margin: 0 auto; }
+    h1 { font-size: 30px; margin: 0 0 6px; }
+    h2 { font-size: 19px; margin: 0 0 12px; }
+    .lede { color: var(--muted); margin: 0 0 28px; }
+    .card {
+      background: var(--card); border: 1px solid var(--line);
+      border-radius: 14px; padding: 22px; margin-bottom: 20px;
+    }
+    .note { color: var(--muted); font-size: 14px; }
+    button {
+      font: inherit; font-size: 14px; padding: 9px 16px;
+      border: 0; border-radius: 9px; cursor: pointer;
+      background: var(--accent); color: #fff;
+    }
+    button.quiet { background: #efe9e0; color: var(--ink); }
+    button.off { background: #efe9e0; color: var(--muted); }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line);
+             vertical-align: top; }
+    th { color: var(--muted); font-weight: 600; }
+    code { background: var(--bg); padding: 2px 6px; border-radius: 5px; font-size: 13px; }
+    pre { background: var(--bg); padding: 14px; border-radius: 9px; overflow-x: auto;
+          font-size: 13px; margin: 0; }
+    a { color: var(--muted); font-size: 14px; }
+
+    /* ---- the demo card: this is what gets stripped ---- */
+    .stage { border: 1px dashed var(--line); border-radius: 11px; padding: 18px;
+             margin-top: 16px; }
+
+    .product { display: flex; gap: 14px; align-items: center; }
+    .thumb { width: 64px; height: 64px; border-radius: 10px;
+             background: linear-gradient(135deg, #f6b6ad, #e0594b); flex: none; }
+    .pname { font-weight: 600; margin: 0 0 2px; }
+    .pprice { color: var(--muted); font-size: 14px; margin: 0; }
+    .heart { margin-left: auto; font-size: 26px; cursor: pointer;
+             background: none; border: 0; padding: 4px 8px; line-height: 1;
+             filter: grayscale(1) opacity(.45); transition: transform .15s ease; }
+    .heart.on { filter: none; }
+    .heart:active { transform: scale(.85); }
+
+    /* When CSS is "off" we drop the decoration, not the content. */
+    .stage.nocss .product { display: block; }
+    .stage.nocss .thumb { width: auto; height: auto; background: none;
+                          border-radius: 0; }
+    .stage.nocss .thumb::after { content: "[image]"; color: #666; }
+    .stage.nocss .pname { font-weight: normal; }
+    .stage.nocss .pprice { color: inherit; font-size: inherit; }
+    .stage.nocss .heart { filter: none; font-size: inherit; margin: 0;
+                          border: 1px solid #666; }
+
+    .steps { list-style: none; counter-reset: s; padding: 0; margin: 18px 0 0; }
+    .steps li { counter-increment: s; position: relative; padding: 12px 0 12px 46px;
+                border-bottom: 1px solid var(--line); opacity: .32;
+                transition: opacity .25s ease; }
+    .steps li:last-child { border-bottom: 0; }
+    .steps li::before {
+      content: counter(s); position: absolute; left: 0; top: 12px;
+      width: 28px; height: 28px; border-radius: 50%;
+      background: #efe9e0; color: var(--muted);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 13px; font-weight: 600; transition: all .25s ease;
+    }
+    .steps li.shown { opacity: 1; }
+    .steps li.shown::before { background: var(--accent); color: #fff; }
+    .steps li p { margin: 4px 0 0; font-size: 14px; color: var(--muted); }
+    .steps .who { font-size: 12px; color: var(--muted); display: block;
+                  font-family: ui-monospace, Menlo, monospace; margin-top: 2px; }
+
+    .out { margin-top: 12px; font-size: 13px; color: var(--muted);
+           font-family: ui-monospace, Menlo, monospace; min-height: 1.4em; }
+  </style>
+</head>
+<body>
+<main>
+
+  <h1>Three jobs</h1>
+  <p class="lede">
+    Every page you have ever used is three things doing three different
+    jobs. Here they are on one card.
+  </p>
+
+  <div class="card">
+    <h2>Turn them off and see</h2>
+    <p class="note">
+      This is one product card. Switch CSS and JavaScript off, then try
+      the heart.
+    </p>
+
+    <div class="row" style="margin-top:14px">
+      <button id="cssBtn">CSS: on</button>
+      <button id="jsBtn">JavaScript: on</button>
+      <button class="quiet" id="resetBtn">reset</button>
+    </div>
+
+    <div class="stage" id="stage">
+      <div class="product">
+        <div class="thumb"></div>
+        <div>
+          <p class="pname">Linen shirt</p>
+          <p class="pprice">&pound;48</p>
+        </div>
+        <button class="heart" id="heart" aria-label="Save this item">&#9829;</button>
+      </div>
+    </div>
+
+    <div class="out" id="out"></div>
+
+    <p class="note" style="margin-top:16px">
+      With CSS off it is ugly, but <strong>everything is still there</strong>
+      &mdash; the name, the price, the button. With JavaScript off it looks
+      perfect and the heart does <strong>nothing</strong>.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>So which is which</h2>
+    <table>
+      <tr><th></th><th>Job</th><th>On this card</th></tr>
+      <tr>
+        <td><strong>HTML</strong></td>
+        <td>what exists</td>
+        <td>there is a name, a price, a button</td>
+      </tr>
+      <tr>
+        <td><strong>CSS</strong></td>
+        <td>what it looks like</td>
+        <td>side by side, rounded, grey price, red heart</td>
+      </tr>
+      <tr>
+        <td><strong>JavaScript</strong></td>
+        <td>what happens</td>
+        <td>the heart fills in when you press it</td>
+      </tr>
+    </table>
+    <p class="note" style="margin-top:14px">
+      Only one of them is allowed to be missing. A page with no CSS is
+      ugly but usable. A page with no JavaScript is static but readable.
+      A page with no HTML is <strong>nothing at all</strong> &mdash; there is
+      nothing for the other two to work on.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>The same card, in code</h2>
+    <p class="note">You are not learning this yet. Just see the shape of it.</p>
+    <pre><code>&lt;!-- HTML: what exists --&gt;
+&lt;p class="pname"&gt;Linen shirt&lt;/p&gt;
+&lt;button class="heart"&gt;&#9829;&lt;/button&gt;
+
+/* CSS: what it looks like */
+.pname { font-weight: 600; }
+.heart { font-size: 26px; }
+
+// JavaScript: what happens
+heart.addEventListener("click", () =&gt; {
+  heart.classList.toggle("on");
+});</code></pre>
+    <p class="note" style="margin-top:14px">
+      Notice that all three mention <code>heart</code>. HTML says it
+      exists, CSS says what it looks like, JS says what it does.
+      <strong>That name is how the three talk to each other.</strong>
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>Front end and back end</h2>
+    <p class="note" style="margin:0 0 14px">
+      Those three jobs all happen on <strong>your</strong> device. That is
+      the front end. But the price had to come from somewhere.
+    </p>
+    <pre><code>  [ your phone ]   &lt;---&gt;   internet   &lt;---&gt;   [ their server ]
+   HTML, CSS, JS                              data, accounts,
+   draws the screen                           payments, rules
+   FRONT END                                  BACK END</code></pre>
+    <div class="row" style="margin-top:16px">
+      <button class="quiet" id="splitBtn">who does what?</button>
+    </div>
+    <div id="splitOut" style="display:none; margin-top:14px">
+      <table>
+        <tr><th>This is front end</th><th>This is back end</th></tr>
+        <tr>
+          <td>the heart turns red</td>
+          <td>remembering that <em>you</em> liked it</td>
+        </tr>
+        <tr>
+          <td>the menu slides open</td>
+          <td>which items you are allowed to see</td>
+        </tr>
+        <tr>
+          <td>&ldquo;password too short&rdquo; appears instantly</td>
+          <td>checking the password is actually right</td>
+        </tr>
+        <tr>
+          <td>the spinner spins</td>
+          <td>the thing you are waiting for</td>
+        </tr>
+      </table>
+      <p class="note" style="margin-top:14px">
+        A useful test: <strong>if it still works with the wifi off, it is
+        front end.</strong>
+      </p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>What happens when you type an address</h2>
+    <p class="note">
+      Between pressing Enter and seeing the page, six things happen.
+      Press the button to walk through them.
+    </p>
+
+    <div class="row" style="margin-top:14px">
+      <button id="stepBtn">start</button>
+      <button class="quiet" id="stepReset">reset</button>
+      <span class="note" id="stepCount" style="margin:0"></span>
+    </div>
+
+    <ol class="steps" id="steps">
+      <li data-step>
+        <strong>Where is it?</strong>
+        <span class="who">your device &rarr; DNS</span>
+        <p>You typed <code>shop.com</code>, but computers need a number.
+           The browser asks for the address, like a phone book.</p>
+      </li>
+      <li data-step>
+        <strong>Please send me the page</strong>
+        <span class="who">your device &rarr; server</span>
+        <p>Your device asks that computer for the page. This is the trip
+           across the internet &mdash; the slow part.</p>
+      </li>
+      <li data-step>
+        <strong>Here is the HTML</strong>
+        <span class="who">server &rarr; your device</span>
+        <p>The server sends back text. Just the skeleton: what exists.
+           Nothing is drawn yet.</p>
+      </li>
+      <li data-step>
+        <strong>Wait, I need more files</strong>
+        <span class="who">your device &rarr; server, again</span>
+        <p>The HTML mentions CSS and JavaScript and images. Each one is
+           <em>another</em> request. This is why pages with a lot of
+           stuff feel slow.</p>
+      </li>
+      <li data-step>
+        <strong>Now draw it</strong>
+        <span class="who">your device</span>
+        <p>The browser combines HTML and CSS, works out where everything
+           goes, and paints it. <strong>Now she sees something.</strong></p>
+      </li>
+      <li data-step>
+        <strong>And make it respond</strong>
+        <span class="who">your device</span>
+        <p>JavaScript runs. Buttons start working. Often it asks the
+           server for more data &mdash; which starts the whole trip again,
+           in the background.</p>
+      </li>
+    </ol>
+
+    <p class="note" style="margin-top:16px">
+      Steps 1&ndash;4 are <strong>waiting</strong>. Steps 5&ndash;6 are
+      <strong>working</strong>. The waiting is mostly out of your hands;
+      how it <em>feels</em> while waiting is entirely design.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>What this means for you</h2>
+    <table>
+      <tr><th>What she notices</th><th>Which step</th></tr>
+      <tr>
+        <td>blank white screen at the start</td>
+        <td>still at 1&ndash;3. Nothing has arrived to draw.</td>
+      </tr>
+      <tr>
+        <td>text appears, then jumps as images load</td>
+        <td>step 4 finishing at different times</td>
+      </tr>
+      <tr>
+        <td>it looks ready but nothing is clickable</td>
+        <td>step 5 done, step 6 not yet</td>
+      </tr>
+      <tr>
+        <td>a spinner that never ends</td>
+        <td>step 6 asked the server and got no answer</td>
+      </tr>
+    </table>
+    <p class="note" style="margin-top:14px">
+      That third one is worth remembering. <strong>Looking ready and
+      being ready are different moments</strong>, and the gap between
+      them is where people tap twice and get angry.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>Why a designer needs this</h2>
+    <p class="note" style="margin:0 0 12px">
+      When you propose something, the first question is always the same:
+      <strong>which side does this live on?</strong>
+    </p>
+    <table>
+      <tr><th>Your idea</th><th>Which side</th><th>What that means</th></tr>
+      <tr>
+        <td>make the button bigger</td>
+        <td>front end, CSS</td>
+        <td>minutes</td>
+      </tr>
+      <tr>
+        <td>animate it when tapped</td>
+        <td>front end, CSS + JS</td>
+        <td>hours</td>
+      </tr>
+      <tr>
+        <td>show items they liked last week</td>
+        <td>back end too</td>
+        <td>days, and someone has to store it</td>
+      </tr>
+      <tr>
+        <td>&ldquo;people who liked this also liked&hellip;&rdquo;</td>
+        <td>mostly back end</td>
+        <td>a project, not a tweak</td>
+      </tr>
+    </table>
+    <p class="note" style="margin-top:14px">
+      All four look like one sentence in a design review. Knowing which
+      is which is the difference between a proposal that gets built and
+      one that gets a sigh.
+    </p>
+  </div>
+
+  <a href="../">&larr; Back to the list</a>
+
+</main>
+
+<script>
+  /* ============================================================
+     This file is itself the example. The buttons below add and
+     remove a class, which is exactly what you will learn in 01.
+     ============================================================ */
+
+  const stage = document.querySelector("#stage");
+  const heart = document.querySelector("#heart");
+  const out = document.querySelector("#out");
+  const cssBtn = document.querySelector("#cssBtn");
+  const jsBtn = document.querySelector("#jsBtn");
+
+  let cssOn = true;
+  let jsOn = true;
+
+  function paint() {
+    stage.classList.toggle("nocss", !cssOn);
+    cssBtn.textContent = "CSS: " + (cssOn ? "on" : "off");
+    jsBtn.textContent = "JavaScript: " + (jsOn ? "on" : "off");
+    cssBtn.classList.toggle("off", !cssOn);
+    jsBtn.classList.toggle("off", !jsOn);
+  }
+
+  cssBtn.addEventListener("click", () => {
+    cssOn = !cssOn;
+    paint();
+    out.textContent = cssOn
+      ? "CSS back on - same content, dressed"
+      : "CSS off - still readable, still works. Just ugly.";
+  });
+
+  jsBtn.addEventListener("click", () => {
+    jsOn = !jsOn;
+    paint();
+    out.textContent = jsOn
+      ? "JavaScript back on - try the heart"
+      : "JavaScript off - looks perfect, does nothing. Try the heart.";
+  });
+
+  heart.addEventListener("click", () => {
+    if (!jsOn) {
+      out.textContent = "nothing happened - that was JavaScript's job";
+      return;
+    }
+    heart.classList.toggle("on");
+    out.textContent = heart.classList.contains("on")
+      ? "saved - JavaScript changed the page"
+      : "unsaved";
+  });
+
+  document.querySelector("#resetBtn").addEventListener("click", () => {
+    cssOn = true;
+    jsOn = true;
+    heart.classList.remove("on");
+    paint();
+    out.textContent = "";
+  });
+
+  /* ---- the six steps ---- */
+  const steps = [...document.querySelectorAll("#steps [data-step]")];
+  const stepBtn = document.querySelector("#stepBtn");
+  const stepCount = document.querySelector("#stepCount");
+  let shown = 0;
+
+  function paintSteps() {
+    steps.forEach((li, i) => li.classList.toggle("shown", i < shown));
+    stepCount.textContent = shown ? shown + " of " + steps.length : "";
+    stepBtn.textContent =
+      shown === 0 ? "start" :
+      shown < steps.length ? "next" : "done";
+    stepBtn.disabled = shown === steps.length;
+  }
+
+  stepBtn.addEventListener("click", () => {
+    if (shown < steps.length) shown++;
+    paintSteps();
+  });
+
+  document.querySelector("#stepReset").addEventListener("click", () => {
+    shown = 0;
+    paintSteps();
+  });
+
+  paintSteps();
+
+  document.querySelector("#splitBtn").addEventListener("click", () => {
+    const panel = document.querySelector("#splitOut");
+    panel.style.display = panel.style.display === "none" ? "block" : "none";
+  });
+
+  paint();
+</script>
+</body>
+</html>

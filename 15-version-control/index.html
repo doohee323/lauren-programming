@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>15 &middot; Saving Your Work</title>
+
+  <style>
+    :root {
+      --bg: #faf7f2; --card: #fff; --ink: #1c1b19; --muted: #8a8178;
+      --accent: #e0594b; --line: #e8e2d9; --good: #3f8f5f;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 40px 20px 60px; background: var(--bg); color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+    }
+    main { max-width: 800px; margin: 0 auto; }
+    h1 { font-size: 30px; margin: 0 0 6px; }
+    h2 { font-size: 19px; margin: 0 0 12px; }
+    .lede { color: var(--muted); margin: 0 0 28px; }
+    .card { background: var(--card); border: 1px solid var(--line);
+            border-radius: 14px; padding: 22px; margin-bottom: 20px; }
+    .note { color: var(--muted); font-size: 14px; }
+    button { font: inherit; font-size: 14px; padding: 9px 16px; border: 0;
+             border-radius: 9px; cursor: pointer; background: var(--accent); color: #fff; }
+    button.quiet { background: #efe9e0; color: var(--ink); }
+    button:disabled { opacity: .5; cursor: default; }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line);
+             vertical-align: top; }
+    th { color: var(--muted); font-weight: 600; }
+    code { background: var(--bg); padding: 2px 6px; border-radius: 5px; font-size: 13px; }
+    a { color: var(--muted); font-size: 14px; }
+    .out { margin-top: 12px; font-size: 13px; color: var(--muted);
+           font-family: ui-monospace, Menlo, monospace; white-space: pre-wrap;
+           min-height: 1.4em; }
+
+    .folder { background: var(--bg); border-radius: 10px; padding: 14px 16px;
+              margin-top: 14px; font-family: ui-monospace, Menlo, monospace;
+              font-size: 13px; }
+    .folder div { padding: 3px 0; }
+    .folder .dim { color: var(--muted); }
+    .folder .worry { color: var(--accent); }
+
+    /* ---- the history demo ---- */
+    .timeline { margin-top: 16px; }
+    .commit {
+      display: flex; gap: 14px; align-items: flex-start;
+      padding: 11px 0; border-bottom: 1px solid var(--line);
+      opacity: .35; transition: opacity .3s ease;
+    }
+    .commit:last-child { border-bottom: 0; }
+    .commit.shown { opacity: 1; }
+    .commit .dot {
+      width: 11px; height: 11px; border-radius: 50%; background: #d8d1c7;
+      flex: none; margin-top: 7px;
+    }
+    .commit.shown .dot { background: var(--accent); }
+    .commit.here .dot { box-shadow: 0 0 0 4px rgba(224,89,75,.2); }
+    .commit .msg { font-size: 14px; font-weight: 600; }
+    .commit .meta { font-size: 12px; color: var(--muted);
+                    font-family: ui-monospace, Menlo, monospace; }
+    .commit .restore { margin-left: auto; font-size: 12px; padding: 5px 11px;
+                       background: #efe9e0; color: var(--ink); }
+
+    .screen {
+      background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+      padding: 18px; margin-top: 14px; min-height: 92px;
+    }
+    .screen h3 { margin: 0 0 6px; font-size: 16px; }
+    .screen p { margin: 0; font-size: 14px; color: var(--muted); }
+  </style>
+</head>
+<body>
+<main>
+
+  <h1>Saving your work</h1>
+  <p class="lede">
+    Git and GitHub. You don't need to learn the commands &mdash; VS Code has
+    buttons for all of it. But knowing <em>what they are for</em> changes
+    how you work.
+  </p>
+
+  <div class="card">
+    <h2>The problem, first</h2>
+    <p class="note">
+      You've seen this folder. Everyone has. Press the button a few
+      times &mdash; it's what happens when you save a copy "just in case".
+    </p>
+    <div class="row" style="margin-top:14px">
+      <button id="copyBtn">save another copy</button>
+      <button class="quiet" id="copyReset">reset</button>
+    </div>
+    <div class="folder" id="folder"></div>
+    <div class="out" id="copyOut"></div>
+  </div>
+
+  <div class="card">
+    <h2>What Git does instead</h2>
+    <p class="note">
+      One file. One folder. Git keeps the <strong>history</strong>
+      separately, so you can go back without making copies.
+    </p>
+    <div class="row" style="margin-top:14px">
+      <button id="workBtn">do some work</button>
+      <button class="quiet" id="workReset">reset</button>
+    </div>
+
+    <div class="screen" id="screen">
+      <h3 id="screenTitle">Nothing yet</h3>
+      <p id="screenBody">Press &ldquo;do some work&rdquo; to start building.</p>
+    </div>
+
+    <div class="timeline" id="timeline"></div>
+    <div class="out" id="workOut"></div>
+
+    <p class="note" style="margin-top:14px">
+      Each line is a <strong>commit</strong> &mdash; a saved point with a note
+      about what changed. Press <strong>go back</strong> on any of them.
+      Nothing is lost; you're just looking at the folder as it was then.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>The words</h2>
+    <table>
+      <tr><th>Word</th><th>What it means</th></tr>
+      <tr>
+        <td><strong>repository</strong> (repo)</td>
+        <td>a project folder that Git is watching. This one is a repo</td>
+      </tr>
+      <tr>
+        <td><strong>commit</strong></td>
+        <td>a saved point, with a note saying what you did</td>
+      </tr>
+      <tr>
+        <td><strong>push</strong></td>
+        <td>send your commits up to GitHub</td>
+      </tr>
+      <tr>
+        <td><strong>pull</strong></td>
+        <td>bring down what's on GitHub that you don't have yet</td>
+      </tr>
+      <tr>
+        <td><strong>clone</strong></td>
+        <td>get a whole repo onto a new computer. You did this once already</td>
+      </tr>
+      <tr>
+        <td><strong>branch</strong></td>
+        <td>a separate line of work, so you can try something without
+            touching what works</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>Git and GitHub are not the same thing</h2>
+    <p class="note" style="margin:0 0 12px">
+      People say them interchangeably, which is confusing when you're
+      starting.
+    </p>
+    <table>
+      <tr>
+        <td style="width:36%"><strong>Git</strong></td>
+        <td>the thing that tracks history. Runs on your laptop. Works
+            with no internet at all</td>
+      </tr>
+      <tr>
+        <td><strong>GitHub</strong></td>
+        <td>a website that holds a copy of your repo so it's backed up,
+            shareable, and reachable from another computer</td>
+      </tr>
+    </table>
+    <p class="note" style="margin-top:14px">
+      You can use Git with no GitHub. You just wouldn't have a backup,
+      and nobody else could see it.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>Why it matters to you specifically</h2>
+    <p class="note" style="margin:0 0 12px">
+      Three reasons, in the order you'll feel them:
+    </p>
+    <table>
+      <tr>
+        <td style="width:30%"><strong>You can be brave</strong></td>
+        <td>Try the risky change. If it's worse, go back to this morning
+            in one click. People who can't undo, don't experiment</td>
+      </tr>
+      <tr>
+        <td><strong>It's on the internet</strong></td>
+        <td>Push it, and the page has a real address. You can open your
+            own work on your phone, or send it to someone</td>
+      </tr>
+      <tr>
+        <td><strong>It's how teams work</strong></td>
+        <td>Designers at most companies have a GitHub account. Not to
+            write code &mdash; to see what changed, and to leave a comment on
+            an exact line</td>
+      </tr>
+    </table>
+    <p class="note" style="margin-top:14px">
+      That third one is the quiet one. "Which version is live?" and
+      "when did this change?" are questions a designer asks constantly,
+      and this is where the answer lives.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>How you'll actually do it</h2>
+    <p class="note">
+      No terminal. VS Code's left sidebar has a branch-looking icon &mdash;
+      that's Source Control.
+    </p>
+    <table>
+      <tr><th>To do this</th><th>Do that</th></tr>
+      <tr>
+        <td>see what you changed</td>
+        <td>click the icon. Changed files are listed; click one to see
+            the before and after side by side</td>
+      </tr>
+      <tr>
+        <td>save a point</td>
+        <td>type a short message, press <strong>Commit</strong></td>
+      </tr>
+      <tr>
+        <td>send it to GitHub</td>
+        <td>press <strong>Sync</strong></td>
+      </tr>
+    </table>
+    <p class="note" style="margin-top:14px">
+      <strong>Write the message for your future self.</strong> "fixed
+      modal focus" is useful in three weeks. "update" is not. That's the
+      whole skill, and it takes a second.
+    </p>
+  </div>
+
+  <a href="../">&larr; Back to the list</a>
+
+</main>
+
+<script>
+  /* ---------- the copies pile up ---------- */
+  const COPIES = [
+    "portfolio.html",
+    "portfolio_v2.html",
+    "portfolio_final.html",
+    "portfolio_final_FIXED.html",
+    "portfolio_final_FIXED_v2.html",
+    "portfolio_REAL_final.html",
+    "portfolio_REAL_final_USE_THIS.html",
+    "portfolio_final_final_(1).html",
+  ];
+
+  const folder = document.querySelector("#folder");
+  const copyOut = document.querySelector("#copyOut");
+  const copyBtn = document.querySelector("#copyBtn");
+  let shown = 1;
+
+  function paintFolder() {
+    folder.innerHTML = COPIES.slice(0, shown)
+      .map((name, i) => {
+        const cls = i === 0 ? "dim" : (i > 3 ? "worry" : "");
+        return '<div class="' + cls + '">' + name + "</div>";
+      })
+      .join("");
+
+    copyBtn.disabled = shown >= COPIES.length;
+
+    if (shown >= COPIES.length) {
+      copyOut.textContent =
+        "which one is the good one?\n" +
+        "and what exactly did you change between any two of them?";
+    } else if (shown > 4) {
+      copyOut.textContent = "this is already hard to read";
+    } else {
+      copyOut.textContent = "";
+    }
+  }
+
+  copyBtn.addEventListener("click", () => {
+    if (shown < COPIES.length) shown++;
+    paintFolder();
+  });
+
+  document.querySelector("#copyReset").addEventListener("click", () => {
+    shown = 1;
+    paintFolder();
+  });
+
+  /* ---------- the same work, with history ---------- */
+  const STEPS = [
+    {
+      msg: "first page",
+      time: "3 days ago",
+      title: "My portfolio",
+      body: "A heading and nothing else.",
+    },
+    {
+      msg: "add the project list",
+      time: "2 days ago",
+      title: "My portfolio",
+      body: "A heading, and three projects underneath.",
+    },
+    {
+      msg: "try a dark background",
+      time: "yesterday",
+      title: "My portfolio",
+      body: "Same, but dark. Hmm. The photos look wrong against it.",
+    },
+    {
+      msg: "fix the photo spacing",
+      time: "an hour ago",
+      title: "My portfolio",
+      body: "Dark, with the photos breathing properly now. Better.",
+    },
+  ];
+
+  const timeline = document.querySelector("#timeline");
+  const screenTitle = document.querySelector("#screenTitle");
+  const screenBody = document.querySelector("#screenBody");
+  const workOut = document.querySelector("#workOut");
+  const workBtn = document.querySelector("#workBtn");
+
+  let made = 0;      // how many commits exist
+  let at = -1;       // which one we are looking at
+
+  function paintTimeline() {
+    timeline.innerHTML = STEPS.map((s, i) => {
+      const on = i < made ? " shown" : "";
+      const here = i === at ? " here" : "";
+      const btn = i < made && i !== at
+        ? '<button class="restore quiet" data-go="' + i + '">go back</button>'
+        : (i === at && made > 0
+            ? '<span class="meta restore" style="background:none">you are here</span>'
+            : "");
+      return '<div class="commit' + on + here + '">' +
+               '<span class="dot"></span>' +
+               '<span><span class="msg">' + s.msg + "</span>" +
+               '<span class="meta">' + s.time + "</span></span>" +
+               btn +
+             "</div>";
+    }).join("");
+
+    timeline.querySelectorAll("[data-go]").forEach(b => {
+      b.addEventListener("click", () => {
+        at = Number(b.dataset.go);
+        paintScreen();
+        paintTimeline();
+        workOut.textContent =
+          'looking at "' + STEPS[at].msg + '"\n' +
+          "nothing was deleted - the later work is still there";
+      });
+    });
+
+    workBtn.disabled = made >= STEPS.length;
+  }
+
+  function paintScreen() {
+    if (at < 0) {
+      screenTitle.textContent = "Nothing yet";
+      screenBody.textContent = 'Press "do some work" to start building.';
+      return;
+    }
+    screenTitle.textContent = STEPS[at].title;
+    screenBody.textContent = STEPS[at].body;
+  }
+
+  workBtn.addEventListener("click", () => {
+    if (made >= STEPS.length) return;
+    made++;
+    at = made - 1;
+    paintScreen();
+    paintTimeline();
+    workOut.textContent =
+      'committed: "' + STEPS[at].msg + '"\n' +
+      "still one file. still one folder.";
+  });
+
+  document.querySelector("#workReset").addEventListener("click", () => {
+    made = 0;
+    at = -1;
+    paintScreen();
+    paintTimeline();
+    workOut.textContent = "";
+  });
+
+  paintFolder();
+  paintScreen();
+  paintTimeline();
+</script>
+</body>
+</html>

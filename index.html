@@ -41,6 +41,22 @@
 
     .list { display: grid; gap: 12px; }
 
+    .group { margin-bottom: 44px; }
+
+    .group-head {
+      display: flex; align-items: baseline; gap: 10px;
+      margin: 0 0 4px; padding-left: 2px;
+    }
+    .group-head h2 {
+      font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--accent); margin: 0; font-weight: 600;
+    }
+    .group-head .count { font-size: 12px; color: var(--muted); }
+    .group-note {
+      margin: 0 0 18px; padding-left: 2px;
+      font-size: 14px; color: var(--muted);
+    }
+
     .item {
       display: block;
       padding: 20px 24px;
@@ -68,6 +84,14 @@
       color: var(--muted);
     }
 
+    .item.start {
+      background: var(--accent); color: #fff; border-color: var(--accent);
+      padding: 26px 24px;
+    }
+    .item.start strong { font-size: 20px; margin-bottom: 4px; }
+    .item.start span { color: rgba(255,255,255,.88); }
+    .item.start:hover { border-color: var(--accent); }
+
     .soon {
       padding: 20px 24px;
       border: 1px dashed var(--line);
@@ -81,81 +105,142 @@
 <body>
   <div class="wrap">
     <h1>Lauren's Lab</h1>
-    <p class="sub">Things I built</p>
+    <p class="sub">Build things, then find out how they actually work</p>
 
-    <div class="list">
-      <a class="item" href="00-start/">
-        <strong>00 &middot; Start</strong>
-        <span>Write your name, change a color</span>
+    <div class="group">
+      <a class="item start" href="learn/">
+        <strong>Start the course &rarr;</strong>
+        <span>Every chapter in order, with the reading and the
+              thing to try on the same page</span>
       </a>
-
-      <a class="item" href="01-button/">
-        <strong>01 &middot; Button</strong>
-        <span>Click it and something changes</span>
-      </a>
-
-      <a class="item" href="02-darkmode/">
-        <strong>02 &middot; Dark mode</strong>
-        <span>A button that remembers</span>
-      </a>
-
-      <a class="item" href="03-list/">
-        <strong>03 &middot; List</strong>
-        <span>Many things at once</span>
-      </a>
-
-      <a class="item" href="04-accordion/">
-        <strong>04 &middot; Accordion</strong>
-        <span>Open one thing, hide the rest</span>
-      </a>
-
-      <a class="item" href="05-modal/">
-        <strong>05 &middot; Modal</strong>
-        <span>A box that takes over</span>
-      </a>
-
-      <a class="item" href="06-eventloop/">
-        <strong>06 &middot; One Lane</strong>
-        <span>Why a page freezes</span>
-      </a>
-
-      <a class="item" href="07-network/">
-        <strong>07 &middot; Round Trip</strong>
-        <span>Your tap and the server</span>
-      </a>
-
-      <a class="item" href="08-rendering/">
-        <strong>08 &middot; Drawn</strong>
-        <span>CSS to pixels</span>
-      </a>
-
-      <a class="item" href="09-state/">
-        <strong>09 &middot; Where Things Live</strong>
-        <span>What survives a reload</span>
-      </a>
-
-      <a class="item" href="10-frameworks/">
-        <strong>10 &middot; Frameworks</strong>
-        <span>One cart, three ways</span>
-      </a>
-
-      <a class="item" href="11-perception/">
-        <strong>11 &middot; Felt Speed</strong>
-        <span>The same wait, four ways</span>
-      </a>
-
-      <a class="item" href="playground/">
-        <strong>Playground</strong>
-        <span>Do whatever you want</span>
-      </a>
-
-      <div class="soon">More gets added here</div>
-
-      <a class="item" href="docs/" style="margin-top:24px">
-        <strong>Docs</strong>
-        <span>How to set up, and what to build next</span>
-      </a>
+      <p class="group-note" style="margin-top:14px">
+        That's the way through. Everything below is the same material,
+        reachable on its own if you want to jump straight to something.
+      </p>
     </div>
+
+    <div class="group">
+      <div class="group-head">
+        <h2>The demos, on their own</h2>
+      </div>
+      <div class="list">
+        <a class="item" href="00-roles/">
+          <strong>Three jobs</strong>
+          <span>HTML, CSS, JS &mdash; and where the server fits</span>
+        </a>
+
+        <a class="item" href="00-devtools/">
+          <strong>The inspector</strong>
+          <span>Chrome DevTools &mdash; the one tool you'll use every day</span>
+        </a>
+
+        <a class="item" href="00-css/">
+          <strong>CSS, properly</strong>
+          <span>Box model, flexbox, colour and type &mdash; with sliders</span>
+        </a>
+
+        <a class="item" href="17-kinds-of-app/">
+          <strong>Kinds of app</strong>
+          <span>Web, native, PWA &mdash; and what each one costs you</span>
+        </a>
+
+        <a class="item" href="16-who-does-what/">
+          <strong>Who does what</strong>
+          <span>The people on a project, and who to ask about what</span>
+        </a>
+
+        <a class="item" href="00-start/">
+          <strong>Start</strong>
+          <span>Write your name, change a color</span>
+        </a>
+
+        <a class="item" href="01-button/">
+          <strong>Button</strong>
+          <span>Click it and something changes</span>
+        </a>
+
+        <a class="item" href="02-darkmode/">
+          <strong>Dark mode</strong>
+          <span>A button that remembers</span>
+        </a>
+
+        <a class="item" href="03-list/">
+          <strong>List</strong>
+          <span>Many things at once</span>
+        </a>
+
+        <a class="item" href="04-accordion/">
+          <strong>Accordion</strong>
+          <span>Open one thing, hide the rest</span>
+        </a>
+
+        <a class="item" href="05-modal/">
+          <strong>Modal</strong>
+          <span>A box that takes over</span>
+        </a>
+
+        <a class="item" href="15-version-control/">
+          <strong>Saving your work</strong>
+          <span>Git and GitHub &mdash; why they exist, in plain words</span>
+        </a>
+
+        <a class="item" href="06-eventloop/">
+          <strong>One lane</strong>
+          <span>Why a page freezes</span>
+        </a>
+
+        <a class="item" href="07-network/">
+          <strong>Round trip</strong>
+          <span>Your tap and the server</span>
+        </a>
+
+        <a class="item" href="08-rendering/">
+          <strong>Drawn</strong>
+          <span>CSS to pixels, and the 16ms budget</span>
+        </a>
+
+        <a class="item" href="09-state/">
+          <strong>Where things live</strong>
+          <span>What survives a reload, and what doesn't</span>
+        </a>
+
+        <a class="item" href="12-templates/">
+          <strong>Building HTML</strong>
+          <span>Turning data into a page &mdash; and the hole it opens</span>
+        </a>
+
+        <a class="item" href="13-where-drawn/">
+          <strong>Who draws it</strong>
+          <span>Server or browser, and why Ajax changed everything</span>
+        </a>
+
+        <a class="item" href="10-frameworks/">
+          <strong>Frameworks</strong>
+          <span>One cart, three ways &mdash; and where the names came from</span>
+        </a>
+
+        <a class="item" href="14-packaging/">
+          <strong>Packaging</strong>
+          <span>What "the build" is, and why a one-word fix takes a day</span>
+        </a>
+
+        <a class="item" href="11-perception/">
+          <strong>Felt speed</strong>
+          <span>The same wait, four ways</span>
+        </a>
+
+        <a class="item" href="playground/">
+          <strong>Playground</strong>
+          <span>Do whatever you want</span>
+        </a>
+
+        <a class="item" href="docs/">
+          <strong>Docs</strong>
+          <span>The writing on its own, without the demos</span>
+        </a>
+      </div>
+    </div>
+
   </div>
 </body>
 </html>

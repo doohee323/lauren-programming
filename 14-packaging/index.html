@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>14 &middot; Packaging</title>
+
+  <style>
+    :root {
+      --bg: #faf7f2; --card: #fff; --ink: #1c1b19; --muted: #8a8178;
+      --accent: #e0594b; --line: #e8e2d9; --good: #3f8f5f;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 40px 20px 60px; background: var(--bg); color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+    main { max-width: 800px; margin: 0 auto; }
+    h1 { font-size: 30px; margin: 0 0 6px; }
+    h2 { font-size: 19px; margin: 0 0 12px; }
+    .lede { color: var(--muted); margin: 0 0 28px; }
+    .card { background: var(--card); border: 1px solid var(--line);
+            border-radius: 14px; padding: 22px; margin-bottom: 20px; }
+    .note { color: var(--muted); font-size: 14px; }
+    button { font: inherit; font-size: 14px; padding: 9px 16px; border: 0;
+             border-radius: 9px; cursor: pointer; background: var(--accent); color: #fff; }
+    button.quiet { background: #efe9e0; color: var(--ink); }
+    button:disabled { opacity: .5; cursor: default; }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line);
+             vertical-align: top; }
+    th { color: var(--muted); font-weight: 600; }
+    code { background: var(--bg); padding: 2px 6px; border-radius: 5px; font-size: 13px; }
+    pre { background: var(--bg); padding: 14px; border-radius: 9px; overflow-x: auto;
+          font-size: 13px; margin: 0; line-height: 1.5; }
+    a { color: var(--muted); font-size: 14px; }
+    .out { margin-top: 12px; font-size: 13px; color: var(--muted);
+           font-family: ui-monospace, Menlo, monospace; white-space: pre-wrap; }
+    .ok { color: var(--good); font-weight: 600; }
+    .bad { color: var(--accent); font-weight: 600; }
+
+    .bars { margin-top: 16px; }
+    .bar-row { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+    .bar-label { width: 108px; font-size: 13px; color: var(--muted); flex: none; }
+    .bar-track { flex: 1; height: 26px; background: var(--bg); border-radius: 7px;
+                 overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 7px; width: 0;
+                transition: width .7s cubic-bezier(.2,.7,.3,1);
+                background: var(--accent); }
+    .bar-fill.small { background: var(--good); }
+    .bar-val { width: 92px; text-align: right; font-size: 13px;
+               font-family: ui-monospace, Menlo, monospace; flex: none; }
+  </style>
+</head>
+<body>
+<main>
+
+  <h1>Packaging</h1>
+  <p class="lede">
+    You will hear "the build", "bundling", "webpack", "Vite". This page
+    is what all of that is for &mdash; and why this project deliberately
+    doesn't have any of it.
+  </p>
+
+  <div class="card">
+    <h2>This project has no build step</h2>
+    <p class="note">
+      That's unusual, and it was on purpose. You write a file, the
+      browser reads that exact file. Nothing in between.
+    </p>
+    <pre><code>you write  index.html  &rarr;  the browser reads  index.html</code></pre>
+    <p class="note" style="margin-top:14px">
+      Most real projects don't work like that. There's a step in the
+      middle that takes what you wrote and turns it into something else
+      &mdash; and that something else is what actually gets sent.
+    </p>
+    <pre style="margin-top:12px"><code>you write  47 files  &rarr;  [ the build ]  &rarr;  browser reads  2 files</code></pre>
+  </div>
+
+  <div class="card">
+    <h2>Why bother? One request at a time</h2>
+    <p class="note">
+      Remember from Stage 10: every file is a separate trip to the
+      server. Imagine a site with 40 small files.
+    </p>
+    <div class="row" style="margin-top:14px">
+      <button id="runBtn">load it both ways</button>
+      <button class="quiet" id="resetBtn">reset</button>
+    </div>
+
+    <div class="bars">
+      <div class="bar-row">
+        <span class="bar-label">40 files</span>
+        <span class="bar-track"><span class="bar-fill" id="manyBar"></span></span>
+        <span class="bar-val" id="manyVal">&mdash;</span>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label">bundled</span>
+        <span class="bar-track"><span class="bar-fill small" id="oneBar"></span></span>
+        <span class="bar-val" id="oneVal">&mdash;</span>
+      </div>
+    </div>
+    <div class="out" id="loadOut"></div>
+
+    <p class="note" style="margin-top:14px">
+      Same code, same bytes. The difference is <strong>how many times
+      you had to ask</strong>. Bundling glues them into one file so
+      there's one trip instead of forty.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>And making it smaller</h2>
+    <p class="note">
+      The second job: strip out everything the browser doesn't need.
+      Comments, spacing, long names &mdash; all for humans, not machines.
+    </p>
+    <div class="row" style="margin-top:14px">
+      <button id="minBtn">minify this</button>
+    </div>
+    <div style="margin-top:14px">
+      <p class="note" style="margin:0 0 6px"><strong>What you write</strong></p>
+      <pre id="beforeCode"></pre>
+      <p class="note" style="margin:14px 0 6px"><strong>What gets sent</strong></p>
+      <pre id="afterCode" class="note">press the button</pre>
+    </div>
+    <div class="out" id="minOut"></div>
+    <p class="note" style="margin-top:14px">
+      It's unreadable &mdash; and that's fine, because nobody reads it. The
+      browser doesn't care about names, and the original stays on your
+      machine. (This is also why <code>view-source</code> on a real site
+      looks like soup.)
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>The third job: making new things work on old browsers</h2>
+    <p class="note">
+      You write today's JavaScript. The build rewrites it into the older
+      dialect that every browser understands.
+    </p>
+    <pre><code>// what you write
+const total = items.reduce((sum, i) =&gt; sum + i.price, 0);
+
+// what an old browser gets
+var total = items.reduce(function (sum, i) {
+  return sum + i.price;
+}, 0);</code></pre>
+    <p class="note" style="margin-top:14px">
+      This is why a developer can say "we support that browser" without
+      writing worse code. The build handles it.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>So what are all those names</h2>
+    <table>
+      <tr><th>Name</th><th>What it is</th></tr>
+      <tr>
+        <td><strong>npm</strong></td>
+        <td>where the packages come from. <code>npm install</code>
+            downloads other people's code</td>
+      </tr>
+      <tr>
+        <td><strong>package.json</strong></td>
+        <td>the list of what this project uses. Like an ingredients list</td>
+      </tr>
+      <tr>
+        <td><strong>node_modules</strong></td>
+        <td>the folder all of it lands in. Famously enormous. Never
+            touched by hand</td>
+      </tr>
+      <tr>
+        <td><strong>webpack</strong> / <strong>Vite</strong></td>
+        <td>the builders themselves. Vite is what new projects use</td>
+      </tr>
+      <tr>
+        <td><strong>Babel</strong></td>
+        <td>the part that rewrites new JavaScript into old</td>
+      </tr>
+      <tr>
+        <td><strong>dist</strong> or <strong>build</strong></td>
+        <td>the output folder. This is what actually ships</td>
+      </tr>
+    </table>
+    <p class="note" style="margin-top:14px">
+      You will not configure any of these. But when someone says
+      <em>"it works locally but not in the build"</em>, you now know that
+      those are two genuinely different things &mdash; and that's usually the
+      whole bug.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>What it costs</h2>
+    <p class="note">
+      Builds aren't free, and this is the part that reaches you.
+    </p>
+    <table>
+      <tr><th>You ask for</th><th>No build (like here)</th><th>With a build</th></tr>
+      <tr>
+        <td>change a colour</td>
+        <td class="ok">save, reload. Seconds</td>
+        <td>rebuild, redeploy. Minutes to hours</td>
+      </tr>
+      <tr>
+        <td>see your change live</td>
+        <td class="ok">immediately</td>
+        <td>after the pipeline runs</td>
+      </tr>
+      <tr>
+        <td>a tiny copy fix</td>
+        <td class="ok">trivial</td>
+        <td>same process as any other change</td>
+      </tr>
+    </table>
+    <p class="note" style="margin-top:14px">
+      This is why "it's just a one-word change" can still take a day. The
+      change <em>is</em> trivial. Getting it in front of users is the
+      part that isn't.
+    </p>
+    <p class="note" style="margin:12px 0 0">
+      Worth asking once on any project:
+      <strong>"how long from a change being made to it being live?"</strong>
+      The answer tells you how bold you can be with late edits.
+    </p>
+  </div>
+
+  <a href="../">&larr; Back to the list</a>
+
+</main>
+
+<script>
+  /* ---------- many files vs one bundle ---------- */
+  const FILES = 40;
+  const PER_REQUEST = 18;      // ms of overhead per round trip
+  const TRANSFER = 220;        // ms to move the actual bytes
+
+  const manyBar = document.querySelector("#manyBar");
+  const oneBar = document.querySelector("#oneBar");
+  const manyVal = document.querySelector("#manyVal");
+  const oneVal = document.querySelector("#oneVal");
+  const loadOut = document.querySelector("#loadOut");
+  const runBtn = document.querySelector("#runBtn");
+
+  function resetBars() {
+    manyBar.style.width = "0";
+    oneBar.style.width = "0";
+    manyVal.textContent = "\u2014";
+    oneVal.textContent = "\u2014";
+    loadOut.textContent = "";
+    runBtn.disabled = false;
+  }
+
+  document.querySelector("#resetBtn").addEventListener("click", resetBars);
+
+  runBtn.addEventListener("click", () => {
+    runBtn.disabled = true;
+
+    const manyMs = FILES * PER_REQUEST + TRANSFER;
+    const oneMs = PER_REQUEST + TRANSFER;
+    const scale = manyMs;
+
+    manyBar.style.width = (manyMs / scale * 100) + "%";
+    oneBar.style.width = (oneMs / scale * 100) + "%";
+    manyVal.textContent = manyMs + "ms";
+    oneVal.textContent = oneMs + "ms";
+
+    const saved = Math.round((1 - oneMs / manyMs) * 100);
+    loadOut.textContent =
+      FILES + " separate files: " + FILES + " requests \u00d7 " +
+      PER_REQUEST + "ms + " + TRANSFER + "ms of data\n" +
+      "one bundle:      1 request \u00d7 " + PER_REQUEST + "ms + " +
+      TRANSFER + "ms of data\n" +
+      "same bytes, " + saved + "% less waiting";
+
+    setTimeout(() => { runBtn.disabled = false; }, 800);
+  });
+
+  /* ---------- minification ---------- */
+  const source =
+`// work out what the customer owes
+function calculateTotalPrice(itemList) {
+  let runningTotal = 0;
+
+  itemList.forEach(function (currentItem) {
+    runningTotal = runningTotal + currentItem.price;
+  });
+
+  return runningTotal;
+}`;
+
+  document.querySelector("#beforeCode").textContent = source;
+
+  document.querySelector("#minBtn").addEventListener("click", () => {
+    // A real minifier does much more. This shows the idea:
+    // drop comments, drop spacing, shorten names nobody sees.
+    const minified =
+      "function c(a){let t=0;a.forEach(function(i){t=t+i.price});return t}";
+
+    document.querySelector("#afterCode").textContent = minified;
+    document.querySelector("#afterCode").classList.remove("note");
+
+    const before = source.length;
+    const after = minified.length;
+    const pct = Math.round((1 - after / before) * 100);
+
+    document.querySelector("#minOut").textContent =
+      before + " characters  \u2192  " + after + " characters   (" +
+      pct + "% smaller, identical behaviour)";
+  });
+
+  resetBars();
+</script>
+</body>
+</html>
