@@ -66,6 +66,31 @@ function render(md) {
       continue;
     }
 
+    // A youtube block becomes an embedded player.
+    //
+    // Only an id goes in -- never a whole URL, never raw HTML.
+    // Anything that isn't a plain id is dropped, so a document
+    // can't smuggle markup through this.
+    if (line.startsWith("```youtube")) {
+      const body = [];
+      i++;
+      while (i < lines.length && !lines[i].startsWith("```")) {
+        body.push(lines[i]); i++;
+      }
+      i++;
+      const id = body.join("").trim();
+      if (/^[A-Za-z0-9_-]{6,20}$/.test(id)) {
+        out.push(
+          '<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/' +
+          id + '" title="YouTube video" loading="lazy" allowfullscreen ' +
+          'referrerpolicy="strict-origin-when-cross-origin" ' +
+          'allow="accelerometer; clipboard-write; encrypted-media; ' +
+          'gyroscope; picture-in-picture"></iframe></div>'
+        );
+      }
+      continue;
+    }
+
     // fenced code
     if (line.startsWith("```")) {
       const body = [];

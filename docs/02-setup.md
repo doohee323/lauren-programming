@@ -6,6 +6,73 @@ Follow this top to bottom. Nothing here requires the Terminal.
 
 ---
 
+## First &mdash; what these tools are for
+
+You're about to install a few things. Before you do, here's the shape
+of it, so none of the names are a surprise.
+
+```mermaid
+flowchart TD
+  E["✏️ <b>Editor</b><br/>VS Code<br/><i>where you write the words</i>"]
+  L["<b>Live Server</b><br/><i>serves the folder at an<br/>http:// address, and reloads<br/>the browser when you save</i>"]
+  B["🌐 <b>Browser</b><br/>Chrome<br/><i>turns those words<br/>into a screen</i>"]
+  D["🔍 <b>DevTools</b><br/><i>opens the screen back up<br/>so you can see why</i>"]
+  E --> L --> B --> D
+  D -.->|"now you know what to change"| E
+  style E fill:#fdeceb,stroke:#e0594b,stroke-width:2px
+  style B fill:#fdeceb,stroke:#e0594b,stroke-width:2px
+```
+
+That loop is the whole job. Everything you install exists to make one
+lap of it faster.
+
+**The editor** is just a text box that knows about code. It colours
+things, lines them up, and tells you when a bracket is missing. It
+does not run anything.
+
+**The browser** is what actually runs it. Your file is instructions;
+Chrome is the thing that follows them and draws the result.
+
+**Live Server** sits between the two. You could open a file straight
+from your folder, and for a while it would work &mdash; but the browser
+treats a file opened that way as a loose document rather than a real
+page, and some things simply refuse to run. Live Server gives your
+folder a proper `http://` address, which is what a browser expects.
+Its second job is the one you'll notice: it reloads Chrome every time
+you hit save, so you stop reaching for the refresh button.
+
+**DevTools** is built into Chrome already &mdash; nothing to install. It's
+how you look inside a page that's already running: what's actually
+there, what's broken, why the spacing is wrong. It gets its own
+chapter, because you'll live in it.
+
+**Prettier** tidies your indentation when you save. Small thing. It
+removes an entire category of argument with yourself.
+
+**Git** is the odd one out. It isn't about making pages at all &mdash;
+it's what lets you undo a bad day's work and copy this project onto a
+different computer. You need it installed now to get the project down;
+what it actually *is* gets a chapter of its own later.
+
+### One more, and it's not installed
+
+| | | |
+|---|---|---|
+| **[Excalidraw](https://excalidraw.com/)** | a sketching whiteboard | open the site, start drawing. No account, nothing to download |
+
+Before you build a screen, draw it. Boxes and arrows &mdash; what's at the
+top, what happens when this is tapped, where it goes next. Five
+minutes of that saves an hour of building the wrong thing.
+
+Everything it draws comes out looking hand-sketched, on purpose. A
+tidy mockup makes people argue about the colour of a button; a rough
+one makes them ask whether the button should be there at all. That's
+the better question, and this is the stage to be asking it.
+
+Keep the tab open while you work through this course.
+
+---
+
 ## What you are installing
 
 Two things you download:

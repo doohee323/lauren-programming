@@ -37,6 +37,30 @@ also paints the screen and handles your clicks.
 So there is no such thing as JavaScript running "in the background" of
 a page. If your code is running, nothing else is.
 
+```mermaid
+flowchart LR
+  subgraph BLOCKED["❌ One long job"]
+    direction LR
+    L1["JavaScript<br/><i>2 seconds, no breaks</i>"]
+    L2["⏸ your click"]
+    L3["⏸ the spinner"]
+    L1 -.->|"waiting"| L2
+    L2 -.-> L3
+  end
+  subgraph SLICED["✅ The same work, sliced"]
+    direction LR
+    S1["bit of JS"] --> S2["🎨 paint"] --> S3["bit of JS"]
+    S3 --> S4["👆 your click"] --> S5["bit of JS"]
+  end
+  style L1 fill:#fdeceb,stroke:#e0594b,stroke-width:2px
+  style L2 fill:#f3f0ea,stroke:#c9c2b8,stroke-dasharray:4 3
+  style L3 fill:#f3f0ea,stroke:#c9c2b8,stroke-dasharray:4 3
+```
+
+Both rows do **exactly the same amount of work.** In the top row
+nothing else gets a turn until it's finished &mdash; your click and the
+spinner are not cancelled, just stuck in the queue behind it.
+
 ### Do this
 
 Open the demo and press **Block for ~2 seconds**, then immediately try
@@ -232,8 +256,29 @@ nobody else can see it.
 | something you'd want to *share as a link* | the URL |
 | something that must follow the person to their phone | a server |
 
-The rule of thumb: **would it be wrong for this to still be here next
-week?** If yes, it isn't localStorage.
+Or as one question at a time:
+
+```mermaid
+flowchart TD
+  Q1{"Should someone be able to<br/><b>send it as a link?</b>"}
+  Q2{"Must it follow her<br/><b>to her phone?</b>"}
+  Q3{"Would it be <b>wrong</b> for this<br/>to still be here next week?"}
+  URL["🔗 the URL"]
+  SRV["☁ a server"]
+  SESS["sessionStorage<br/><i>gone when the tab closes</i>"]
+  LOC["localStorage<br/><i>stays until deleted</i>"]
+  Q1 -->|yes| URL
+  Q1 -->|no| Q2
+  Q2 -->|yes| SRV
+  Q2 -->|no| Q3
+  Q3 -->|yes| SESS
+  Q3 -->|no| LOC
+  style URL fill:#fdeceb,stroke:#e0594b,stroke-width:2px
+  style SRV fill:#fdeceb,stroke:#e0594b,stroke-width:2px
+```
+
+The last question is the one people skip. A half-finished form still
+sitting there a week later isn't a feature &mdash; it's a surprise.
 
 ### It only stores text
 
@@ -515,8 +560,30 @@ Scroll down in the demo for a timeline. The short version:
 | 2016&ndash;today | **Svelte**, Solid | the frameworks themselves got heavy |
 | 2019&ndash;today | **Tailwind** | every Bootstrap site looked like a Bootstrap site |
 
+Laid out in time, the overlap is the point:
+
+```mermaid
+timeline
+  title Each one answers the one before it
+  2006 : jQuery arrives
+       : browsers disagreed about everything
+  2011 : Bootstrap
+       : everyone was rebuilding the same buttons
+  2013 : React, then Vue
+       : screens kept drifting out of sync with data
+  2016 : Svelte, Solid
+       : the frameworks themselves had got heavy
+  2019 : Tailwind
+       : every Bootstrap site looked like a Bootstrap site
+```
+
 Each one solved the pain of the era before it. None of them was
 invented to be fashionable, though they all became fashionable.
+
+Notice that these are **not five competing options** on a menu. They
+are five answers to five different problems, arriving in order &mdash; which
+is why "which framework should I learn?" is the wrong question until
+you know which pain you have.
 
 ### jQuery, and why it's gone
 
@@ -1016,6 +1083,31 @@ Not courses. Somewhere to try one thing without setting up a project:
 | **[MDN Playground](https://developer.mozilla.org/en-US/play)** | by the people who document the browser. No account, ever |
 | **[CodeSandbox](https://codesandbox.io/)** | a whole project rather than a snippet. For when she tries React |
 | **[StackBlitz](https://stackblitz.com/)** | same idea, opens faster |
+
+## Somewhere to think before you build
+
+Those are for code. This one isn't &mdash; and for a designer it may
+matter more:
+
+| | |
+|---|---|
+| **[Excalidraw](https://excalidraw.com/)** | a whiteboard that draws in a deliberately rough, hand-drawn style. Free, no account, works in the browser |
+
+Before you write a line of code, draw the screen. Boxes and arrows.
+What's at the top, what happens when this is tapped, where it goes
+next. Five minutes of that saves an hour of building the wrong thing.
+
+The rough style is the point. A neat mockup makes people argue about
+the colour of a button. A sketch that looks like it was drawn on a
+napkin makes them argue about whether the button should be there at
+all &mdash; which is the conversation you actually want this early.
+
+It's also what you'd show in an interview or a portfolio: not just the
+finished screen, but the thinking that got you there. **Draw it, then
+build it** is a habit worth starting now.
+
+> Save with **File &rarr; Save to...** &mdash; it writes a `.excalidraw`
+> file you can keep in a folder here next to the page it describes.
 
 **[CodePen's trending page](https://codepen.io/trending)** is worth
 browsing on its own. Every piece is someone's work with the code right

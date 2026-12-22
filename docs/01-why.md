@@ -5,6 +5,33 @@
 
 ---
 
+## Watch this first &mdash; together, before anything else
+
+```youtube
+_qYUwrJ_XHo
+```
+
+**스탠퍼드 교수가 6년간 실험하고 내린 결론: AI시대에도 배워야합니다**
+&nbsp;&middot;&nbsp; EO Korea &nbsp;&middot;&nbsp; 17 minutes &nbsp;&middot;&nbsp; Korean
+&nbsp;&middot;&nbsp; [open on YouTube &rarr;](https://www.youtube.com/watch?v=_qYUwrJ_XHo)
+
+Chris Piech teaches computer science at Stanford and runs **Code in
+Place**, their free coding course. He has spent six years watching what
+happens to beginners as AI got good &mdash; and his answer to "why bother
+now?" comes from that, not from opinion.
+
+Seventeen minutes of someone with real standing saying it lands
+differently than Dad saying it. Watch it **with her**, then ask the
+first question below before giving any of your own answers.
+
+> **Why before, not after:** this session asks her to come up with her
+> own reason. If you lecture first and play the video second, the video
+> becomes a quiz on what you said. The other way round, she gets to
+> disagree with a Stanford professor over dinner &mdash; which is a much
+> better evening.
+
+---
+
 ## What this session is for
 
 Two things only.
@@ -130,7 +157,19 @@ A vague "fundamentals" drains motivation. She needs to see the end.
 > we start using AI together.** That's the exam.
 > Then we install Grok Build and I'll show you how to use it properly."
 
-That one sentence is what carries the next several weeks.
+```mermaid
+flowchart LR
+  F["<b>The fundamentals</b><br/><i>button · dark mode · list</i><br/>shorter than you think"]
+  X{"🎯 <b>The exam</b><br/>an accordion and a modal,<br/><i>with your own hands</i>"}
+  A["<b>Then AI, properly</b><br/><i>install Grok Build</i><br/>you can tell when it's wrong"]
+  F --> X --> A
+  style X fill:#fdeceb,stroke:#e0594b,stroke-width:2px
+  style A fill:#fdeceb,stroke:#e0594b,stroke-width:2px
+```
+
+That one sentence is what carries the next several weeks. Show her this
+picture when she asks how much longer the boring part lasts &mdash; the
+answer is a thing she can point at, not a date.
 
 ---
 
@@ -375,6 +414,36 @@ Put UX on top of the map. **This one example is enough.**
 > Designing that is UX.
 > Knowing whether it's possible is engineering.
 > **You need both to make a proposal anyone can act on.**"
+
+```mermaid
+sequenceDiagram
+  participant H as 🧑 Her
+  participant S as 🖥 The screen
+  participant V as ☁ The server
+  Note over H,V: The naive way
+  H->>S: taps the heart
+  S->>V: asks the server
+  Note over S: nothing happens here<br/>for one whole second
+  H->>S: taps again — "is it broken?"
+  V-->>S: finally answers
+  Note over S: now it's unhearted again
+```
+
+```mermaid
+sequenceDiagram
+  participant H as 🧑 Her
+  participant S as 🖥 The screen
+  participant V as ☁ The server
+  Note over H,V: What real apps do
+  H->>S: taps the heart
+  S->>S: fills it instantly ❤
+  S->>V: asks in the background
+  V-->>S: confirms
+  Note over S: nothing to do —<br/>it already looks right
+  Note over S,V: only if it FAILED does<br/>the screen undo itself
+```
+
+Same second of waiting in both. Only one of them feels broken.
 
 **Ask:** "Ever tapped something, got nothing back, and gotten annoyed?"
 

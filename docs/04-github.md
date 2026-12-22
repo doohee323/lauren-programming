@@ -165,12 +165,20 @@ the repo as hers.** You read it; she writes to it.
 
 ## 4. The loop during lessons
 
+```mermaid
+flowchart LR
+  E["✏️ <b>she edits code</b>"]
+  L["<b>Live Server</b><br/><i>shows it instantly</i><br/>(constantly)"]
+  C["<b>Commit + Sync</b><br/><i>(once or twice a day)</i>"]
+  P["📱 <b>the Pages URL<br/>on her phone</b><br/><i>the payoff</i>"]
+  E --> L --> C --> P
+  P -->|"“what else can I put on this?”"| E
+  style E fill:#fdeceb,stroke:#e0594b,stroke-width:2px
+  style P fill:#fdeceb,stroke:#e0594b,stroke-width:2px
 ```
-she edits code
-    -> Live Server shows it instantly      (constantly)
-    -> Commit + Sync                       (once or twice a day)
-    -> open the Pages URL on her phone     (the payoff)
-```
+
+The arrow back is the whole point. The phone isn't the end of the loop
+&mdash; it's what sends her back to the editor.
 
 **Opening her own work on her phone is the strongest motivator available.**
 Tell her early that she can send the link to a friend.

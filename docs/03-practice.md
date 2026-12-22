@@ -9,19 +9,27 @@
 
 ## How this works
 
-Most courses go:
+Most courses go one way. We go the other.
 
-```
-variables -> types -> if -> loops -> functions -> arrays -> DOM -> events
+```mermaid
+flowchart LR
+  subgraph MOST["❌ Most courses"]
+    direction LR
+    M1["variables"] --> M2["types"] --> M3["if"] --> M4["loops"]
+    M4 --> M5["functions"] --> M6["arrays"] --> M7["DOM"] --> M8["events"]
+    M8 --> M9["✨ something<br/>on screen"]
+  end
+  subgraph OURS["✅ This course"]
+    direction LR
+    O1["✨ something<br/>on screen"] --> O2["“how do I make<br/>it do X?”"]
+    O2 --> O3["learn<br/>exactly that"]
+    O3 -.->|"next thing"| O1
+  end
+  style M9 fill:#fdeceb,stroke:#e0594b,stroke-width:2px
+  style O1 fill:#fdeceb,stroke:#e0594b,stroke-width:2px
 ```
 
-By the time anything appears on screen, you've quit.
-
-We go:
-
-```
-something visible  ->  "how do I make it do X?"  ->  learn exactly that
-```
+By the time anything appears on screen in the top row, you've quit.
 
 So the chapters below are named after **things**, not concepts.
 The syntax shows up when a thing needs it.
@@ -133,10 +141,21 @@ Now the page starts empty and JavaScript builds it.
 
 ### The idea underneath
 
+```mermaid
+flowchart LR
+  D["📃 <b>the data</b><br/><i>todos = [...]</i><br/>the only truth"]
+  R["<b>render()</b><br/><i>wipe the list,<br/>draw it again</i>"]
+  S["🖥 <b>the screen</b><br/><i>what she sees</i>"]
+  U["👆 <b>she clicks</b><br/><i>add · toggle · remove</i>"]
+  D --> R --> S --> U
+  U -->|"change the data,<br/>never the screen"| D
+  style D fill:#fdeceb,stroke:#e0594b,stroke-width:2px
+  style R fill:#fdeceb,stroke:#e0594b,stroke-width:2px
 ```
-         data  ------>  screen
-      (the array)      (redraw it)
-```
+
+It's a circle, and it only turns one way. Every click changes the
+**data**; the screen is redrawn from it afterwards. She never reaches
+in and edits the screen directly.
 
 Keep the real information in **one place**, and whenever it changes,
 **draw the whole screen again from it.**
@@ -182,6 +201,27 @@ That's the browser's default behavior for a form, and you're overriding it.
 Delete it and click remove. The item gets deleted *and* toggled,
 because the button sits inside the row and both click handlers fire.
 Clicks travel outward through everything they're inside of.
+
+```mermaid
+flowchart BT
+  subgraph LIST["&lt;ul&gt; the list"]
+    direction BT
+    subgraph ROW["&lt;li&gt; the row &mdash; click toggles it"]
+      direction BT
+      BTN["&lt;button&gt; remove<br/><i>you clicked here</i>"]
+    end
+  end
+  BTN -->|"1. remove fires"| ROW
+  ROW -->|"2. toggle fires too —<br/>you never clicked the row"| LIST
+  style BTN fill:#fdeceb,stroke:#e0594b,stroke-width:2px
+```
+
+You clicked the innermost box, but the click keeps rising through every
+box it sits inside. `stopPropagation()` is you saying **stop at step 1**.
+
+> Remember this picture. In Stage 4 you'll meet the same thing from the
+> other end &mdash; letting clicks rise on purpose, and asking afterwards
+> which one you actually hit.
 
 Break both on purpose. Watching it fail is how you'll remember them.
 
@@ -354,7 +394,28 @@ lastFocused = document.activeElement;
 if (lastFocused) lastFocused.focus();   // on close
 ```
 
-Without it, closing a modal dumps focus back at the top of the page.
+```mermaid
+sequenceDiagram
+  participant B as 🔘 The button<br/>she started from
+  participant P as The page
+  participant M as 🖼 The modal
+  B->>P: she presses Enter
+  Note over P: lastFocused =<br/>document.activeElement
+  P->>M: hidden = false
+  Note over M: only now can it take focus
+  P->>M: cancelBtn.focus()
+  Note over M: Tab cycles in here only
+  M->>P: she presses Escape
+  P->>B: lastFocused.focus()
+  Note over B: she is exactly<br/>where she left off
+```
+
+The dotted step matters: `hidden = false` **before** `focus()`. Swap
+them and the modal still looks perfect, but focus never moves &mdash; you
+cannot focus a hidden element, and it fails silently.
+
+Without the return trip at the end, closing a modal dumps focus back at
+the top of the page.
 A mouse user never notices. Someone using a keyboard loses their place
 completely and has to tab all the way back.
 
