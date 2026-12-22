@@ -33,6 +33,14 @@
       padding: 18px 22px 6px; font-size: 11px; letter-spacing: .09em;
       text-transform: uppercase; color: var(--accent); font-weight: 600;
     }
+    .repo { margin: 18px 14px 4px; padding-top: 14px;
+            border-top: 1px solid var(--line); }
+    .repo a { display: block; text-decoration: none; color: var(--muted); }
+    .repo a:hover strong { color: var(--accent); }
+    .repo strong { display: block; font-size: 13px; font-weight: 600;
+                   color: var(--ink); margin-bottom: 2px; }
+    .repo span { font-size: 11px; word-break: break-all; line-height: 1.4; }
+
     .rail a.ch {
       display: block; padding: 8px 22px; text-decoration: none; color: inherit;
       border-left: 3px solid transparent; font-size: 14px;
@@ -175,6 +183,13 @@
       </a>
     </div>
     <div id="railList"></div>
+    <div class="repo">
+      <a href="https://github.com/doohee323/lauren-programming"
+         target="_blank" rel="noopener">
+        <strong>&#9734; The repository</strong>
+        <span>github.com/doohee323/lauren-programming</span>
+      </a>
+    </div>
   </nav>
 
   <div class="page">

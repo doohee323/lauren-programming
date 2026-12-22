@@ -76,10 +76,31 @@ body.night { background: #1c1b19; }
 3. Add a second button that puts the page back
 4. Make the background fade slower (look for `transition`)
 
-### Don't ask yet
+### Three bits of punctuation, explained once
 
-What `const` means, what `=>` means, why `#`.
-You'll pick those up by using them. Asking now just slows you down.
+You'll pick these up by using them, so don't try to memorise them now.
+But you shouldn't have to wonder either &mdash; here they are.
+
+| | What it is |
+|---|---|
+| `const x = ...` | makes a name for a value. `const` means you won't point that name at something else later |
+| `"#id"` | the `#` means *find the thing whose id is this*. A `.` would mean a class instead |
+| `() => { ... }` | a function with no name &mdash; a block of work you hand to something else to run later |
+
+That last one is worth a second look, because it's everywhere:
+
+```js
+button.addEventListener("click", () => {
+  // this part runs later, when the click actually happens
+});
+```
+
+You're not running that code. You're handing it over and saying *"run
+this when someone clicks."* The `=>` is just the short way to write
+"here's a block of work."
+
+If any of this still feels fuzzy, that's fine &mdash; and asking is
+always better than wondering.
 
 ---
 
@@ -109,6 +130,7 @@ The syntax arrives **because the feature needs it**:
 | to know what state you're in | a **variable** (`const isDark`) |
 | different text per state | an **if statement** |
 | it to survive a reload | `localStorage` |
+| a short either/or | `isDark ? "dark" : "light"` &mdash; a compact `if`: *condition ? this : that* |
 
 ### A UX note worth stopping on
 
@@ -145,8 +167,8 @@ Now the page starts empty and JavaScript builds it.
 flowchart LR
   D["📃 <b>the data</b><br/><i>todos = [...]</i><br/>the only truth"]
   R["<b>render()</b><br/><i>wipe the list,<br/>draw it again</i>"]
-  S["🖥 <b>the screen</b><br/><i>what she sees</i>"]
-  U["👆 <b>she clicks</b><br/><i>add · toggle · remove</i>"]
+  S["🖥 <b>the screen</b><br/><i>what you see</i>"]
+  U["👆 <b>you click</b><br/><i>add · toggle · remove</i>"]
   D --> R --> S --> U
   U -->|"change the data,<br/>never the screen"| D
   style D fill:#fdeceb,stroke:#e0594b,stroke-width:2px
@@ -154,8 +176,8 @@ flowchart LR
 ```
 
 It's a circle, and it only turns one way. Every click changes the
-**data**; the screen is redrawn from it afterwards. She never reaches
-in and edits the screen directly.
+**data**; the screen is redrawn from it afterwards. You never reach
+in and edit the screen directly.
 
 Keep the real information in **one place**, and whenever it changes,
 **draw the whole screen again from it.**
@@ -297,9 +319,9 @@ Both folders already contain a finished version. **Don't read them yet.**
 
 1. Build your own first, in a new folder, badly
 2. Get it working
-3. *Then* open mine and compare
+3. *Then* open the finished one and compare
 
-If you read mine first you'll copy it, and copying teaches you nothing.
+If you read that one first you'll copy it, and copying teaches you much less.
 Getting stuck is the part that actually works. The finished version is
 there to answer "how would someone else have done this," which is only
 a useful question after you've done it yourself.
@@ -396,18 +418,18 @@ if (lastFocused) lastFocused.focus();   // on close
 
 ```mermaid
 sequenceDiagram
-  participant B as 🔘 The button<br/>she started from
+  participant B as 🔘 The button<br/>you started from
   participant P as The page
   participant M as 🖼 The modal
-  B->>P: she presses Enter
+  B->>P: you press Enter
   Note over P: lastFocused =<br/>document.activeElement
   P->>M: hidden = false
   Note over M: only now can it take focus
   P->>M: cancelBtn.focus()
   Note over M: Tab cycles in here only
-  M->>P: she presses Escape
+  M->>P: you press Escape
   P->>B: lastFocused.focus()
-  Note over B: she is exactly<br/>where she left off
+  Note over B: you are exactly<br/>where you left off
 ```
 
 The dotted step matters: `hidden = false` **before** `focus()`. Swap
@@ -434,18 +456,16 @@ requestAnimationFrame(() => backdrop.classList.add("open")); // 2
 cancelBtn.focus();                                          // 3
 ```
 
-Swap 1 and 3 and the modal still *looks* perfect. But focus never
-moves into the dialog, because **you cannot focus a hidden element** &mdash;
-`focus()` just does nothing. No error, no warning. The only way to
-notice is to put the mouse down and try to use it with Tab.
+That's the ordering from the diagram above, in actual code. Swap 1 and
+3 and the modal still *looks* perfect &mdash; but `focus()` silently does
+nothing, with no error and no warning.
 
-This bug was in the first draft of this file. It took three wrong
+This bug was in the first draft of this file, and it took three wrong
 fixes to find, because every version looked identical on screen.
 
 > **The lesson:** anything that only affects the keyboard is invisible
-> until you test with the keyboard. Visual testing cannot catch it.
-> So test it the way the person who needs it will use it &mdash; hands off
-> the mouse, start at Tab.
+> until you test with the keyboard. So test it the way the person who
+> needs it will &mdash; hands off the mouse, start at Tab.
 
 ### `event.target` &mdash; what did you actually click?
 

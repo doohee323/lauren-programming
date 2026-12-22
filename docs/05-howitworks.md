@@ -2,7 +2,7 @@
 
 > You've built things. Now find out what was going on underneath.
 >
-> **Six demos, each one a thing you can see happen.** Everything here
+> **Nine demos, each one a thing you can see happen.** Everything here
 > explains behaviour you have already run into.
 
 ---
@@ -112,7 +112,7 @@ The second fills instantly and tells the server afterwards. Now tick
 
 ```mermaid
 flowchart TD
-  T["She taps the heart"] --> Q{Which approach?}
+  T["You tap the heart"] --> Q{Which approach?}
   Q -->|wait for the server| W["nothing happens yet"] --> W2["…300ms…"] --> W3["heart fills"]
   Q -->|assume it worked| O["heart fills at once"] --> O2["ask the server quietly"]
   O2 -->|it worked| O3["nothing more to do"]
@@ -261,7 +261,7 @@ Or as one question at a time:
 ```mermaid
 flowchart TD
   Q1{"Should someone be able to<br/><b>send it as a link?</b>"}
-  Q2{"Must it follow her<br/><b>to her phone?</b>"}
+  Q2{"Must it follow you<br/><b>to your phone?</b>"}
   Q3{"Would it be <b>wrong</b> for this<br/>to still be here next week?"}
   URL["🔗 the URL"]
   SRV["☁ a server"]
@@ -316,7 +316,7 @@ the outside: *is it not saving, or is it reading it back wrong?*
 |---|---|
 | no passwords, no card numbers | any script on the page can read it; it isn't encrypted |
 | assume it can vanish | private browsing, clearing history, the browser reclaiming space |
-| it stays on one device | her phone and her laptop don't share it |
+| it stays on one device | your phone and your laptop don't share it |
 | ~5MB per site | fine for preferences, not for images |
 
 ### For design
@@ -362,6 +362,12 @@ html = items.map(item => `
   </div>
 `).join("");
 ```
+
+> **Two new words there.** `map` is `forEach`'s cousin from Stage 3 &mdash;
+> it runs over a list, but it *collects what each step returns* instead
+> of throwing it away. So you get a list of HTML strings back, and
+> `.join("")` glues them into one. The backtick string lets you drop a
+> value straight in with `${...}`.
 
 Way 2 is what most code you meet looks like. You can see the shape of
 the HTML, and the values drop in with `${ }`.
@@ -432,7 +438,7 @@ Press **start both** and watch the left and right fill up. Then tick
 
 ```mermaid
 flowchart LR
-  A1["request"] --> A2["finished page"] --> A3["she sees it"]
+  A1["request"] --> A2["finished page"] --> A3["you see it"]
   style A3 fill:#fdeceb,stroke:#e0594b,stroke-width:2px
 ```
 
@@ -441,7 +447,7 @@ flowchart LR
 ```mermaid
 flowchart LR
   B1["request"] --> B2["empty page"] --> B3["run JS"]
-  B3 --> B4["ask for data"] --> B5["she sees it"]
+  B3 --> B4["ask for data"] --> B5["you see it"]
   style B5 fill:#fdeceb,stroke:#e0594b,stroke-width:2px
 ```
 
@@ -499,6 +505,13 @@ const res  = await fetch("/api/comments");  // ask for data, not a page
 const data = await res.json();
 list.append(buildRow(data));                // change only this piece
 ```
+
+> **`fetch` and `await`.** `fetch` asks a server for something. It
+> doesn't answer instantly &mdash; that's a round trip, Stage 6. `await`
+> means *wait here for the answer before going on*, without freezing
+> the page while it waits. (Remember the single lane from Stage 5?
+> This is how you leave the lane free.) You don't have to write this
+> yet; you just need to recognise it.
 
 That shift &mdash; asking for *data* instead of a *page* &mdash; is what made
 the web feel like software instead of a stack of documents. Everything
@@ -681,7 +694,7 @@ flowchart LR
 
 ### Why anyone does that
 
-**One: fewer trips.** From Stage 10, every file is its own request.
+**One: fewer trips.** Every file on a page is its own request.
 Press **load it both ways** &mdash; 40 small files cost 940ms, the same code
 bundled into one costs 238ms. Same bytes; the difference is purely how
 many times you had to ask.
@@ -706,9 +719,9 @@ why a team can support an old browser without writing worse code.
 | **Babel** | rewrites new JavaScript into old |
 | **dist** / **build** | the output folder &mdash; this is what actually ships |
 
-She will never configure these. But when someone says *"it works
-locally but not in the build"*, she now knows those are genuinely two
-different things, and that's usually the whole bug.
+You won't have to configure any of these. But when someone says
+*"it works locally but not in the build"*, you now know those are two
+genuinely different things, and that's usually the whole bug.
 
 ### For design &mdash; the part that reaches you
 
@@ -788,8 +801,8 @@ an engineering team.
 
 Once the demos above make sense.
 
-This is the thing that was promised on day one: **fundamentals first,
-then AI.** Here's why the order mattered.
+This is what Session 1 promised: **fundamentals first, then AI.**
+Here's why the order mattered.
 
 By now you can:
 
@@ -915,11 +928,11 @@ It can import your VS Code settings on first launch. Say yes &mdash; your
 Live Server setup and shortcuts carry over, so nothing you've learned
 about the editor goes to waste.
 
-### What I can't tell you
+### One thing to check yourself
 
-I haven't verified the pricing tiers or whether there's a free plan.
-Check that on the site before signing up for anything, and don't put
-a card in without Dad.
+The pricing tiers here aren't verified, and they change. Check the
+site before signing up for anything &mdash; and don't enter a card
+without talking to a parent first.
 
 ### The one setting that matters
 
@@ -951,9 +964,10 @@ Steps 1 and 6 are the ones that keep this from turning into copy-paste.
 
 ## The thing worth protecting
 
-> "I'm not giving up on you being smart just because AI exists."
+> **From Dad:** "I'm not giving up on you being smart just because
+> AI exists."
 
-That was the deal on day one, and the risk is real: using AI well feels
+That was the promise in Session 1, and the risk is real: using AI well feels
 almost identical to using it badly. Both produce working code quickly.
 The difference only shows up later &mdash; when something breaks, or when
 someone asks you *why*.
@@ -1010,9 +1024,9 @@ enrol. If one has gone paid, the non-Udemy options never will.
 
 Free forever, no account tricks, and it ends with a certificate.
 Roughly 6&ndash;8 hours, entirely in the browser, and the projects are real
-ones. If she only picks one thing from this page, this is it.
+ones. If you only take one thing from this page, this is it.
 
-## Interactive, if reading bores her
+## Interactive, if reading bores you
 
 | | |
 |---|---|
@@ -1024,7 +1038,7 @@ ones. If she only picks one thing from this page, this is it.
 Those last two are worth doing **this week**. They are short, they are
 genuinely fun, and layout is the thing designers hit first.
 
-## When she wants the real thing
+## When you want the real thing
 
 | | |
 |---|---|
@@ -1038,7 +1052,7 @@ genuinely fun, and layout is the thing designers hit first.
 |---|---|
 | **[web.dev &mdash; Learn CSS](https://web.dev/learn/css)** | Google's course. Modern, thorough, free |
 | **[web.dev &mdash; Learn Design](https://web.dev/learn/design)** | responsive design from the browser's side &mdash; unusually close to a designer's job |
-| **[MDN &mdash; Accessibility](https://developer.mozilla.org/en-US/docs/Web/Accessibility)** | why Stage 5 and 6 insisted on real buttons and focus |
+| **[MDN &mdash; Accessibility](https://developer.mozilla.org/en-US/docs/Web/Accessibility)** | why Stage 4 insisted on real buttons and focus |
 
 ## Quick lookup
 
@@ -1065,8 +1079,8 @@ were **verified free**, and they are short enough to finish:
 | **[JavaScript for Beginners](https://www.udemy.com/course/free-javascript-course/)** | 2 hours, practical |
 | **[Chrome DevTools: The Basics](https://www.udemy.com/course/devtools-2017-the-basics-of-chrome-developer-tools/)** | 44 minutes. Picks up exactly where Session 1 left off |
 
-That last one is worth doing early. DevTools is where she already had
-her first real moment, and 44 minutes turns that into a habit.
+That last one is worth doing early. DevTools is where you already had
+your first real moment, and 44 minutes turns that into a habit.
 
 One warning: a lot of Udemy courses that *look* free in search results
 are not &mdash; two from the same search turned out to be $13.99. Always
@@ -1081,7 +1095,7 @@ Not courses. Somewhere to try one thing without setting up a project:
 | **[CodePen](https://codepen.io/pen/)** | HTML, CSS and JS side by side, result updates as you type. What most designers use |
 | **[JSFiddle](https://jsfiddle.net/)** | plainer. Good for pasting a bug into when asking for help |
 | **[MDN Playground](https://developer.mozilla.org/en-US/play)** | by the people who document the browser. No account, ever |
-| **[CodeSandbox](https://codesandbox.io/)** | a whole project rather than a snippet. For when she tries React |
+| **[CodeSandbox](https://codesandbox.io/)** | a whole project rather than a snippet. For when you try React |
 | **[StackBlitz](https://stackblitz.com/)** | same idea, opens faster |
 
 ## Somewhere to think before you build

@@ -1,11 +1,16 @@
 # Session 1 &middot; Why Learn to Code in the Age of AI
 
-> **Who this is for:** no programming background, heading toward UX
-> **No syntax is taught in this session. Not one line.**
+> You have no programming background, and you're heading toward UX.
+> This session is about **why this is worth your time** &mdash; and a map
+> of how the web actually works.
+>
+> Everything in this course lives at
+> **[github.com/doohee323/lauren-programming](https://github.com/doohee323/lauren-programming)**
+> &mdash; it's private, so sign in with the account that was invited.
 
 ---
 
-## Watch this first &mdash; together, before anything else
+## Watch this first
 
 ```youtube
 _qYUwrJ_XHo
@@ -17,63 +22,45 @@ _qYUwrJ_XHo
 
 Chris Piech teaches computer science at Stanford and runs **Code in
 Place**, their free coding course. He has spent six years watching what
-happens to beginners as AI got good &mdash; and his answer to "why bother
-now?" comes from that, not from opinion.
+happens to beginners as AI got good &mdash; so his answer to "why bother
+now?" comes from evidence, not opinion.
 
-Seventeen minutes of someone with real standing saying it lands
-differently than Dad saying it. Watch it **with her**, then ask the
-first question below before giving any of your own answers.
-
-> **Why before, not after:** this session asks her to come up with her
-> own reason. If you lecture first and play the video second, the video
-> becomes a quiz on what you said. The other way round, she gets to
-> disagree with a Stanford professor over dinner &mdash; which is a much
-> better evening.
+Watch it before you read the rest of this page. If you read the
+arguments here first, the video turns into a test of whether you
+agreed with them. The other way round, you get to disagree with a
+Stanford professor over dinner &mdash; which is a much better evening.
 
 ---
 
-## What this session is for
+## What you'll get out of today
 
-Two things only.
+Two things.
 
-1. She comes up with **her own answer** to "why bother, when AI does it?"
-2. She gets a **map of how the web works** in her head
+1. **Your own answer** to "why bother, when AI does it?"
+2. A **map of how the web works** in your head
 
-There is a third goal: **ending on "that was fun."**
-It matters more than covering the material.
+No syntax today. If the answer you arrive at is "I'm still not
+convinced" &mdash; that's a real answer, and worth arguing about.
 
----
-
-## Before you start
-
-### Name the old failure first
-
-> "Remember when I tried to teach you to code when you were little?
-> I did it wrong. I started with syntax.
-> No wonder it was boring. We're doing it differently this time."
-
-Getting her guard down is the first job.
-Don't tiptoe around it — bring it up yourself, with a laugh.
-
-### Watch your talk ratio
-
-If you do all the talking, it fails.
-Drop in **"what do you think?"** after each point.
+> **From Dad:** I tried to teach you this when you were little and I
+> did it wrong. I started with syntax. No wonder it was boring. That
+> mistake is why this course is built backwards from the usual one:
+> you'll see something work first, and learn the syntax it needed
+> second.
 
 ---
 
 # Part 1 &middot; Why still learn to code
 
-## Start honest
+## Starting honest
 
-Don't lie to her. "There are things AI can't do" is false,
-she already knows it, and once she catches it the rest stops landing.
+AI writes good code. It's going to get better. Dad uses it every day.
 
-> "AI writes good code. It's going to get better. I use it every day.
-> So I'm not going to tell you that you'll be better at it than AI.
-> But there's still a reason to learn this."
+So nobody is going to tell you that you'll be better at writing code
+than AI is. That isn't the argument, and "there are things AI can't
+do" is not true enough to build on.
 
-Starting here tells her this isn't a sales pitch, and she'll actually listen.
+There's still a reason to learn this. Four of them.
 
 ---
 
@@ -81,18 +68,17 @@ Starting here tells her this isn't a sales pitch, and she'll actually listen.
 
 AI hands you code. But **who decides whether it's any good?**
 
-> "Translation apps got really good. But people who know the language
-> still get way more out of them — because they notice when the
-> translation is off. If you don't know the language, whatever it
-> hands you is what you get."
+Translation apps got really good. But people who already know the
+language still get far more out of them &mdash; because they notice when
+the translation is off. If you don't know the language, whatever it
+hands you is what you get.
 
-Then the UX version:
+The UX version of the same thing: say AI gives you ten design options.
+If you can't tell which one is good, it doesn't matter whether it gave
+you ten or a hundred.
 
-> "Say AI gives you ten design options.
-> If you can't tell which one is good, it doesn't matter
-> whether it gave you ten or a hundred."
-
-**Ask:** "Have you ever used AI and thought, that's not right?"
+> **Think about it:** have you ever used AI and thought *that's not
+> right*? What told you?
 
 ---
 
@@ -105,57 +91,56 @@ Same AI. Different results.
 | A | "Make me a login screen" | Something generic |
 | B | "Don't show the password error while they're typing — wait until they submit. And say which field is wrong in words, not just color." | Something good |
 
-> "The goal is to become someone who can write B.
-> And only someone who speaks both UX and engineering can write B."
+The goal is to become someone who can write B. And only someone who
+speaks both UX and engineering can write B &mdash; you have to know what's
+possible to ask for it.
 
 ---
 
-## Reason 3 &middot; I'm not giving up on you being smart
+## Reason 3 &middot; Nobody is giving up on you being smart
 
-This is the center of the session. Say it in your own words.
-
-> "I want you to be smart.
-> I'm not giving that up just because AI exists.
+> **From Dad:**
+>
+> "I want you to be smart. I'm not giving that up just because AI
+> exists.
 >
 > Thinking for yourself costs more energy. Handing it to AI is easier.
 > But if you always pick easy, eventually you won't even know
 > **what's worth handing over.**
 >
-> Coding teaches you how to think.
-> Break a big thing into small things, put them in order,
-> and when it doesn't work, figure out why.
+> Coding teaches you how to think. Break a big thing into small
+> things, put them in order, and when it doesn't work, figure out why.
 > That's a skill you use forever, with or without code."
 
 ---
 
 ## Reason 4 &middot; The advantage of starting now
 
-**Save this for last.** It should be the line she walks away with.
+If you start now, you'll build things the previous generation can't
+picture.
 
-> "If you start now, you'll build things I can't even picture.
->
-> My generation thinks in terms of what already exists.
-> You don't have that frame yet. That's the real advantage."
+People who have been doing this for twenty years think in terms of
+what already exists. You don't have that frame yet. **That's the real
+advantage**, and it has a shelf life &mdash; it lasts exactly as long as
+you stay curious.
 
 ---
 
-## The deal &middot; about the order
+## The order, and why it's this way
 
-> "So here's the order.
-> **Build the fundamentals first. Then I'll teach you to code with AI properly.**
->
-> Flip the order and it works much worse.
-> Use AI without the fundamentals and you just take whatever it gives you.
->
-> And the fundamentals aren't long. Shorter than you think."
+**Fundamentals first. Then coding with AI, properly.**
 
-### Define the finish line
+Flip the order and it works much worse. Use AI without the
+fundamentals and you just take whatever it gives you &mdash; you have no
+way to tell a good answer from a confident wrong one.
 
-A vague "fundamentals" drains motivation. She needs to see the end.
+The fundamentals aren't long. Shorter than you think.
 
-> "**When you can build an accordion and a modal with your own hands,
-> we start using AI together.** That's the exam.
-> Then we install Grok Build and I'll show you how to use it properly."
+### Where this ends
+
+**When you can build an accordion and a modal with your own hands,
+you start using AI.** That's the exam. Then you install Grok Build and
+learn to use it properly.
 
 ```mermaid
 flowchart LR
@@ -167,20 +152,17 @@ flowchart LR
   style A fill:#fdeceb,stroke:#e0594b,stroke-width:2px
 ```
 
-That one sentence is what carries the next several weeks. Show her this
-picture when she asks how much longer the boring part lasts &mdash; the
-answer is a thing she can point at, not a date.
+When you wonder how much longer the fundamentals last, the answer is a
+thing you can point at &mdash; not a date.
 
 ---
 
 # Part 2 &middot; The big picture: how the web works
 
-Give her a **map**, not syntax.
-With the map first, everything she learns later lands as
-"ah, that's where this goes."
+This part is a **map**, not syntax. With the map in place, everything
+you learn later lands as *"ah, that's where this goes."*
 
-> Part 1 was talking. Part 2 has to be **hands**.
-> Give her the keyboard.
+Part 1 was reading. Part 2 is hands &mdash; you drive from here.
 
 ---
 
@@ -188,10 +170,10 @@ With the map first, everything she learns later lands as
 
 **Folder:** [`00-roles/`](../00-roles/) &nbsp;&nbsp;[open it &rarr;](../00-roles/)
 
-Don't explain this. **Let her switch them off.**
+Don't read about this. **Go switch them off.**
 
 The page has one product card and two buttons: *CSS: on* and
-*JavaScript: on*. Hand her the laptop and let her press them.
+*JavaScript: on*. Press them.
 
 | | Like | What it does |
 |---|---|---|
@@ -199,21 +181,20 @@ The page has one product card and two buttons: *CSS: on* and
 | **CSS** | clothes and makeup | how it looks (color, size, position) |
 | **JavaScript** | muscles and nerves | what happens when you do something |
 
-### What she should notice
+### What to notice
 
 - **CSS off** &mdash; it turns ugly, but the name, the price and the
   button are all **still there**. Still readable. Still works.
 - **JavaScript off** &mdash; it looks perfect and the heart does
   **nothing**.
 
-> "Only one of them is allowed to go missing.
-> No CSS is ugly. No JavaScript is dead.
-> **No HTML is nothing at all** &mdash; there's nothing for the other two
-> to work on."
+Only one of them is allowed to go missing. No CSS is ugly. No
+JavaScript is dead. **No HTML is nothing at all** &mdash; there's nothing
+for the other two to work on.
 
 ### The part worth pausing on
 
-Show her that all three say the word `heart`:
+Notice that all three say the word `heart`:
 
 ```
 <button class="heart">          <- HTML: it exists
@@ -221,13 +202,13 @@ Show her that all three say the word `heart`:
 heart.addEventListener(...)     <- JS: what it does
 ```
 
-> "That name is how the three talk to each other."
+**That name is how the three talk to each other.**
 
 ### Then: CSS on its own
 
 **Folder:** [`00-css/`](../00-css/) &nbsp;&nbsp;[open it &rarr;](../00-css/)
 
-CSS is the one she'll touch most, so it gets its own page &mdash; with
+CSS is the one you'll touch most, so it gets its own page &mdash; with
 sliders rather than explanations.
 
 Five things, in order of how often they bite:
@@ -239,44 +220,39 @@ Five things, in order of how often they bite:
    words attach to a picture instead of a definition.
 3. **Colour in `hsl`.** Three sliders that mean hue, saturation,
    lightness &mdash; so a hover colour is one number away, not a guess.
-4. **Type.** The readout counts characters per line and tells her when
+4. **Type.** The readout counts characters per line and tells you when
    it's getting hard to read. Line length matters more than font size.
 5. **Which rule wins.** Tag, then class, then id &mdash; the thing that
-   explains why her colour "didn't work".
+   explains why your colour "didn't work".
 
-> "You don't have to remember these. You have to recognise them when
-> DevTools shows you one."
-
-That one idea makes Stage 1 make sense before she gets there.
+You don't have to remember these. You have to **recognise them when
+DevTools shows you one.**
 
 ---
 
-## (2) Open DevTools &mdash; the high point of this session
+## (2) Open DevTools
 
-**She does this herself.** Do not demo it.
+**Do this yourself.** Reading about it is worth nothing.
 
 ### Steps
 
-1. Open a site she likes in Chrome
+1. Open a site you like in Chrome
 2. `F12`, or `Cmd + Option + I`
-3. **Elements** tab &rarr; double-click a headline &rarr; **type her own name**
+3. **Elements** tab &rarr; double-click a headline &rarr; **type your own name**
 4. In the **Styles** panel, change one color value
 
 ### Why this matters
 
-When the headline turns into her name, her face changes.
+> **The web isn't a finished product. You can pry it open.**
 
-> **"The web isn't a finished product. You can pry it open."**
+That's the point of the whole exercise, and you can't get there by
+being told. You have to see your own name in the headline.
 
-She learns that in her body. You can't get there by explaining it.
+**One important thing:** that only changed on your screen. Reload and
+it's back. Nothing happened to their servers. But **on a site you
+build, you can change it for real.**
 
-### Say this right after
-
-> "That only changed on your screen. Reload and it's back.
-> Nothing happened to their servers.
-> But **on a site you build, you can change it for real.**"
-
-### Then go deeper, on our own page
+### Then go deeper, on a page built for it
 
 **Folder:** [`00-devtools/`](../00-devtools/) &nbsp;&nbsp;[open it &rarr;](../00-devtools/)
 
@@ -291,26 +267,25 @@ built to be taken apart &mdash; parts of it are broken on purpose.
 | **Device mode** | how does it look on a phone? |
 | **Network** | why is it slow? |
 
-Three things on that page are worth doing with her sitting there:
+Three things on that page are worth doing slowly:
 
 1. **The strikethrough.** One line has two colour rules fighting. In
    Styles, the losing one has a line through it. This is the answer to
    "I set the colour and nothing happened" about 90% of the time.
 2. **The broken button.** It throws a real error. The Console names the
    file *and* the line, and clicking the line number jumps to the code.
-   She won't fix it &mdash; but "the console says `addEventListener of
+   You won't fix it yet &mdash; but "the console says `addEventListener of
    null`" is a far better bug report than "it doesn't work."
 3. **Slow 4G.** Network tab, throttling dropdown. A design that's fine
    on a laptop can be unusable on a phone on a train, and this is the
    two-click way to find that out before it ships.
 
-> "You don't have to master any of this.
-> **Knowing which tab to open** already puts you ahead of most people
-> in the room."
+You don't have to master any of this. **Knowing which tab to open**
+already puts you ahead of most people in the room.
 
 ---
 
-## (3) My computer vs. that computer
+## (3) Your computer vs. that computer
 
 ```mermaid
 flowchart LR
@@ -323,17 +298,18 @@ flowchart LR
 
 **You work on the left.**
 
-> "Your comment doesn't get saved on your phone.
-> It flies over to that other computer and gets stored there.
-> That's why it's still there when you get a new phone."
+Your comment doesn't get saved on your phone. It flies over to that
+other computer and gets stored there. That's why it's still there when
+you get a new phone.
 
-Make it clear that **UX lives on the left side.**
+**UX lives on the left side** &mdash; which is why this map matters to you
+more than it would to a back-end engineer.
 
 ### Which side is this?
 
 Same page, the **who does what?** button. The test that sticks:
 
-> **"If it still works with the wifi off, it's front end."**
+> **If it still works with the wifi off, it's front end.**
 
 | Front end | Back end |
 |---|---|
@@ -342,19 +318,19 @@ Same page, the **who does what?** button. The test that sticks:
 | "password too short" appears instantly | checking the password is actually right |
 | the spinner spins | the thing you're waiting for |
 
-That last row is the one to say out loud. **The spinner is front end.
-What it's waiting for is not.** A designer who knows that asks a very
+That last row is the one to remember. **The spinner is front end. What
+it's waiting for is not.** A designer who knows that asks a very
 different question in a review.
 
 ---
 
-## (3b) What happens when she types an address
+## (3b) What happens when you type an address
 
 Still on the same page: six steps, one at a time.
 
 ```mermaid
 sequenceDiagram
-  participant D as Her device
+  participant D as Your device
   participant N as DNS
   participant S as Server
   D->>N: 1. where is shop.com?
@@ -367,18 +343,16 @@ sequenceDiagram
   Note over D: 6. make it respond
 ```
 
-Steps 1&ndash;4 are **waiting**. Steps 5&ndash;6 are **working**.
+Press the button and walk through it one step at a time. The point
+isn't the mechanism &mdash; it's the split:
 
-Walk through it with her pressing the button. The point isn't the
-mechanism &mdash; it's the split:
+**Steps 1 to 4 are waiting. Steps 5 and 6 are working.** You can't do
+much about the waiting. **How it feels while waiting is entirely your
+job.**
 
-> "Steps 1 to 4 are **waiting**. Steps 5 and 6 are **working**.
-> You can't do much about the waiting.
-> **How it feels while waiting is entirely your job.**"
+### Things you've already felt
 
-### Then connect it to things she's felt
-
-| What she's seen | Which step |
+| What you've seen | Which step |
 |---|---|
 | blank white screen at the start | still at 1&ndash;3, nothing has arrived |
 | text appears, then jumps as images load | step 4 finishing at different times |
@@ -387,55 +361,48 @@ mechanism &mdash; it's the split:
 
 The third row is the one worth dwelling on:
 
-> **"Looking ready and being ready are different moments."**
->
-> "That gap is where people tap twice and get annoyed.
-> Nobody designed that gap. It just happened.
-> **Noticing it is the job.**"
+> **Looking ready and being ready are different moments.**
 
-This is also a quiet preview of Stage 6, where she'll build the
-optimistic heart herself.
+That gap is where people tap twice and get annoyed. Nobody designed
+that gap. It just happened. **Noticing it is the job.**
+
+You'll build the fix for this yourself in Stage 6.
 
 ---
 
 ## (4) So where does UX fit?
 
-Put UX on top of the map. **This one example is enough.**
+On top of the whole map. One example is enough to show why.
 
-> "You tap the heart, and the server takes a second to answer.
-> During that second, nothing happens on screen. What do you do?
->
-> **You think it didn't work, and you tap it again.**
->
-> So real apps **fill the heart immediately.**
-> They wait on the server in the background,
-> and only undo it if the request actually failed.
->
-> Designing that is UX.
-> Knowing whether it's possible is engineering.
-> **You need both to make a proposal anyone can act on.**"
+You tap the heart, and the server takes a second to answer. During
+that second, nothing happens on screen. What do you do?
+
+**You think it didn't work, and you tap it again.**
+
+So real apps **fill the heart immediately.** They wait on the server
+in the background, and only undo it if the request actually failed.
 
 ```mermaid
 sequenceDiagram
-  participant H as 🧑 Her
+  participant H as 🧑 You
   participant S as 🖥 The screen
   participant V as ☁ The server
   Note over H,V: The naive way
-  H->>S: taps the heart
+  H->>S: tap the heart
   S->>V: asks the server
   Note over S: nothing happens here<br/>for one whole second
-  H->>S: taps again — "is it broken?"
+  H->>S: tap again — "is it broken?"
   V-->>S: finally answers
   Note over S: now it's unhearted again
 ```
 
 ```mermaid
 sequenceDiagram
-  participant H as 🧑 Her
+  participant H as 🧑 You
   participant S as 🖥 The screen
   participant V as ☁ The server
   Note over H,V: What real apps do
-  H->>S: taps the heart
+  H->>S: tap the heart
   S->>S: fills it instantly ❤
   S->>V: asks in the background
   V-->>S: confirms
@@ -445,61 +412,50 @@ sequenceDiagram
 
 Same second of waiting in both. Only one of them feels broken.
 
-**Ask:** "Ever tapped something, got nothing back, and gotten annoyed?"
+Designing that is UX. Knowing whether it's possible is engineering.
+**You need both to make a proposal anyone can act on.**
+
+> **Think about it:** when did you last tap something, get nothing
+> back, and get annoyed? What would have fixed it?
 
 ---
 
 # Part 3 &middot; Wrapping up
 
-## Preview the next session
+## What's next
 
-> "Next time we set up your machine.
-> After that, you change something and the screen changes right away."
+Next time you set up your machine. After that, you change something
+and the screen changes right away.
 
 ## Homework &mdash; not coding
 
-> "Over the next week, find **three moments** where you thought
-> 'huh, why does it do that?'
->
-> Could be something that impressed you, could be something annoying.
-> Screenshot them."
+Over the next week, find **three moments** where you thought *"huh,
+why does it do that?"*
 
-### What the homework is really for
+Could be something that impressed you, could be something annoying.
+Screenshot them.
 
-So the next session **starts with what she brought.**
-
-Pick one of hers and say
-**"want to build this?"**
-
-She's building something she chose. That changes everything.
+Next session starts with what you brought &mdash; you pick one and build
+it. **Something you chose**, not something assigned.
 
 ---
 
 ## Checklist
 
-The session worked if these are true at the end.
+- [ ] I pressed F12 with my own hands
+- [ ] I changed a real site's text to my own name
+- [ ] I can explain HTML / CSS / JS in my own words
+- [ ] I know why fundamentals come before AI
+- [ ] I know where this ends (accordion + modal)
+- [ ] That was fun
 
-- [ ] She pressed F12 with her own hands
-- [ ] She changed a real site's text to her own name
-- [ ] She can explain HTML / CSS / JS in her own words
-- [ ] She accepts the order: fundamentals, then AI
-- [ ] She knows the finish line (accordion + modal)
-- [ ] **She had fun**
-
-If the last one didn't happen, the rest doesn't count.
+If the last one isn't true, say so. It's the one that matters most,
+and it's fixable.
 
 ---
 
-## Running notes
-
-**Stop while she still wants more.**
-The only goal on day one is "I want to do that again."
-
-**Not finishing is fine.**
-If Part 1 ran long because she was arguing with you, that's a better session, not a worse one.
-
-**Don't try to win.**
-If she pushes back, that's the good outcome. Think it through together.
+> You don't have to finish this in one sitting, and arguing with any
+> of it is a good sign &mdash; not a problem.
 
 ---
 
