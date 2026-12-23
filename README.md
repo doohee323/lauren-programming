@@ -15,6 +15,8 @@ Chrome opens by itself. If you don't see that button, install the
 **Live Server** extension first &mdash; VS Code will probably offer to,
 because this project asks for it.
 
+hiiii
+
 **3. Go to the course:**
 
 ```
